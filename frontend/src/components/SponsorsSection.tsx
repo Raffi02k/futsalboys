@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Mail } from 'lucide-react';
+import { ExternalLink, Mail, Play, Instagram } from 'lucide-react';
 import { sponsorsList, Sponsor } from '../content/sponsorsData';
 import { siteConfig } from '../content/siteContent';
 
@@ -149,13 +149,9 @@ export const SponsorsSection: React.FC = () => {
       <div className="container" style={{ marginTop: '36px' }}>
         <div className="sponsors-featured-grid">
           {sponsorsList.map((sponsor) => (
-            <a
+            <div
               key={sponsor.id}
-              href={sponsor.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="sponsor-feature-card"
-              title={`Gå till ${sponsor.displayUrl}`}
               style={{
                 ['--sponsor-accent' as any]: sponsor.accentColor,
                 ['--sponsor-glow' as any]: sponsor.glowColor,
@@ -163,7 +159,13 @@ export const SponsorsSection: React.FC = () => {
             >
               {/* Header inside card */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '18px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: 'inherit' }}
+                  title={`Besök ${sponsor.displayUrl}`}
+                >
                   {renderSponsorLogo(sponsor)}
                   <div>
                     <h3
@@ -192,11 +194,18 @@ export const SponsorsSection: React.FC = () => {
                       {sponsor.category}
                     </span>
                   </div>
-                </div>
+                </a>
 
-                <div className="sponsor-visit-btn" aria-hidden="true">
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-visit-btn"
+                  title={`Besök ${sponsor.displayUrl}`}
+                  aria-label={`Besök ${sponsor.displayUrl}`}
+                >
                   <ExternalLink size={18} />
-                </div>
+                </a>
               </div>
 
               {/* Tagline / Subtitle */}
@@ -218,30 +227,98 @@ export const SponsorsSection: React.FC = () => {
                   color: 'var(--silver-dim)',
                   fontSize: '13px',
                   lineHeight: 1.6,
-                  margin: '0 0 20px',
+                  margin: '0 0 18px',
                   flex: 1,
                 }}
               >
                 {sponsor.description}
               </p>
 
+              {/* If sponsor has an active video campaign, show quick teaser button */}
+              {sponsor.videoCampaign && (
+                <div
+                  style={{
+                    background: 'rgba(16, 255, 96, 0.08)',
+                    border: '1px solid rgba(16, 255, 96, 0.35)',
+                    borderRadius: '10px',
+                    padding: '8px 12px',
+                    marginBottom: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div
+                      style={{
+                        width: '24px',
+                        height: '24px',
+                        borderRadius: '50%',
+                        background: 'var(--neon-green)',
+                        color: '#000',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Play size={11} fill="#000" style={{ marginLeft: '1px' }} />
+                    </div>
+                    <span style={{ color: '#fff', fontSize: '12px', fontWeight: 700 }}>
+                      Sponsorvideo: 25g Challenge
+                    </span>
+                  </div>
+
+                  <a
+                    href={sponsor.videoCampaign.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--neon btn--sm"
+                    style={{
+                      padding: '4px 10px',
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                    }}
+                  >
+                    <span>SE VIDEO</span>
+                    <Instagram size={12} />
+                  </a>
+                </div>
+              )}
+
               {/* Card Footer with Website link button */}
               <div className="sponsor-card-footer">
-                <span
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="sponsor-card-footer-url"
                   style={{
                     color: sponsor.accentColor,
+                    textDecoration: 'none',
                   }}
                 >
                   {sponsor.displayUrl}
-                </span>
+                </a>
 
-                <span className="sponsor-cta-pill">
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sponsor-cta-pill"
+                  style={{ textDecoration: 'none' }}
+                >
                   <span>BESÖK HEMSIDA</span>
                   <ExternalLink size={12} style={{ color: sponsor.accentColor }} />
-                </span>
+                </a>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </div>

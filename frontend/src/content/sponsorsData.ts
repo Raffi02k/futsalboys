@@ -1,3 +1,13 @@
+export interface SponsorVideo {
+  title: string;
+  tagline: string;
+  description: string;
+  thumbnail: string;
+  instagramUrl: string;
+  badge: string;
+  highlightPoints?: string[];
+}
+
 export interface Sponsor {
   id: string;
   name: string;
@@ -12,6 +22,7 @@ export interface Sponsor {
   accentColor: string;
   glowColor: string;
   instagramHandle: string;
+  videoCampaign?: SponsorVideo;
 }
 
 export const sponsorsList: Sponsor[] = [
@@ -59,5 +70,18 @@ export const sponsorsList: Sponsor[] = [
     accentColor: '#10ff60',
     glowColor: 'rgba(16, 255, 96, 0.45)',
     instagramHandle: '@adamaswear',
+    videoCampaign: {
+      title: 'Adamas 25g Benskydd Challenge',
+      tagline: 'Hur lite kan ett par benskydd egentligen väga? Bara 25 gram!',
+      description: 'I samarbete med Adamas Wear körde Futsal Boys en live-vågchallenge i truppen: vem gissar närmast vikten på de sjukt lätta 25-grams-skydden? Vinnaren kammade hem ett par benskydd. Se videon för att upptäcka hur vi skapar engagerande, unika sponsorkampanjer för våra partners!',
+      thumbnail: '/images/sponsers/Adamawear_sponser.JPG',
+      instagramUrl: 'https://www.instagram.com/p/DgK3AzitYTU/',
+      badge: 'SPONSORKAMPANJ & VIDEO',
+      highlightPoints: [
+        'Kreativa reels & challenges anpassade för sociala medier',
+        'Genuin produktplacering som används av spelarna på planen',
+        'Direkt exponering till tusentals engagerade sport- och futsalintresserade',
+      ],
+    },
   },
 ];
