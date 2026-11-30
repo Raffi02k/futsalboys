@@ -535,6 +535,7 @@ export const winterSchedule: ScheduleEvent[] = [
     spectatorInfo: 'Tack till publiken i Syltehallen för fint stöd!',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Syltehallen+Trollhättan',
     image: '/images/blogg/elleno-futsalboys.jpg',
+    blogUrl: '/blogg/matchrapport-elleno-0-1',
     isUpcoming: false,
   },
   {
@@ -826,6 +827,27 @@ export interface ClubNews {
 }
 
 export const clubNewsList: ClubNews[] = [
+  {
+    id: 'matchrapport-elleno-0-1',
+    category: 'MATCHRAPPORT',
+    title: 'Matchrapport: 0-1 mot Ellenö IK, ett stort steg i rätt riktning!',
+    summary: 'Efter två skakiga matcher visade Futsal Boys upp ett lysande försvarsspel mot skickliga Ellenö IK i Syltehallen. Trots massvis med chanser ville bollen inte in ikväll, men vi tar med oss mycket positivt framåt med generalen Marcelo Villa som matchens lirare!',
+    date: '30 NOV 2026',
+    readTime: '3 MIN LÄSNING',
+    author: 'Ledarstaben (Raffi, Elvis & Marcelo)',
+    image: '/images/blogg/elleno-futsalboys.jpg',
+    scheduleSlug: 'match-elleno',
+    instagramUrl: 'https://www.instagram.com/p/DgV2e1ANAsX/',
+    paragraphs: [
+      '1-0-förlust (0-1), men ett stort steg i rätt riktning! ⚽️🔥',
+      'Efter två skakiga matcher låg fullt fokus på försvarsspelet: att stänga ytor, spela kompakt och göra jobbet för varandra över hela banan. Mot ett skickligt och snabbfotat Ellenö IK höll vi ihop laget riktigt bra och visade en helt annan defensiv stadga och lagmoral.',
+      'Vi skapade dessutom massvis med lägen och heta chanser framåt. Men precis som för Hammarby så ville den bara inte in ikväll! Deras målvakt stod för en riktig dunderkväll mellan stolparna och lyckades hålla nollan trots flera farliga skott och omställningar från grabbarna.',
+      '⭐️ Matchens lirare (MVP): Generalen MARCELO VILLA! 🛡️ Visade enorm pondus och ledarskap i backlinjen, styrde försvarsspelet felfritt och vann i stort sett varenda duell på planen.',
+      'Stort tack till Ellenö IK som ställde upp på kort varsel och gav oss en grym genomkörare inför helgens cuper och matcher! 💪 Och extra kul att se publiken som kom och stöttade oss på plats i Syltehallen, mer sånt! Vi uppskattar verkligen varenda en som tog sig dit för att stötta laget.',
+      'Det finns otroligt mycket positivt att ta med oss från denna drabbning. Nu laddar vi om batterierna inför helgen med träning i Polhem på fredag och genrep mot TIF på söndag! ❤️💚 Alltid kärlek och respekt!\n\n#FutsalBoys #EllenöIK #Träningsmatch #FutsalSverige #SvenskFutsal #Syltehallen #Trollhättan',
+    ],
+    quote: 'Efter två skakiga matcher höll vi ihop laget riktigt bra och skapade massvis med chanser. Bollen ville inte in ikväll, men vi tar med oss enormt mycket positivt framåt!',
+  },
   {
     id: 'matchrapport-fargelanda-11-3',
     category: 'MATCHRAPPORT',

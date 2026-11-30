@@ -84,6 +84,7 @@ const allIdentifiers = new Set([
   'intro-video',
   'p4-vast-julinsamling',
   'matchrapport-fargelanda-11-3',
+  'matchrapport-elleno-0-1',
 ]);
 
 const regex = /(?:id|slug|cupSlug|scheduleSlug):\s*['"]([^'"]+)['"]/g;

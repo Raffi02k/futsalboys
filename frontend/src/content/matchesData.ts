@@ -658,10 +658,16 @@ export const futsalMatches: FutsalMatch[] = [
     scorersSummary: 'Mål: Ellenö IK (1)',
     spectators: '~90 åskådare i Syltehallen',
     referees: 'Officiell Futsaldomare',
+    playerOfTheMatch: {
+      name: 'Marcelo Villa',
+      number: 3,
+      title: 'MATCHENS LIRARE (GENERALEN)',
+      description: 'Total pondus och felfritt försvarsspel. Marcelo styrde backlinjen med enorm auktoritet, vann närkamperna och stängde alla ytor.',
+    },
     summary: [
-      'Söndagen den 29 november avslutades helgens dubbelmatch i Syltehallen. Då Frändefors tvingades lämna återbud på grund av sjukdom klev Ellenö IK in med kort varsel som ersättare.',
-      'Matchen blev en oerhört tät och målsnål kamp med starkt försvarsspel från båda håll som stod 0–0 i halvtid.',
-      'I andra halvlek lyckades Ellenö spräcka nollan till 0–1. Futsal Boys pressade hårt för en kvittering i slutminuterna men fick inte in bollen. En stark kämpainsats i helgens andra match!',
+      'Söndagen den 29 november avslutades helgens dubbelmatcher i Syltehallen. Då Frändefors tvingades lämna återbud med kort varsel på grund av sjukdom klev Ellenö IK in som ersättare.',
+      'Efter två skakiga matcher låg fullt fokus på försvarsspelet: att spela kompakt, stänga ytor och göra jobbet för varandra. Laget höll ihop defensiven strålande och skapade dessutom massvis med vassa målchanser framåt.',
+      'Men precis som för Hammarby ville bollen inte in ikväll mot en storspelande motståndarmålvakt. Ellenö avgjorde med 0–1 i andra halvlek, men insatsen var ett jättekliv i rätt riktning med generalen Marcelo Villa som matchens lirare!',
     ],
     goals: [
       { minute: 32, team: 'Ellenö IK', scorer: 'Ellenö IK', currentScore: '0 - 1', description: 'Avgörande mål för Ellenö IK efter ett inspel från kanten.' },
