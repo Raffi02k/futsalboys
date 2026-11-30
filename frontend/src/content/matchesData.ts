@@ -728,30 +728,30 @@ export const futsalMatches: FutsalMatch[] = [
     stage: 'Genrep inför Färgelanda Futsal Cup',
     date: '06 DEC 2026',
     fullDate: 'Söndag 6 december 2026',
-    time: '20:00–22:00',
-    venue: 'Polhem',
+    time: '21:00–22:30',
+    venue: 'Syltehallen',
     city: 'Trollhättan',
-    address: 'Polhemsgatan, Trollhättan',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Polhem+Trollhättan',
+    address: 'Klockarevägen 4, 461 54 Trollhättan',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Syltehallen+Trollhättan',
     status: 'KOMMANDE',
     outcome: 'KOMMANDE',
     result: 'VS',
     halftimeResult: 'Ej startad',
-    scorersSummary: 'Avspark kl 20:00 – Följ genrepet live!',
+    scorersSummary: 'Avspark kl 21:00 i Syltehallen – Följ genrepet live!',
     spectators: 'Fri entré för supportrar',
     referees: 'Officiell Futsaldomare',
     summary: [
-      'Säsongens andra träningsmatch och det officiella genrepet inför Färgelanda cup den 19 december!',
-      'Här testas hela cuptaktiken och formationerna under skarpa matchförhållanden mot starka TIF.',
+      'Säsongens officiella genrep i Syltehallen inför Färgelanda cup den 19 december!',
+      'Här testas hela cuptaktiken och formationerna under skarpa matchförhållanden mot starka TIF med avspark kl 21:00.',
       'Följ genrepet och resultatet live här på matchdagen samt via Futsal Boys officiella Instagram!',
     ],
     goals: [],
     timeline: [
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:15 Samling i omklädningsrummet' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:30 Taktikgenomgång & cuproller' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:45 Matchuppvärmning' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:00 Avspark Futsal Boys vs TIF' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 21:30 Matchslut och analys' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:15 Samling i omklädningsrummet i Syltehallen' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:30 Taktikgenomgång & cuproller' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:45 Matchuppvärmning' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 21:00 Avspark Futsal Boys vs TIF' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 22:30 Matchslut och analys' },
     ],
     stats: {
       shotsOnGoal: [0, 0],
@@ -795,7 +795,7 @@ export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
     (m) =>
       m.id === idOrSlug ||
       m.slug === idOrSlug ||
-      (m.slug === 'match-tif-polhem' && (idOrSlug === 'match-tif' || idOrSlug === 'tif')) ||
+      (m.slug === 'match-tif-polhem' && (idOrSlug === 'match-tif' || idOrSlug === 'tif' || idOrSlug === 'match-tif-sylte' || idOrSlug === 'tif-sylte')) ||
       (m.slug === 'match-funk' && (idOrSlug === 'funk' || idOrSlug === 'funkgrabbarna')) ||
       (m.slug === 'match-fargelanda' && idOrSlug === 'fargelanda') ||
       (m.slug === 'match-framstad' && (idOrSlug === 'framstad' || idOrSlug === 'framestad')) ||

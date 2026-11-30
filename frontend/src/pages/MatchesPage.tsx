@@ -1174,7 +1174,7 @@ export const MatchesPage: React.FC = () => {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--silver-dim)', fontSize: '12.5px', marginTop: '2px' }}>
                 <ShieldCheck size={16} className="text-neon" />
-                <span>Kommande: Träningsmatch mot TIF (6 dec i Polhem) • Färgelanda Futsal Cup (19 dec)</span>
+                <span>Kommande: Träningsmatch mot TIF (Sön 6 dec kl 21:00 i Syltehallen) • Färgelanda Futsal Cup (19 dec)</span>
               </div>
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>
