@@ -205,6 +205,28 @@ export const MatchesPage: React.FC = () => {
 
   const pastMatches = [
     {
+      id: 'ev-match-frandefors',
+      slug: 'match-elleno',
+      opponent: 'Ellenö IK (Ersatte Frändefors)',
+      result: '0 - 1',
+      outcome: 'FÖRLUST',
+      date: '29 NOV 2026',
+      tournament: 'Träningsmatch (Syltehallen)',
+      arena: 'Syltehallen',
+      scorers: 'Mål: Ellenö IK (1)',
+    },
+    {
+      id: 'ev-match-framstad',
+      slug: 'match-framstad',
+      opponent: 'Främestad',
+      result: '4 - 8',
+      outcome: 'FÖRLUST',
+      date: '28 NOV 2026',
+      tournament: 'Träningsmatch (Nevshallen)',
+      arena: 'Nevshallen',
+      scorers: 'Futsal Boys (4) – Främestad (8)',
+    },
+    {
       id: 'ev-match-fargelanda',
       slug: 'match-fargelanda',
       opponent: 'Färgelanda IF (Borta)',
@@ -1152,12 +1174,12 @@ export const MatchesPage: React.FC = () => {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--silver-dim)', fontSize: '12.5px', marginTop: '2px' }}>
                 <ShieldCheck size={16} className="text-neon" />
-                <span>Kommande matcher: Frändefors (29 nov), TIF (6 dec)</span>
+                <span>Kommande: Träningsmatch mot TIF (6 dec i Polhem) • Färgelanda Futsal Cup (19 dec)</span>
               </div>
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>
                 <Link
-                  to="/matcher/match-framstad"
+                  to="/matcher/match-tif-polhem"
                   className="btn btn--neon btn--sm"
                 >
                   <span>MATCHCENTER & LIVE TRACKER</span>
@@ -1165,16 +1187,16 @@ export const MatchesPage: React.FC = () => {
                 </Link>
 
                 <Link
-                  to="/matcher/match-fargelanda"
+                  to="/matcher/match-elleno"
                   className="btn btn--outline btn--sm"
                   style={{ borderColor: 'rgba(255,255,255,0.2)' }}
                 >
-                  <span>SENASTE RESULTAT (11–3 MOT FÄRGELANDA)</span>
+                  <span>SENASTE RESULTAT (0–1 MOT ELLENÖ IK)</span>
                   <ChevronRight size={14} />
                 </Link>
 
                 <Link
-                  to="/schema/match-framstad"
+                  to="/schema/match-tif-polhem"
                   className="btn btn--outline btn--sm"
                 >
                   <span>MATCHSCHEMA & TIDER</span>

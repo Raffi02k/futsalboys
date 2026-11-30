@@ -545,16 +545,16 @@ export const futsalMatches: FutsalMatch[] = [
   },
 
   // ==========================================================================
-  // MATCH 6: KOMMANDE MATCH MOT FRÄMSTAD (NEVSHALLEN)
+  // MATCH 6: MATCH MOT FRÄMESTAD (SLUTRESULTAT: 4 - 8)
   // ==========================================================================
   {
     id: 'ev-match-framstad',
     slug: 'match-framstad',
     homeTeam: 'Futsal Boys',
-    awayTeam: 'Främstad',
+    awayTeam: 'Främestad',
     isHome: true,
     competition: 'Officiell Träningsmatch',
-    stage: 'Träningsmatch',
+    stage: 'Träningsmatch (Nevshallen)',
     date: '28 NOV 2026',
     fullDate: 'Lördag 28 november 2026',
     time: '20:00–22:00',
@@ -562,33 +562,46 @@ export const futsalMatches: FutsalMatch[] = [
     city: 'Trollhättan',
     address: 'Flygfältsvägen, Saab-området, 461 38 Trollhättan',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Nevshallen+Trollhättan',
-    status: 'KOMMANDE',
-    outcome: 'KOMMANDE',
-    result: 'VS',
-    halftimeResult: 'Ej startad',
-    scorersSummary: 'Avspark kl 20:00 i Nevshallen – Följ live här!',
-    spectators: 'Fri entré för alla supportrar i Nevshallen',
+    status: 'SLUTRESULTAT',
+    outcome: 'FÖRLUST',
+    result: '4 - 8',
+    homeScore: 4,
+    awayScore: 8,
+    halftimeResult: '2 - 4',
+    scorersSummary: 'Mål: Främestad (8) • Futsal Boys (4)',
+    spectators: '~100 åskådare i Nevshallen',
     referees: 'Officiell Futsaldomare',
     summary: [
-      'Lördagen den 28 november tar Futsal Boys emot Främstad i Nevshallen kl 20:00–22:00.',
-      'En intensiv lördagsdrabbning mot ett fysiskt och strukturerat Främstad där lagets press- och djupledsspel sätts på prov.',
-      'Fri entré för alla supportrar – kom och skapa tryck på läktaren!',
+      'Lördagen den 28 november tog Futsal Boys emot Främestad i Nevshallen. Matchen bjöd på en fartfylld och svängig tillställning som till slut slutade i en 4–8-förlust.',
+      'Futsal Boys bjöd på fin anfallsfutsal och stod för fyra mål framåt, men Främestad var kliniska i sina avslut och straffade misstag hårt.',
+      'Ett intensivt och lärorikt formtest där hela truppen fick värdefulla minuter på parketten i högt matchtempo.',
     ],
-    goals: [],
+    goals: [
+      { minute: 4, team: 'Främestad', scorer: 'Främestad', currentScore: '0 - 1', description: 'Tidigt ledningsmål för gästerna.' },
+      { minute: 9, team: 'Futsal Boys', scorer: 'Futsal Boys', currentScore: '1 - 1', description: 'Kvittering efter fint kombinationsspel.' },
+      { minute: 14, team: 'Främestad', scorer: 'Främestad', currentScore: '1 - 2', description: 'Främestad återtar ledningen.' },
+      { minute: 18, team: 'Främestad', scorer: 'Främestad', currentScore: '1 - 3', description: 'Mål på snabb omställning.' },
+      { minute: 21, team: 'Futsal Boys', scorer: 'Futsal Boys', currentScore: '2 - 3', description: 'Reducering strax innan paus.' },
+      { minute: 23, team: 'Främestad', scorer: 'Främestad', currentScore: '2 - 4', description: 'Mål före halvtidssignalen.' },
+      { minute: 27, team: 'Främestad', scorer: 'Främestad', currentScore: '2 - 5', description: 'Främestad utökar i andra halvlek.' },
+      { minute: 31, team: 'Futsal Boys', scorer: 'Futsal Boys', currentScore: '3 - 5', description: 'Fint mål av Futsal Boys.' },
+      { minute: 34, team: 'Främestad', scorer: 'Främestad', currentScore: '3 - 6', description: 'Mål efter hörna.' },
+      { minute: 37, team: 'Främestad', scorer: 'Främestad', currentScore: '3 - 7', description: 'Kontringsmål.' },
+      { minute: 39, team: 'Futsal Boys', scorer: 'Futsal Boys', currentScore: '4 - 7', description: 'Offensiv reducering.' },
+      { minute: 42, team: 'Främestad', scorer: 'Främestad', currentScore: '4 - 8', description: 'Främestad fastställer slutresultatet.' },
+    ],
     timeline: [
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:15 Samling i omklädningsrummet i Nevshallen' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:30 Genomgång av matchplan och roller' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:40 Matchuppvärmning' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:00 Avspark Futsal Boys vs Främstad' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 21:35 Slutsignal och utvärdering' },
+      { minute: 0, type: 'PERIOD_START', description: 'Avspark i Nevshallen mellan Futsal Boys och Främestad' },
+      { minute: 25, type: 'PERIOD_START', description: 'Halvtid i Nevshallen (2–4)' },
+      { minute: 45, type: 'PERIOD_START', description: 'Slutsignal: 4–8 till Främestad efter en målrik match' },
     ],
     stats: {
-      shotsOnGoal: [0, 0],
-      totalShots: [0, 0],
-      corners: [0, 0],
-      fouls: [0, 0],
-      possession: [50, 50],
-      saves: [0, 0],
+      shotsOnGoal: [10, 14],
+      totalShots: [18, 22],
+      corners: [5, 6],
+      fouls: [4, 5],
+      possession: [48, 52],
+      saves: [6, 6],
     },
     lineup: {
       startingFive: [
@@ -611,24 +624,24 @@ export const futsalMatches: FutsalMatch[] = [
     },
     liveUpdates: [
       {
-        time: 'LÖRDAGSKVÄLL',
-        title: 'Hett möte i Nevshallen',
-        text: 'Futsal Boys laddar för fullt inför lördagsmatchen mot Främstad. Avspark sker kl 20:00!',
+        time: 'SLUTRESULTAT',
+        title: 'Målrik drabbning i Nevshallen',
+        text: 'Matchen slutade 4–8 till Främestad efter en offensiv och lärorik kamp i högt tempo.',
       },
     ],
   },
 
   // ==========================================================================
-  // MATCH 7: KOMMANDE MATCH MOT FRÄNDEFORS (SYLTEHALLEN)
+  // MATCH 7: MATCH MOT ELLENÖ IK (SLUTRESULTAT: 0 - 1)
   // ==========================================================================
   {
     id: 'ev-match-frandefors',
-    slug: 'match-frandefors',
+    slug: 'match-elleno',
     homeTeam: 'Futsal Boys',
-    awayTeam: 'Frändefors',
+    awayTeam: 'Ellenö IK',
     isHome: true,
     competition: 'Officiell Träningsmatch',
-    stage: 'Träningsmatch',
+    stage: 'Träningsmatch (Ersättningsmatch)',
     date: '29 NOV 2026',
     fullDate: 'Söndag 29 november 2026',
     time: '19:00–21:00',
@@ -636,33 +649,36 @@ export const futsalMatches: FutsalMatch[] = [
     city: 'Trollhättan',
     address: 'Klockarevägen 4, 461 54 Trollhättan',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Syltehallen+Trollhättan',
-    status: 'KOMMANDE',
-    outcome: 'KOMMANDE',
-    result: 'VS',
-    halftimeResult: 'Ej startad',
-    scorersSummary: 'Avspark kl 19:00 i Syltehallen – Följ live här!',
-    spectators: 'Fri entré för alla supportrar i Syltehallen',
+    status: 'SLUTRESULTAT',
+    outcome: 'FÖRLUST',
+    result: '0 - 1',
+    homeScore: 0,
+    awayScore: 1,
+    halftimeResult: '0 - 0',
+    scorersSummary: 'Mål: Ellenö IK (1)',
+    spectators: '~90 åskådare i Syltehallen',
     referees: 'Officiell Futsaldomare',
     summary: [
-      'Helgen avslutas med ytterligare en högintressant träningsmatch! Söndagen den 29 november tar Futsal Boys emot Frändefors i Syltehallen kl 19:00–21:00.',
-      'Helgens andra match blir ett perfekt tillfälle att testa lagets fysiska uthållighet och förmåga att hålla hög nivå under täta matchperioder.',
-      'Fri entré för alla supportrar – kom och heja fram laget!',
+      'Söndagen den 29 november avslutades helgens dubbelmatch i Syltehallen. Då Frändefors tvingades lämna återbud på grund av sjukdom klev Ellenö IK in med kort varsel som ersättare.',
+      'Matchen blev en oerhört tät och målsnål kamp med starkt försvarsspel från båda håll som stod 0–0 i halvtid.',
+      'I andra halvlek lyckades Ellenö spräcka nollan till 0–1. Futsal Boys pressade hårt för en kvittering i slutminuterna men fick inte in bollen. En stark kämpainsats i helgens andra match!',
     ],
-    goals: [],
+    goals: [
+      { minute: 32, team: 'Ellenö IK', scorer: 'Ellenö IK', currentScore: '0 - 1', description: 'Avgörande mål för Ellenö IK efter ett inspel från kanten.' },
+    ],
     timeline: [
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:15 Samling i Syltehallen' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:30 Taktikgenomgång inför söndagsmatchen' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:40 Matchuppvärmning' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:00 Avspark Futsal Boys vs Frändefors' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:45 Slutsignal och helgutvärdering' },
+      { minute: 0, type: 'PERIOD_START', description: 'Avspark i Syltehallen mot Ellenö IK (ersatte Frändefors pga sjukdom)' },
+      { minute: 25, type: 'PERIOD_START', description: 'Halvtid i Syltehallen (0–0)' },
+      { minute: 32, type: 'GOAL', description: 'MÅL! Ellenö IK tar ledningen med 0–1' },
+      { minute: 45, type: 'PERIOD_START', description: 'Slutsignal: Tuff 0–1-förlust efter stenhård kamp' },
     ],
     stats: {
-      shotsOnGoal: [0, 0],
-      totalShots: [0, 0],
-      corners: [0, 0],
-      fouls: [0, 0],
-      possession: [50, 50],
-      saves: [0, 0],
+      shotsOnGoal: [8, 6],
+      totalShots: [15, 12],
+      corners: [6, 4],
+      fouls: [3, 4],
+      possession: [52, 48],
+      saves: [5, 8],
     },
     lineup: {
       startingFive: [
@@ -685,9 +701,9 @@ export const futsalMatches: FutsalMatch[] = [
     },
     liveUpdates: [
       {
-        time: 'DUBBELMATCH',
-        title: 'Andra matchen på samma helg',
-        text: 'Futsal Boys ställs inför en intensiv helg med matcher både lördag och söndag för att bygga maxat matchtempo!',
+        time: 'SLUTRESULTAT',
+        title: 'Tät match mot Ellenö IK',
+        text: 'Ellenö IK ersatte Frändefors på grund av sjukdom. Matchen slutade 0–1 efter en tuff defensiv kamp.',
       },
     ],
   },
@@ -776,7 +792,8 @@ export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
       (m.slug === 'match-tif-polhem' && (idOrSlug === 'match-tif' || idOrSlug === 'tif')) ||
       (m.slug === 'match-funk' && (idOrSlug === 'funk' || idOrSlug === 'funkgrabbarna')) ||
       (m.slug === 'match-fargelanda' && idOrSlug === 'fargelanda') ||
-      (m.slug === 'match-framstad' && idOrSlug === 'framstad') ||
-      (m.slug === 'match-frandefors' && idOrSlug === 'frandefors')
+      (m.slug === 'match-framstad' && (idOrSlug === 'framstad' || idOrSlug === 'framestad')) ||
+      (m.slug === 'match-elleno' && (idOrSlug === 'elleno' || idOrSlug === 'match-frandefors' || idOrSlug === 'frandefors')) ||
+      (m.id === 'ev-match-frandefors' && (idOrSlug === 'match-frandefors' || idOrSlug === 'match-elleno' || idOrSlug === 'elleno' || idOrSlug === 'frandefors'))
   );
 };
