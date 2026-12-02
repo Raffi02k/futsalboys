@@ -234,61 +234,75 @@ export const SponsorsSection: React.FC = () => {
                 {sponsor.description}
               </p>
 
-              {/* If sponsor has an active video campaign, show quick teaser button */}
-              {sponsor.videoCampaign && (
+              {/* If sponsor has active video campaigns, show quick teaser buttons */}
+              {sponsor.videoCampaigns && sponsor.videoCampaigns.length > 0 && (
                 <div
                   style={{
-                    background: 'rgba(16, 255, 96, 0.08)',
-                    border: '1px solid rgba(16, 255, 96, 0.35)',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    border: `1px solid ${sponsor.accentColor}55`,
                     borderRadius: '10px',
-                    padding: '8px 12px',
+                    padding: '9px 12px',
                     marginBottom: '16px',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                    flexWrap: 'wrap',
+                    flexDirection: 'column',
+                    gap: '8px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  {sponsor.videoCampaigns.map((video) => (
                     <div
+                      key={video.id}
                       style={{
-                        width: '24px',
-                        height: '24px',
-                        borderRadius: '50%',
-                        background: 'var(--neon-green)',
-                        color: '#000',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
+                        justifyContent: 'space-between',
+                        gap: '8px',
+                        flexWrap: 'wrap',
                       }}
                     >
-                      <Play size={11} fill="#000" style={{ marginLeft: '1px' }} />
-                    </div>
-                    <span style={{ color: '#fff', fontSize: '12px', fontWeight: 700 }}>
-                      Sponsorvideo: 25g Challenge
-                    </span>
-                  </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: '140px' }}>
+                        <div
+                          style={{
+                            width: '22px',
+                            height: '22px',
+                            borderRadius: '50%',
+                            background: sponsor.accentColor,
+                            color: '#000',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                          }}
+                        >
+                          <Play size={10} fill="#000" style={{ marginLeft: '1px' }} />
+                        </div>
+                        <span style={{ color: '#fff', fontSize: '12px', fontWeight: 700, lineHeight: 1.2 }}>
+                          {video.shortTitle}
+                        </span>
+                      </div>
 
-                  <a
-                    href={sponsor.videoCampaign.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--neon btn--sm"
-                    style={{
-                      padding: '4px 10px',
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      textDecoration: 'none',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <span>SE VIDEO</span>
-                    <Instagram size={12} />
-                  </a>
+                      <a
+                        href={video.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          background: sponsor.accentColor,
+                          color: '#000000',
+                          borderRadius: '7px',
+                          padding: '4px 9px',
+                          fontSize: '10.5px',
+                          fontWeight: 800,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <span>SE VIDEO</span>
+                        <Instagram size={11} />
+                      </a>
+                    </div>
+                  ))}
                 </div>
               )}
 

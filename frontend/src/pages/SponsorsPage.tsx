@@ -8,6 +8,11 @@ export const SponsorsPage: React.FC = () => {
   // Duplicate for smooth marquee loop
   const marqueeSponsors = [...sponsorsList, ...sponsorsList, ...sponsorsList, ...sponsorsList];
 
+  // Flatten all active sponsor video campaigns cleanly
+  const allSponsorVideos = sponsorsList.flatMap((sponsor) =>
+    (sponsor.videoCampaigns || []).map((video) => ({ sponsor, video }))
+  );
+
   const renderSponsorLogo = (sponsor: Sponsor) => {
     return (
       <div
@@ -252,67 +257,99 @@ export const SponsorsPage: React.FC = () => {
                 {sponsor.description}
               </p>
 
-              {/* If sponsor has an active video campaign, show quick teaser */}
-              {sponsor.videoCampaign && (
+              {/* If sponsor has active video campaigns, show quick teaser links */}
+              {sponsor.videoCampaigns && sponsor.videoCampaigns.length > 0 && (
                 <div
                   style={{
-                    background: 'rgba(16, 255, 96, 0.08)',
-                    border: '1px solid rgba(16, 255, 96, 0.35)',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    border: `1px solid ${sponsor.accentColor}55`,
                     borderRadius: '12px',
                     padding: '12px 14px',
                     marginBottom: '18px',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    flexWrap: 'wrap',
+                    flexDirection: 'column',
+                    gap: '10px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div
-                      style={{
-                        width: '30px',
-                        height: '30px',
-                        borderRadius: '50%',
-                        background: 'var(--neon-green)',
-                        color: '#000',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                        boxShadow: '0 0 12px rgba(16, 255, 96, 0.4)',
-                      }}
-                    >
-                      <Play size={14} fill="#000" style={{ marginLeft: '2px' }} />
-                    </div>
-                    <div>
-                      <strong style={{ color: '#fff', fontSize: '13px', display: 'block', lineHeight: 1.2 }}>
-                        Sponsorvideo aktiv
-                      </strong>
-                      <span style={{ color: 'var(--neon-green)', fontSize: '11px', fontWeight: 700 }}>
-                        {sponsor.videoCampaign.title}
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href={sponsor.videoCampaign.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--neon btn--sm"
+                  <div
                     style={{
-                      padding: '6px 12px',
-                      fontSize: '11.5px',
-                      fontWeight: 800,
-                      textDecoration: 'none',
-                      display: 'inline-flex',
+                      display: 'flex',
                       alignItems: 'center',
-                      gap: '5px',
+                      gap: '6px',
+                      color: sponsor.accentColor,
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
                     }}
                   >
-                    <span>SE REEL</span>
-                    <Instagram size={13} />
-                  </a>
+                    <Video size={13} />
+                    <span>
+                      {sponsor.videoCampaigns.length > 1
+                        ? `${sponsor.videoCampaigns.length} Sponsorvideos aktiva`
+                        : 'Sponsorvideo aktiv'}
+                    </span>
+                  </div>
+
+                  {sponsor.videoCampaigns.map((video) => (
+                    <div
+                      key={video.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '10px',
+                        flexWrap: 'wrap',
+                        paddingTop: '8px',
+                        borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: '150px' }}>
+                        <div
+                          style={{
+                            width: '26px',
+                            height: '26px',
+                            borderRadius: '50%',
+                            background: sponsor.accentColor,
+                            color: '#000',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            boxShadow: `0 0 10px ${sponsor.glowColor}`,
+                          }}
+                        >
+                          <Play size={12} fill="#000" style={{ marginLeft: '2px' }} />
+                        </div>
+                        <span style={{ color: '#fff', fontSize: '12.5px', fontWeight: 700, lineHeight: 1.25 }}>
+                          {video.shortTitle}
+                        </span>
+                      </div>
+
+                      <a
+                        href={video.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          background: sponsor.accentColor,
+                          color: '#000000',
+                          borderRadius: '8px',
+                          padding: '5px 11px',
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          textDecoration: 'none',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          letterSpacing: '0.04em',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <span>SE REEL</span>
+                        <Instagram size={12} />
+                      </a>
+                    </div>
+                  ))}
                 </div>
               )}
 
@@ -361,7 +398,7 @@ export const SponsorsPage: React.FC = () => {
             position: 'relative',
             overflow: 'hidden',
           }}
-          aria-label="Sponsorvideo och innehållsproduktion för partners"
+          aria-label="Sponsorvideos och innehållsproduktion för partners"
         >
           {/* Subtle top neon accent line */}
           <div
@@ -371,273 +408,345 @@ export const SponsorsPage: React.FC = () => {
               left: 0,
               right: 0,
               height: '3px',
-              background: 'linear-gradient(90deg, transparent, var(--neon-green), transparent)',
+              background: 'linear-gradient(90deg, #00e5ff, var(--neon-green), transparent)',
             }}
           />
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: 'clamp(24px, 4vw, 48px)',
-              alignItems: 'center',
-            }}
-          >
-            {/* Left: Video Preview Card (Reel portrait thumbnail) */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <a
-                href="https://www.instagram.com/p/DgK3AzitYTU/"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '310px',
-                  aspectRatio: '9 / 16',
-                  borderRadius: '20px',
-                  overflow: 'hidden',
-                  border: '2px solid rgba(16, 255, 96, 0.5)',
-                  boxShadow: '0 16px 40px rgba(0,0,0,0.8), 0 0 25px rgba(16, 255, 96, 0.25)',
-                  display: 'block',
-                  textDecoration: 'none',
-                }}
-                title="Klicka för att se videon på Instagram: Adamas Wear Challenge"
-              >
-                <img
-                  src="/images/sponsers/Adamawear_sponser.JPG"
-                  alt="Adamas Wear Sponsorvideo Challenge"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
-                  }}
-                  loading="lazy"
-                />
-
-                {/* Dark gradient overlay */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.85) 100%)',
-                  }}
-                />
-
-                {/* Top Badge: REEL / SPONSORVIDEO */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '14px',
-                    left: '14px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: 'rgba(0, 0, 0, 0.75)',
-                    border: '1px solid rgba(16, 255, 96, 0.5)',
-                    backdropFilter: 'blur(8px)',
-                    padding: '5px 12px',
-                    borderRadius: '999px',
-                    color: 'var(--neon-green)',
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    letterSpacing: '0.08em',
-                  }}
-                >
-                  <Video size={13} />
-                  <span>SPONSOR REEL</span>
-                </div>
-
-                {/* Top Right: Instagram icon badge */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '14px',
-                    right: '14px',
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '50%',
-                    background: 'rgba(0, 0, 0, 0.75)',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#fff',
-                  }}
-                >
-                  <Instagram size={16} />
-                </div>
-
-                {/* Center Glowing Play Button */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: '50%',
-                    background: 'rgba(16, 255, 96, 0.95)',
-                    color: '#000',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 0 30px rgba(16, 255, 96, 0.7)',
-                  }}
-                >
-                  <Play size={26} fill="#000" style={{ marginLeft: '4px' }} />
-                </div>
-
-                {/* Bottom text overlay on video thumbnail */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    bottom: '16px',
-                    left: '16px',
-                    right: '16px',
-                  }}
-                >
-                  <span
-                    style={{
-                      color: 'var(--neon-green)',
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.1em',
-                      display: 'block',
-                      marginBottom: '4px',
-                    }}
-                  >
-                    Officiell Samarbetsvideo
-                  </span>
-                  <strong style={{ color: '#ffffff', fontSize: '15px', display: 'block', lineHeight: 1.25 }}>
-                    Adamas 25g Benskydd Challenge
-                  </strong>
-                  <span style={{ color: '#d0d8e0', fontSize: '12px', marginTop: '4px', display: 'block' }}>
-                    Klicka för att se videon på Instagram ▶
-                  </span>
-                </div>
-              </a>
+          {/* Section Intro Header */}
+          <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 36px' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                color: 'var(--neon-green)',
+                fontSize: '11.5px',
+                fontWeight: 800,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                marginBottom: '10px',
+              }}
+            >
+              <Sparkles size={15} />
+              <span>INNEHÅLLSPRODUKTION FÖR VÅRA PARTNERS</span>
             </div>
 
-            {/* Right: Explanation & Pitch for Prospective Sponsors */}
-            <div>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(30px, 4.5vw, 44px)',
+                color: '#ffffff',
+                margin: '0 0 14px',
+                lineHeight: 1.12,
+              }}
+            >
+              SÅ VISAR VI UPP <span className="text-neon">VÅRA SPONSORER</span>
+            </h2>
+
+            <p
+              style={{
+                color: '#d0d8e0',
+                fontSize: '15.5px',
+                lineHeight: 1.6,
+                margin: '0 auto 22px',
+              }}
+            >
+              Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer producerar vi challenges, produkttester och reels som når rakt in i målgruppen. Spana in våra senaste kampanjer för Abnormal Energy och Adamas Wear nedan:
+            </p>
+
+            {/* Value propositions row */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: '12px',
+              }}
+            >
               <div
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  color: 'var(--neon-green)',
-                  fontSize: '11.5px',
-                  fontWeight: 800,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  marginBottom: '10px',
+                  gap: '7px',
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '999px',
+                  padding: '6px 14px',
+                  fontSize: '12.5px',
+                  color: '#fff',
                 }}
               >
-                <Sparkles size={15} />
-                <span>INNEHÅLLSPRODUKTION FÖR VÅRA PARTNERS</span>
+                <ShieldCheck size={15} color="var(--neon-green)" />
+                <span>Kreativa reels & challenges</span>
               </div>
-
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(28px, 4vw, 40px)',
-                  color: '#ffffff',
-                  margin: '0 0 16px',
-                  lineHeight: 1.15,
-                }}
-              >
-                SÅ VISAR VI UPP <span className="text-neon">VÅRA SPONSORER</span>
-              </h2>
-
-              <p
-                style={{
-                  color: '#d0d8e0',
-                  fontSize: '15px',
-                  lineHeight: 1.6,
-                  marginBottom: '20px',
-                }}
-              >
-                Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer producerar vi challenges, produkt-tester och reels som når rakt in i målgruppen och bygger genuint varumärkesvärde.
-              </p>
-
               <div
                 style={{
-                  background: 'rgba(0, 0, 0, 0.45)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  background: 'rgba(255, 255, 255, 0.05)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: '14px',
-                  padding: '18px 20px',
-                  marginBottom: '24px',
+                  borderRadius: '999px',
+                  padding: '6px 14px',
+                  fontSize: '12.5px',
+                  color: '#fff',
                 }}
               >
-                <strong style={{ color: 'var(--neon-green)', fontSize: '14px', display: 'block', marginBottom: '8px' }}>
-                  CASE: ADAMAS WEAR 25G CHALLENGE
-                </strong>
-                <p style={{ color: 'var(--silver-dim)', fontSize: '13.5px', lineHeight: 1.55, margin: 0 }}>
-                  Hur lite kan ett par benskydd egentligen väga? Bara 25 gram! Tillsammans med Adamas Wear körde Futsal Boys en live-vågchallenge i truppen där grabbarna fick gissa vikten och tävla om ett par benskydd. Videon skapade enormt engagemang med hundratals reaktioner och kommentarer!
-                </p>
+                <Flame size={15} color="var(--neon-green)" />
+                <span>Genuin produktplacering på planen</span>
               </div>
-
-              {/* Bullet highlights */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#fff', fontSize: '14px' }}>
-                  <ShieldCheck size={18} color="var(--neon-green)" style={{ flexShrink: 0 }} />
-                  <span>Kreativa sociala medier-reels med humor, tävling och lagkänsla</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#fff', fontSize: '14px' }}>
-                  <Flame size={18} color="var(--neon-green)" style={{ flexShrink: 0 }} />
-                  <span>Genuin produktplacering som faktiskt används av spelarna på planen</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#fff', fontSize: '14px' }}>
-                  <Zap size={18} color="var(--neon-green)" style={{ flexShrink: 0 }} />
-                  <span>Direkt exponering till tusentals engagerade sport- och futsalintresserade</span>
-                </div>
-              </div>
-
-              {/* Call-to-action buttons */}
-              <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-                <a
-                  href="https://www.instagram.com/p/DgK3AzitYTU/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--neon"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '12px 22px',
-                    fontSize: '13.5px',
-                    fontWeight: 800,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <Play size={16} fill="currentColor" />
-                  <span>SE SPONSORVIDEON (INSTAGRAM)</span>
-                  <ExternalLink size={14} />
-                </a>
-
-                <a
-                  href="https://adamaswear.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--outline"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '12px 20px',
-                    fontSize: '13.5px',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                  }}
-                >
-                  <span>BESÖK ADAMASWEAR.COM</span>
-                  <ExternalLink size={14} />
-                </a>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderRadius: '999px',
+                  padding: '6px 14px',
+                  fontSize: '12.5px',
+                  color: '#fff',
+                }}
+              >
+                <Zap size={15} color="var(--neon-green)" />
+                <span>Direkt exponering till tusentals följare</span>
               </div>
             </div>
+          </div>
+
+          {/* All Sponsor Videos Grid */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gap: '24px',
+              alignItems: 'stretch',
+            }}
+          >
+            {allSponsorVideos.map(({ sponsor, video }) => (
+              <div
+                key={video.id}
+                style={{
+                  background: 'rgba(6, 10, 15, 0.85)',
+                  border: `1px solid ${sponsor.accentColor}44`,
+                  borderRadius: '20px',
+                  padding: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  boxShadow: `0 12px 32px rgba(0, 0, 0, 0.5)`,
+                }}
+              >
+                {/* 9:16 Video Preview Card */}
+                <a
+                  href={video.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    aspectRatio: '9 / 13',
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    border: `2px solid ${sponsor.accentColor}88`,
+                    boxShadow: `0 10px 28px rgba(0, 0, 0, 0.7), 0 0 18px ${sponsor.glowColor}`,
+                    display: 'block',
+                    textDecoration: 'none',
+                    marginBottom: '18px',
+                  }}
+                  title={`Klicka för att se videon på Instagram: ${video.title}`}
+                >
+                  <img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                      display: 'block',
+                    }}
+                    loading="lazy"
+                  />
+
+                  {/* Dark gradient overlay */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background:
+                        'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.88) 100%)',
+                    }}
+                  />
+
+                  {/* Top Badge: SPONSOR REEL */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      left: '12px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      background: 'rgba(0, 0, 0, 0.78)',
+                      border: `1px solid ${sponsor.accentColor}88`,
+                      backdropFilter: 'blur(8px)',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      color: sponsor.accentColor,
+                      fontSize: '10.5px',
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
+                    }}
+                  >
+                    <Video size={12} />
+                    <span>{video.badge}</span>
+                  </div>
+
+                  {/* Top Right: Instagram icon badge */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '12px',
+                      right: '12px',
+                      width: '30px',
+                      height: '30px',
+                      borderRadius: '50%',
+                      background: 'rgba(0, 0, 0, 0.78)',
+                      border: '1px solid rgba(255, 255, 255, 0.22)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#fff',
+                    }}
+                  >
+                    <Instagram size={15} />
+                  </div>
+
+                  {/* Center Glowing Play Button */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '50%',
+                      left: '50%',
+                      transform: 'translate(-50%, -50%)',
+                      width: '58px',
+                      height: '58px',
+                      borderRadius: '50%',
+                      background: sponsor.accentColor,
+                      color: '#000',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: `0 0 26px ${sponsor.glowColor}`,
+                    }}
+                  >
+                    <Play size={24} fill="#000" style={{ marginLeft: '3px' }} />
+                  </div>
+
+                  {/* Bottom text overlay on video thumbnail */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '14px',
+                      left: '14px',
+                      right: '14px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        color: sponsor.accentColor,
+                        fontSize: '10.5px',
+                        fontWeight: 800,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.1em',
+                        display: 'block',
+                        marginBottom: '3px',
+                      }}
+                    >
+                      {sponsor.name} • {sponsor.instagramHandle}
+                    </span>
+                    <strong style={{ color: '#ffffff', fontSize: '15px', display: 'block', lineHeight: 1.25 }}>
+                      {video.title}
+                    </strong>
+                  </div>
+                </a>
+
+                {/* Video details below thumbnail */}
+                <p
+                  style={{
+                    color: '#ffffff',
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    margin: '0 0 8px',
+                    lineHeight: 1.35,
+                  }}
+                >
+                  {video.tagline}
+                </p>
+
+                <p
+                  style={{
+                    color: 'var(--silver-dim)',
+                    fontSize: '13px',
+                    lineHeight: 1.55,
+                    margin: '0 0 18px',
+                    flex: 1,
+                  }}
+                >
+                  {video.description}
+                </p>
+
+                {/* Card Actions */}
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <a
+                    href={video.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      flex: 1,
+                      minWidth: '150px',
+                      background: sponsor.accentColor,
+                      color: '#000000',
+                      borderRadius: '10px',
+                      padding: '10px 14px',
+                      fontSize: '12.5px',
+                      fontWeight: 800,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '7px',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    <Play size={14} fill="#000" />
+                    <span>SE VIDEO (INSTAGRAM)</span>
+                  </a>
+
+                  <a
+                    href={sponsor.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline"
+                    style={{
+                      padding: '10px 14px',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '5px',
+                      borderColor: `${sponsor.accentColor}55`,
+                    }}
+                    title={`Besök ${sponsor.displayUrl}`}
+                  >
+                    <span>{sponsor.displayUrl}</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 

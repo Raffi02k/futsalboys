@@ -1,5 +1,7 @@
 export interface SponsorVideo {
+  id: string;
   title: string;
+  shortTitle: string;
   tagline: string;
   description: string;
   thumbnail: string;
@@ -22,7 +24,7 @@ export interface Sponsor {
   accentColor: string;
   glowColor: string;
   instagramHandle: string;
-  videoCampaign?: SponsorVideo;
+  videoCampaigns?: SponsorVideo[];
 }
 
 export const sponsorsList: Sponsor[] = [
@@ -40,6 +42,28 @@ export const sponsorsList: Sponsor[] = [
     accentColor: '#00e5ff',
     glowColor: 'rgba(0, 229, 255, 0.45)',
     instagramHandle: '@drinkabnormal',
+    videoCampaigns: [
+      {
+        id: 'abnormal-tavling',
+        title: 'Burk-Challenge: Futsal Boys vs Ellenö',
+        shortTitle: 'Prickskytte vs Ellenö',
+        tagline: 'Vem träffar Abnormal-burken från halva plan först?',
+        description: 'Fyra prickskyttar (Raffi & Marcelo mot Elias & Ahmad från Ellenö IK), en Abnormal-burk och halva planen emellan. Klarar någon av utmaningen eller blir det bara snedträffar?',
+        thumbnail: '/images/sponsers/abnormal_tavling.JPG',
+        instagramUrl: 'https://www.instagram.com/p/DgaptBgg-Yw/',
+        badge: 'SPONSOR CHALLENGE',
+      },
+      {
+        id: 'abnormal-testa',
+        title: 'Stort Smaktest med Futsal Boys',
+        shortTitle: 'Smaktest: Smithy, Peach & Cherrange',
+        tagline: 'Futsal Boys testar alla smaker av Abnormal Energy!',
+        description: 'Hela laget får säga sitt när vi testar smakerna Smithy (grönt äpple), Peach och Cherrange. Vilken smak koras till lagets absoluta favorit?',
+        thumbnail: '/images/sponsers/abnormal_testa.JPG',
+        instagramUrl: 'https://www.instagram.com/p/DgXnnv2N1jh/',
+        badge: 'PRODUKTTEST REEL',
+      },
+    ],
   },
   {
     id: 'wildchips',
@@ -70,18 +94,22 @@ export const sponsorsList: Sponsor[] = [
     accentColor: '#10ff60',
     glowColor: 'rgba(16, 255, 96, 0.45)',
     instagramHandle: '@adamaswear',
-    videoCampaign: {
-      title: 'Adamas 25g Benskydd Challenge',
-      tagline: 'Hur lite kan ett par benskydd egentligen väga? Bara 25 gram!',
-      description: 'I samarbete med Adamas Wear körde Futsal Boys en live-vågchallenge i truppen: vem gissar närmast vikten på de sjukt lätta 25-grams-skydden? Vinnaren kammade hem ett par benskydd. Se videon för att upptäcka hur vi skapar engagerande, unika sponsorkampanjer för våra partners!',
-      thumbnail: '/images/sponsers/Adamawear_sponser.JPG',
-      instagramUrl: 'https://www.instagram.com/p/DgK3AzitYTU/',
-      badge: 'SPONSORKAMPANJ & VIDEO',
-      highlightPoints: [
-        'Kreativa reels & challenges anpassade för sociala medier',
-        'Genuin produktplacering som används av spelarna på planen',
-        'Direkt exponering till tusentals engagerade sport- och futsalintresserade',
-      ],
-    },
+    videoCampaigns: [
+      {
+        id: 'adamas-25g',
+        title: 'Adamas 25g Benskydd Challenge',
+        shortTitle: '25g Benskydd Challenge',
+        tagline: 'Hur lite kan ett par benskydd egentligen väga? Bara 25 gram!',
+        description: 'I samarbete med Adamas Wear körde Futsal Boys en live-vågchallenge i truppen: vem gissar närmast vikten på de sjukt lätta 25-grams-skydden? Vinnaren kammade hem ett par benskydd!',
+        thumbnail: '/images/sponsers/Adamawear_sponser.JPG',
+        instagramUrl: 'https://www.instagram.com/p/DgK3AzitYTU/',
+        badge: 'SPONSORKAMPANJ',
+        highlightPoints: [
+          'Kreativa reels & challenges anpassade för sociala medier',
+          'Genuin produktplacering som används av spelarna på planen',
+          'Direkt exponering till tusentals engagerade sport- och futsalintresserade',
+        ],
+      },
+    ],
   },
 ];
