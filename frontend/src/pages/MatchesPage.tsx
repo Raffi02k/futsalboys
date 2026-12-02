@@ -31,6 +31,7 @@ import {
 import { siteConfig } from '../content/siteContent';
 
 const INITIAL_UPCOMING_LIMIT = 5;
+const INITIAL_MATCHES_WINDOW = 2;
 
 // ============================================================================
 // CUPTRUPPEN TILL FÄRGELANDA FUTSAL CUP 2026:
@@ -176,7 +177,6 @@ export const MatchesPage: React.FC = () => {
   const [showPastSchedule, setShowPastSchedule] = useState(false);
   const [showAllPastSchedule, setShowAllPastSchedule] = useState(false);
   const [showAllUpcomingMatches, setShowAllUpcomingMatches] = useState(false);
-  const [showPastMatches, setShowPastMatches] = useState(false);
   const [showAllPastMatches, setShowAllPastMatches] = useState(false);
   const [currentCupIndex, setCurrentCupIndex] = useState(0);
 
@@ -388,13 +388,13 @@ export const MatchesPage: React.FC = () => {
 
   const visibleUpcomingMatches = showAllUpcomingMatches
     ? upcomingMatchesList
-    : upcomingMatchesList.slice(0, INITIAL_UPCOMING_LIMIT);
-  const hasMoreUpcomingMatches = upcomingMatchesList.length > INITIAL_UPCOMING_LIMIT;
+    : upcomingMatchesList.slice(0, INITIAL_MATCHES_WINDOW);
+  const hasMoreUpcomingMatches = upcomingMatchesList.length > INITIAL_MATCHES_WINDOW;
 
   const visiblePastMatches = showAllPastMatches
     ? pastMatchesList
-    : pastMatchesList.slice(-INITIAL_UPCOMING_LIMIT);
-const hasMorePastMatches = pastMatchesList.length > INITIAL_UPCOMING_LIMIT;
+    : pastMatchesList.slice(-INITIAL_MATCHES_WINDOW);
+  const hasMorePastMatches = pastMatchesList.length > INITIAL_MATCHES_WINDOW;
 
 const renderMatchCard = (m: FutsalMatch, isPast: boolean) => {
   const isToday = m.isoDate === todayIso;
@@ -1568,7 +1568,7 @@ return (
         </div>
 
         {/* ==================================================================
-            4. MATCHER FRÅN IDAG & FRAMÅT + TIDIGARE RESULTAT
+            4. MATCHER: SENASTE 2 INNAN + KOMMANDE FRÅN IDAG & FRAMÅT
            ================================================================== */}
         <div style={{ marginBottom: '64px' }}>
           <div style={{ marginBottom: '24px' }}>
@@ -1586,18 +1586,18 @@ return (
               }}
             >
               <Calendar size={15} />
-              <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT • {upcomingMatchesList.length} KOMMANDE</span>
+              <span>SENASTE {Math.min(INITIAL_MATCHES_WINDOW, pastMatchesList.length)} SPELADE & KOMMANDE FRAMÅT</span>
             </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: '#fff', margin: 0 }}>
               KOMMANDE <span className="text-neon">MATCHER</span> & RESULTAT
             </h2>
             <p style={{ color: 'var(--silver-dim)', fontSize: '14px', marginTop: '6px' }}>
-              Visar matcher från och med idag ({todayLabel}) och framåt. Öppna tidigare matcher ovanför listan eller visa fler framåt nedanför.
+              Visar de senaste {INITIAL_MATCHES_WINDOW} spelade matcherna och kommande matcher från och med idag ({todayLabel}). Öppna äldre resultat högst upp eller visa fler framåt nedanför.
             </p>
           </div>
 
-          {/* TOP BAR: Open/Close Past Matches & Results ABOVE today-forward matches */}
-          {pastMatchesList.length > 0 && (
+          {/* TOP BAR: Open/Close Older Past Matches ABOVE the 2 most recent past matches */}
+          {hasMorePastMatches && (
             <div
               style={{
                 display: 'flex',
@@ -1605,83 +1605,59 @@ return (
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: '12px',
-                marginBottom: '18px',
+                marginBottom: '16px',
               }}
             >
               <button
                 type="button"
-                onClick={() => setShowPastMatches((prev) => !prev)}
+                onClick={() => setShowAllPastMatches((prev) => !prev)}
                 className="btn btn--outline btn--sm"
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
               >
                 <History size={15} />
                 <span>
-                  {showPastMatches
-                    ? `DÖLJ TIDIGARE MATCHER (${pastMatchesList.length})`
-                    : `VISA TIDIGARE MATCHER & RESULTAT (${pastMatchesList.length})`}
+                  {showAllPastMatches
+                    ? 'DÖLJ TIDIGARE MATCHER'
+                    : `VISA TIDIGARE MATCHER (+${pastMatchesList.length - INITIAL_MATCHES_WINDOW})`}
                 </span>
-                {showPastMatches ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                {showAllPastMatches ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
               </button>
 
-              {showPastMatches && (
-                <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
-                  Visar {visiblePastMatches.length} av {pastMatchesList.length} spelade
-                </span>
-              )}
+              <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
+                Visar {visiblePastMatches.length} av {pastMatchesList.length} spelade
+              </span>
             </div>
           )}
 
-          {/* Collapsible Past Match Results ABOVE today */}
-          {showPastMatches && pastMatchesList.length > 0 && (
-            <div
-              style={{
-                marginBottom: '26px',
-                paddingBottom: '22px',
-                borderBottom: '1px dashed rgba(16, 255, 96, 0.35)',
-              }}
-            >
-              {hasMorePastMatches && (
-                <div style={{ marginBottom: '14px' }}>
-                  <button
-                    type="button"
-                    onClick={() => setShowAllPastMatches((prev) => !prev)}
-                    className="btn btn--outline btn--sm"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                  >
-                    <span>
-                      {showAllPastMatches
-                        ? 'DÖLJ ÄLDRE MATCHER'
-                        : `VISA ÄLDRE MATCHER (+${pastMatchesList.length - INITIAL_UPCOMING_LIMIT})`}
-                    </span>
-                    {showAllPastMatches ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
-                  </button>
-                </div>
-              )}
-
+          {/* Always visible: Recent Past Matches (2 by default, all when expanded) */}
+          {visiblePastMatches.length > 0 && (
+            <div style={{ marginBottom: '22px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {visiblePastMatches.map((m) => renderMatchCard(m, true))}
               </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginTop: '20px',
-                  color: 'var(--neon-green)',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                <Calendar size={14} />
-                <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT</span>
-              </div>
             </div>
           )}
 
-          {/* Upcoming Matches (today forward, max 5 + View More below) */}
+          {/* Timeline Divider: Today & Forward */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '10px 0 14px',
+              borderTop: '1px dashed rgba(16, 255, 96, 0.35)',
+              color: 'var(--neon-green)',
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+            }}
+          >
+            <Calendar size={14} />
+            <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT • {upcomingMatchesList.length} KOMMANDE</span>
+          </div>
+
+          {/* Upcoming Matches (today forward, 2 initially + View More below) */}
           {visibleUpcomingMatches.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               {visibleUpcomingMatches.map((m) => renderMatchCard(m, false))}
@@ -1702,7 +1678,7 @@ return (
             </div>
           )}
 
-          {/* BOTTOM BAR: View more forward matches (>5 upcoming) */}
+          {/* BOTTOM BAR: View more forward matches (>2 upcoming) */}
           {upcomingMatchesList.length > 0 && (
             <div
               style={{
@@ -1727,7 +1703,7 @@ return (
                     <span>
                       {showAllUpcomingMatches
                         ? 'VISA FÄRRE'
-                        : `VISA FLER FRAMÅT (+${upcomingMatchesList.length - INITIAL_UPCOMING_LIMIT})`}
+                        : `VISA FLER FRAMÅT (+${upcomingMatchesList.length - INITIAL_MATCHES_WINDOW})`}
                     </span>
                     {showAllUpcomingMatches ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                   </button>
