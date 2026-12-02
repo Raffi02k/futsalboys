@@ -301,11 +301,11 @@ export const MatchDetailPage: React.FC = () => {
                 </span>
               </div>
               <Link
-                to="/matcher/match-funk"
+                to="/matcher/match-elleno"
                 className="btn btn--outline btn--sm"
                 style={{ padding: '6px 14px', fontSize: '12px', borderColor: 'rgba(255,255,255,0.25)' }}
               >
-                <span>SE SENASTE RESULTAT (0–3 MOT FUNK) →</span>
+                <span>SE SENASTE RESULTAT (0–1 MOT ELLENÖ IK) →</span>
               </Link>
             </div>
           )}
@@ -370,6 +370,68 @@ export const MatchDetailPage: React.FC = () => {
             </a>
           </div>
         </div>
+
+        {/* ==================================================================
+            MATCHDAY BANNERS / AFFISCHER (OM DET FINNS)
+           ================================================================== */}
+        {(match.bannerImage || match.posterImage) && (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns:
+                match.bannerImage && match.posterImage
+                  ? 'repeat(auto-fit, minmax(280px, 1fr))'
+                  : '1fr',
+              gap: '20px',
+              marginBottom: '28px',
+              alignItems: 'stretch',
+            }}
+          >
+            {match.bannerImage && (
+              <div
+                style={{
+                  borderRadius: '18px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(16, 255, 96, 0.45)',
+                  boxShadow: '0 14px 36px rgba(0,0,0,0.65), 0 0 22px rgba(16, 255, 96, 0.14)',
+                  background: '#090d12',
+                }}
+              >
+                <img
+                  src={match.bannerImage}
+                  alt={`${match.homeTeam} vs ${match.awayTeam} Matchbanner`}
+                  style={{ width: '100%', height: '100%', maxHeight: '420px', objectFit: 'cover', display: 'block' }}
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            {match.posterImage && (
+              <div
+                style={{
+                  borderRadius: '18px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(255, 215, 0, 0.45)',
+                  boxShadow: '0 14px 36px rgba(0,0,0,0.65)',
+                  background: '#090d12',
+                }}
+              >
+                <img
+                  src={match.posterImage}
+                  alt={`${match.homeTeam} vs ${match.awayTeam} Matchaffisch`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    maxHeight: '420px',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                  loading="lazy"
+                />
+              </div>
+            )}
+          </div>
+        )}
 
         {/* ==================================================================
             MATCH DETAIL TABS

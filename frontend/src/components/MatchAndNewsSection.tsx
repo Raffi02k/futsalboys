@@ -159,12 +159,42 @@ export const MatchAndNewsSection: React.FC = () => {
                 {upcomingMatch.competition}
               </span>
 
+              {/* Official Match Banner Graphic */}
+              {upcomingMatch.bannerImage && (
+                <Link
+                  to="/matcher/match-tif-polhem"
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    borderRadius: '14px',
+                    overflow: 'hidden',
+                    border: '1px solid rgba(16, 255, 96, 0.45)',
+                    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(16, 255, 96, 0.14)',
+                    marginTop: '12px',
+                    marginBottom: '6px',
+                  }}
+                >
+                  <img
+                    src={upcomingMatch.bannerImage}
+                    alt={`${upcomingMatch.homeTeam} vs ${upcomingMatch.awayTeam} Matchbanner`}
+                    style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
+                    loading="lazy"
+                  />
+                </Link>
+              )}
+
               {/* Match Fixture Teams */}
               <div className="match-fixture-box">
                 <div className="match-team">
                   {upcomingMatch.homeTeam.includes('FUTSAL BOYS') ? (
                     <img
                       src={siteConfig.logoUrl}
+                      alt={upcomingMatch.homeTeam}
+                      className="match-team__logo"
+                    />
+                  ) : upcomingMatch.homeLogo ? (
+                    <img
+                      src={upcomingMatch.homeLogo}
                       alt={upcomingMatch.homeTeam}
                       className="match-team__logo"
                     />
@@ -182,6 +212,12 @@ export const MatchAndNewsSection: React.FC = () => {
                   {upcomingMatch.awayTeam.includes('FUTSAL BOYS') ? (
                     <img
                       src={siteConfig.logoUrl}
+                      alt={upcomingMatch.awayTeam}
+                      className="match-team__logo"
+                    />
+                  ) : upcomingMatch.awayLogo ? (
+                    <img
+                      src={upcomingMatch.awayLogo}
                       alt={upcomingMatch.awayTeam}
                       className="match-team__logo"
                     />

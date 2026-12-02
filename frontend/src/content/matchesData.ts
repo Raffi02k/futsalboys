@@ -46,6 +46,8 @@ export interface FutsalMatch {
   awayTeam: string;
   homeLogo?: string;
   awayLogo?: string;
+  bannerImage?: string;
+  posterImage?: string;
   isHome: boolean;
   competition: string;
   stage?: string;
@@ -733,6 +735,8 @@ export const futsalMatches: FutsalMatch[] = [
     homeTeam: 'Futsal Boys',
     awayTeam: 'TIF',
     awayLogo: '/brand/tif.png',
+    bannerImage: '/images/matchBaner/match_baner.JPG',
+    posterImage: '/images/matchBaner/match_baner_2.JPG',
     isHome: true,
     competition: 'Officiell Träningsmatch',
     stage: 'Genrep inför Färgelanda Futsal Cup',

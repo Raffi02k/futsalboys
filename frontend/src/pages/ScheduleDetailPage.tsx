@@ -132,23 +132,57 @@ export const ScheduleDetailPage: React.FC = () => {
             </div>
           )}
 
-          {/* Event Poster / Cup Image */}
-          {event.image && (
+          {/* Event Poster / Match Banners */}
+          {(event.image || event.posterImage) && (
             <div
               style={{
+                display: 'grid',
+                gridTemplateColumns:
+                  event.image && event.posterImage
+                    ? 'repeat(auto-fit, minmax(260px, 1fr))'
+                    : '1fr',
+                gap: '16px',
                 margin: '24px 0 20px',
-                borderRadius: '16px',
-                overflow: 'hidden',
-                border: '1px solid var(--border-neon)',
-                boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
-                maxHeight: '380px',
+                alignItems: 'stretch',
               }}
             >
-              <img
-                src={event.image}
-                alt={event.title}
-                style={{ width: '100%', height: '100%', maxHeight: '380px', objectFit: 'cover', display: 'block' }}
-              />
+              {event.image && (
+                <div
+                  style={{
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    border: '1px solid var(--border-neon)',
+                    boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
+                    maxHeight: '400px',
+                    background: '#090d12',
+                  }}
+                >
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    style={{ width: '100%', height: '100%', maxHeight: '400px', objectFit: 'cover', display: 'block' }}
+                  />
+                </div>
+              )}
+
+              {event.posterImage && (
+                <div
+                  style={{
+                    borderRadius: '16px',
+                    overflow: 'hidden',
+                    border: '1px solid rgba(255, 215, 0, 0.45)',
+                    boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
+                    maxHeight: '400px',
+                    background: '#090d12',
+                  }}
+                >
+                  <img
+                    src={event.posterImage}
+                    alt={`${event.title} Affisch`}
+                    style={{ width: '100%', height: '100%', maxHeight: '400px', objectFit: 'contain', display: 'block' }}
+                  />
+                </div>
+              )}
             </div>
           )}
 

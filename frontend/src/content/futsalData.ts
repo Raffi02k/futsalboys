@@ -156,6 +156,7 @@ export interface ScheduleEvent {
   classes?: string;
   isUpcoming?: boolean;
   image?: string;
+  posterImage?: string;
   blogUrl?: string;
   importantNotice?: string;
   trainingPhases?: TrainingPhase[];
@@ -639,7 +640,8 @@ export const winterSchedule: ScheduleEvent[] = [
     leaders: ['Raffi Medz', 'Elvis Mesic', 'Marcelo Villa'],
     spectatorInfo: 'Fri entré! Kom och heja fram laget i säsongens sista träningsmatch i Syltehallen.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Syltehallen+Trollhättan',
-    image: '/brand/tif.png',
+    image: '/images/matchBaner/match_baner.JPG',
+    posterImage: '/images/matchBaner/match_baner_2.JPG',
     isUpcoming: true,
   },
   {
@@ -855,6 +857,8 @@ export interface UpcomingMatch {
   awayTeam: string;
   homeLogo?: string;
   awayLogo?: string;
+  bannerImage?: string;
+  posterImage?: string;
   date: string;
   time: string;
   venue: string;
@@ -866,6 +870,8 @@ export const upcomingMatch: UpcomingMatch = {
   homeTeam: 'FUTSAL BOYS',
   awayTeam: 'TIF',
   awayLogo: '/brand/tif.png',
+  bannerImage: '/images/matchBaner/match_baner.JPG',
+  posterImage: '/images/matchBaner/match_baner_2.JPG',
   date: 'SÖNDAG, 6 DECEMBER 2026',
   time: '21:00',
   venue: 'SYLTEHALLEN, TROLLHÄTTAN',
