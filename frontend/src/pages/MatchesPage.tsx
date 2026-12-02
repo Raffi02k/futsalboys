@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Calendar,
@@ -6,6 +6,9 @@ import {
   Clock,
   ChevronRight,
   ChevronLeft,
+  ChevronDown,
+  ChevronUp,
+  History,
   ExternalLink,
   ShieldCheck,
   Flame,
@@ -13,8 +16,16 @@ import {
   Users,
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
-import { upcomingMatch, clubNewsList, winterSchedule } from '../content/futsalData';
+import {
+  upcomingMatch,
+  clubNewsList,
+  winterSchedule,
+  partitionScheduleByDate,
+  ScheduleEvent,
+} from '../content/futsalData';
 import { siteConfig } from '../content/siteContent';
+
+const INITIAL_UPCOMING_LIMIT = 5;
 
 // ============================================================================
 // CUPTRUPPEN TILL FÄRGELANDA FUTSAL CUP 2026:
@@ -156,6 +167,8 @@ export const featuredCups: FeaturedCup[] = [
 
 export const MatchesPage: React.FC = () => {
   const [scheduleFilter, setScheduleFilter] = useState<'ALL' | 'TRÄNING' | 'MATCH' | 'CUP'>('ALL');
+  const [showAllUpcomingSchedule, setShowAllUpcomingSchedule] = useState(false);
+  const [showPastSchedule, setShowPastSchedule] = useState(false);
   const [currentCupIndex, setCurrentCupIndex] = useState(0);
 
   const currentCup = featuredCups[currentCupIndex];
@@ -199,9 +212,161 @@ export const MatchesPage: React.FC = () => {
     return () => clearInterval(interval);
   }, [currentCup.targetDate]);
 
-  const filteredSchedule = winterSchedule.filter(
+  const { todayIso, todayLabel, upcoming: allUpcomingSchedule, past: allPastSchedule } = useMemo(
+    () => partitionScheduleByDate(winterSchedule),
+    []
+  );
+
+  const filteredUpcomingSchedule = allUpcomingSchedule.filter(
     (item) => scheduleFilter === 'ALL' || item.type === scheduleFilter
   );
+  const filteredPastSchedule = allPastSchedule.filter(
+    (item) => scheduleFilter === 'ALL' || item.type === scheduleFilter
+  );
+
+  const visibleUpcomingSchedule = showAllUpcomingSchedule
+    ? filteredUpcomingSchedule
+    : filteredUpcomingSchedule.slice(0, INITIAL_UPCOMING_LIMIT);
+  const hasMoreUpcomingSchedule = filteredUpcomingSchedule.length > INITIAL_UPCOMING_LIMIT;
+
+  const renderScheduleCard = (ev: ScheduleEvent, isPast: boolean) => {
+    const [dayNum, monthStr] = ev.date.split(' ');
+    const targetUrl = ev.type === 'MATCH' ? `/matcher/${ev.slug}` : `/schema/${ev.slug}`;
+    const isToday = ev.isoDate === todayIso;
+
+    return (
+      <Link
+        to={targetUrl}
+        key={ev.id}
+        className={`schedule-card schedule-card--clickable schedule-card--${ev.type === 'TRÄNING' ? 'training' : ev.type === 'MATCH' ? 'match' : 'cup'}`}
+        style={{
+          textDecoration: 'none',
+          color: 'inherit',
+          opacity: isPast ? 0.72 : 1,
+          borderColor: isToday ? 'var(--neon-green)' : undefined,
+        }}
+      >
+        {/* Date badge */}
+        <div className="schedule-card__date-box">
+          <span className="schedule-card__day">{dayNum}</span>
+          <span className="schedule-card__month">{monthStr}</span>
+          <span className="schedule-card__weekday">{ev.dayOfWeek}</span>
+        </div>
+
+        {/* Body content */}
+        <div className="schedule-card__body">
+          <div className="schedule-card__header-line">
+            <span
+              className={`schedule-badge ${
+                ev.type === 'TRÄNING'
+                  ? 'schedule-badge--traning'
+                  : ev.type === 'MATCH'
+                  ? 'schedule-badge--match'
+                  : 'schedule-badge--cup'
+              }`}
+            >
+              {ev.type === 'TRÄNING' && <Flame size={12} />}
+              {ev.type === 'MATCH' && <ShieldCheck size={12} />}
+              {ev.type === 'CUP' && <Trophy size={12} />}
+              <span>
+                {ev.type === 'MATCH' ? 'TRÄNINGSMATCH' : ev.type === 'CUP' ? 'CUP • HELDAG' : 'TRÄNING'}
+              </span>
+            </span>
+
+            {isToday && (
+              <span
+                style={{
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  padding: '3px 8px',
+                  borderRadius: '5px',
+                  background: 'var(--neon-green)',
+                  color: '#000',
+                  letterSpacing: '0.06em',
+                }}
+              >
+                IDAG
+              </span>
+            )}
+
+            {isPast && (
+              <span
+                style={{
+                  fontSize: '10.5px',
+                  fontWeight: 700,
+                  padding: '3px 8px',
+                  borderRadius: '5px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  color: 'var(--silver-dim)',
+                  letterSpacing: '0.05em',
+                }}
+              >
+                GENOMFÖRD
+              </span>
+            )}
+
+            <span className="schedule-card__time">
+              <Clock size={14} />
+              <span>{ev.time}</span>
+            </span>
+          </div>
+
+          <h3 className="schedule-card__title">{ev.title}</h3>
+
+          <div className="schedule-card__venue">
+            <MapPin size={15} className="text-neon" />
+            <span>{ev.venue}, {ev.city}</span>
+          </div>
+
+          <p className="schedule-card__desc">{ev.description}</p>
+
+          {ev.importantNotice && (
+            <div
+              style={{
+                marginTop: '10px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 10px',
+                borderRadius: '6px',
+                background: 'rgba(255, 180, 0, 0.12)',
+                border: '1px solid rgba(255, 180, 0, 0.35)',
+                color: '#ffb400',
+                fontSize: '12px',
+                fontWeight: 700,
+              }}
+            >
+              <span>⚠️ OBS: Insläpp endast med tagg – kom i god tid!</span>
+            </div>
+          )}
+        </div>
+
+        {/* Side action/status */}
+        <div className="schedule-card__side">
+          {ev.type === 'MATCH' && (
+            <span className="schedule-status-pill schedule-status-pill--match">
+              MOTSTÅND: {ev.opponent}
+            </span>
+          )}
+          {ev.type === 'TRÄNING' && (
+            <span className="schedule-status-pill schedule-status-pill--training">
+              TRÄNINGSPASS
+            </span>
+          )}
+          {ev.type === 'CUP' && (
+            <span className="schedule-status-pill schedule-status-pill--cup">
+              PROCUP TURNERING
+            </span>
+          )}
+
+          <div className="schedule-card__readmore">
+            <span>{ev.type === 'MATCH' ? 'FÖLJ RESULTAT & INFO' : 'LÄS MER & DETALJER'}</span>
+            <ChevronRight size={14} />
+          </div>
+        </div>
+      </Link>
+    );
+  };
 
   const pastMatches = [
     {
@@ -883,59 +1048,71 @@ export const MatchesPage: React.FC = () => {
                   }}
                 >
                   <Calendar size={15} />
-                  <span>OFFICIELLT SPELPROGRAM • {winterSchedule.length} AKTIVITETER</span>
+                  <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT • {allUpcomingSchedule.length} KOMMANDE</span>
                 </div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#fff', margin: 0 }}>
                   VINTERSÄSONGEN <span className="text-neon">2026 / 2027</span>
                 </h2>
               </div>
 
-              {/* Filter Tabs */}
+              {/* Filter Tabs (shows counts for upcoming events from today forward) */}
               <div className="schedule-filter-tabs">
                 <button
                   type="button"
-                  onClick={() => setScheduleFilter('ALL')}
+                  onClick={() => {
+                    setScheduleFilter('ALL');
+                    setShowAllUpcomingSchedule(false);
+                  }}
                   className={`schedule-tab ${scheduleFilter === 'ALL' ? 'is-active' : ''}`}
                 >
-                  Alla ({winterSchedule.length})
+                  Alla ({allUpcomingSchedule.length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setScheduleFilter('TRÄNING')}
+                  onClick={() => {
+                    setScheduleFilter('TRÄNING');
+                    setShowAllUpcomingSchedule(false);
+                  }}
                   className={`schedule-tab ${scheduleFilter === 'TRÄNING' ? 'is-active' : ''}`}
                 >
-                  Träningar ({winterSchedule.filter((e) => e.type === 'TRÄNING').length})
+                  Träningar ({allUpcomingSchedule.filter((e) => e.type === 'TRÄNING').length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setScheduleFilter('MATCH')}
+                  onClick={() => {
+                    setScheduleFilter('MATCH');
+                    setShowAllUpcomingSchedule(false);
+                  }}
                   className={`schedule-tab ${scheduleFilter === 'MATCH' ? 'is-active' : ''}`}
                 >
-                  Träningsmatcher ({winterSchedule.filter((e) => e.type === 'MATCH').length})
+                  Träningsmatcher ({allUpcomingSchedule.filter((e) => e.type === 'MATCH').length})
                 </button>
                 <button
                   type="button"
-                  onClick={() => setScheduleFilter('CUP')}
+                  onClick={() => {
+                    setScheduleFilter('CUP');
+                    setShowAllUpcomingSchedule(false);
+                  }}
                   className={`schedule-tab ${scheduleFilter === 'CUP' ? 'is-active' : ''}`}
                 >
-                  Cuper ({winterSchedule.filter((e) => e.type === 'CUP').length})
+                  Cuper ({allUpcomingSchedule.filter((e) => e.type === 'CUP').length})
                 </button>
               </div>
             </div>
 
             <p style={{ color: 'var(--silver-dim)', fontSize: '15px', margin: '0 0 16px', lineHeight: 1.6 }}>
-              Futsal Boys förbereder sig intensivt inför cupsäsongen med kvalitativa träningspass i Trollhättan, fem formstarka träningsmatcher och tre cuper. Klicka på valfri aktivitet för fullständiga detaljer.
+              Schemat visar tydligt kommande aktiviteter från och med idag ({todayLabel}) och framåt. Klicka på valfri aktivitet för fullständiga detaljer, eller öppna tidigare tider nedan.
             </p>
 
             {/* Quick Summary Pill Bar */}
             <div className="schedule-summary-bar">
               <div className="schedule-summary-item">
                 <Flame size={17} className="text-neon" />
-                <span><strong>4 Träningar:</strong> 1 nov (Sylte), 6 nov (Torsbo), 14 nov (Nevs), 4 dec (Polhem)</span>
+                <span><strong>Kommande träning:</strong> 4 dec (Polhem)</span>
               </div>
               <div className="schedule-summary-item">
                 <ShieldCheck size={17} className="text-neon" />
-                <span><strong>5 Träningsmatcher:</strong> 20 nov (Funkgrabbarna), 24 nov (Färgelanda borta), 28 nov (Främstad), 29 nov (Frändefors), 6 dec (TIF)</span>
+                <span><strong>Kommande match:</strong> 6 dec kl 21:00 (TIF i Syltehallen)</span>
               </div>
               <div className="schedule-summary-item">
                 <Trophy size={17} style={{ color: '#ffd700' }} />
@@ -944,108 +1121,114 @@ export const MatchesPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Schedule Events Cards */}
-          <div className="schedule-grid">
-            {filteredSchedule.map((ev) => {
-              const [dayNum, monthStr] = ev.date.split(' ');
-              const targetUrl = ev.type === 'MATCH' ? `/matcher/${ev.slug}` : `/schema/${ev.slug}`;
-              return (
-                <Link
-                  to={targetUrl}
-                  key={ev.id}
-                  className={`schedule-card schedule-card--clickable schedule-card--${ev.type === 'TRÄNING' ? 'training' : ev.type === 'MATCH' ? 'match' : 'cup'}`}
-                  style={{ textDecoration: 'none', color: 'inherit' }}
-                >
-                  {/* Date badge */}
-                  <div className="schedule-card__date-box">
-                    <span className="schedule-card__day">{dayNum}</span>
-                    <span className="schedule-card__month">{monthStr}</span>
-                    <span className="schedule-card__weekday">{ev.dayOfWeek}</span>
-                  </div>
+          {/* Upcoming Schedule Events (from today forward, 5 initially + View More) */}
+          {visibleUpcomingSchedule.length > 0 ? (
+            <div className="schedule-grid">
+              {visibleUpcomingSchedule.map((ev) => renderScheduleCard(ev, false))}
+            </div>
+          ) : (
+            <div
+              style={{
+                padding: '32px 24px',
+                textAlign: 'center',
+                borderRadius: '14px',
+                background: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid var(--border-subtle)',
+                color: 'var(--silver-dim)',
+                fontSize: '15px',
+                marginTop: '20px',
+              }}
+            >
+              Inga kommande aktiviteter i denna kategori från och med idag ({todayLabel}).
+            </div>
+          )}
 
-                  {/* Body content */}
-                  <div className="schedule-card__body">
-                    <div className="schedule-card__header-line">
-                      <span
-                        className={`schedule-badge ${
-                          ev.type === 'TRÄNING'
-                            ? 'schedule-badge--traning'
-                            : ev.type === 'MATCH'
-                            ? 'schedule-badge--match'
-                            : 'schedule-badge--cup'
-                        }`}
-                      >
-                        {ev.type === 'TRÄNING' && <Flame size={12} />}
-                        {ev.type === 'MATCH' && <ShieldCheck size={12} />}
-                        {ev.type === 'CUP' && <Trophy size={12} />}
-                        <span>
-                          {ev.type === 'MATCH' ? 'TRÄNINGSMATCH' : ev.type === 'CUP' ? 'CUP • HELDAG' : 'TRÄNING'}
-                        </span>
-                      </span>
+          {/* Action Bar: View More upcoming (>5) + Open/Close Past Events */}
+          {(hasMoreUpcomingSchedule || filteredPastSchedule.length > 0) && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginTop: '22px',
+                paddingTop: '18px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                {hasMoreUpcomingSchedule && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllUpcomingSchedule((prev) => !prev)}
+                    className="btn btn--neon btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>
+                      {showAllUpcomingSchedule
+                        ? 'VISA FÄRRE'
+                        : `VISA FLER KOMMANDE (+${filteredUpcomingSchedule.length - INITIAL_UPCOMING_LIMIT})`}
+                    </span>
+                    {showAllUpcomingSchedule ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+                )}
 
-                      <span className="schedule-card__time">
-                        <Clock size={14} />
-                        <span>{ev.time}</span>
-                      </span>
-                    </div>
+                {filteredPastSchedule.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPastSchedule((prev) => !prev)}
+                    className="btn btn--outline btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+                  >
+                    <History size={15} />
+                    <span>
+                      {showPastSchedule
+                        ? `DÖLJ TIDIGARE TIDER (${filteredPastSchedule.length})`
+                        : `VISA TIDIGARE TIDER (${filteredPastSchedule.length})`}
+                    </span>
+                    {showPastSchedule ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+                )}
+              </div>
 
-                    <h3 className="schedule-card__title">{ev.title}</h3>
+              <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
+                Visar {visibleUpcomingSchedule.length} av {filteredUpcomingSchedule.length} kommande
+              </span>
+            </div>
+          )}
 
-                    <div className="schedule-card__venue">
-                      <MapPin size={15} className="text-neon" />
-                      <span>{ev.venue}, {ev.city}</span>
-                    </div>
+          {/* Collapsible Past Schedule History */}
+          {showPastSchedule && filteredPastSchedule.length > 0 && (
+            <div
+              style={{
+                marginTop: '28px',
+                paddingTop: '24px',
+                borderTop: '1px dashed rgba(255, 255, 255, 0.14)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginBottom: '12px',
+                  color: 'var(--silver-dim)',
+                  fontSize: '13px',
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <History size={15} />
+                <span>Tidigare tider & genomförda datum ({filteredPastSchedule.length})</span>
+              </div>
 
-                    <p className="schedule-card__desc">{ev.description}</p>
-
-                    {ev.importantNotice && (
-                      <div
-                        style={{
-                          marginTop: '10px',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '4px 10px',
-                          borderRadius: '6px',
-                          background: 'rgba(255, 180, 0, 0.12)',
-                          border: '1px solid rgba(255, 180, 0, 0.35)',
-                          color: '#ffb400',
-                          fontSize: '12px',
-                          fontWeight: 700,
-                        }}
-                      >
-                        <span>⚠️ OBS: Insläpp endast med tagg – kom i god tid!</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Side action/status */}
-                  <div className="schedule-card__side">
-                    {ev.type === 'MATCH' && (
-                      <span className="schedule-status-pill schedule-status-pill--match">
-                        MOTSTÅND: {ev.opponent}
-                      </span>
-                    )}
-                    {ev.type === 'TRÄNING' && (
-                      <span className="schedule-status-pill schedule-status-pill--training">
-                        TRÄNINGSPASS
-                      </span>
-                    )}
-                    {ev.type === 'CUP' && (
-                      <span className="schedule-status-pill schedule-status-pill--cup">
-                        PROCUP TURNERING
-                      </span>
-                    )}
-
-                    <div className="schedule-card__readmore">
-                      <span>{ev.type === 'MATCH' ? 'FÖLJ RESULTAT & INFO' : 'LÄS MER & DETALJER'}</span>
-                      <ChevronRight size={14} />
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+              <div className="schedule-grid">
+                {filteredPastSchedule.map((ev) => renderScheduleCard(ev, true))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* ==================================================================

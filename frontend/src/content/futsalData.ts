@@ -134,6 +134,7 @@ export interface ScheduleEvent {
   title: string;
   dayOfWeek: string;
   date: string;
+  isoDate: string; // YYYY-MM-DD used for dynamic today-forward filtering
   fullDate: string;
   time: string;
   venue: string;
@@ -221,6 +222,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träning i Sylte',
     dayOfWeek: 'Söndag',
     date: '1 NOV',
+    isoDate: '2026-11-01',
     fullDate: '1 november 2026',
     time: '15:00–17:00',
     venue: 'Syltehallen',
@@ -270,6 +272,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träning i Torsbohallen',
     dayOfWeek: 'Fredag',
     date: '6 NOV',
+    isoDate: '2026-11-06',
     fullDate: '6 november 2026',
     time: '20:00–22:00',
     venue: 'Torsbohallen',
@@ -318,6 +321,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träning i Nevshallen',
     dayOfWeek: 'Lördag',
     date: '14 NOV',
+    isoDate: '2026-11-14',
     fullDate: '14 november 2026',
     time: '16:00–18:00',
     venue: 'Nevshallen',
@@ -366,6 +370,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träningsmatch mot Funkgrabbarna (Slut: 0–3)',
     dayOfWeek: 'Fredag',
     date: '20 NOV',
+    isoDate: '2026-11-20',
     fullDate: '20 november 2026',
     time: '20:00–22:00',
     venue: 'Torsbohallen',
@@ -410,6 +415,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träningsmatch mot Färgelanda (Slut: 11–3)',
     dayOfWeek: 'Tisdag',
     date: '24 NOV',
+    isoDate: '2026-11-24',
     fullDate: '24 november 2026',
     time: '19:00–21:00',
     venue: 'Färgelanda Sporthall',
@@ -455,6 +461,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träningsmatch mot Främestad (Slut: 4–8)',
     dayOfWeek: 'Lördag',
     date: '28 NOV',
+    isoDate: '2026-11-28',
     fullDate: '28 november 2026',
     time: '20:00–22:00',
     venue: 'Nevshallen',
@@ -499,6 +506,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träningsmatch mot Ellenö IK (Slut: 0–1)',
     dayOfWeek: 'Söndag',
     date: '29 NOV',
+    isoDate: '2026-11-29',
     fullDate: '29 november 2026',
     time: '19:00–21:00',
     venue: 'Syltehallen',
@@ -545,6 +553,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träning i Polhem',
     dayOfWeek: 'Fredag',
     date: '4 DEC',
+    isoDate: '2026-12-04',
     fullDate: '4 december 2026',
     time: '18:00–20:00',
     venue: 'Polhem',
@@ -593,6 +602,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Träningsmatch mot TIF',
     dayOfWeek: 'Söndag',
     date: '6 DEC',
+    isoDate: '2026-12-06',
     fullDate: '6 december 2026',
     time: '21:00–22:30',
     venue: 'Syltehallen',
@@ -639,6 +649,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Färgelanda cup',
     dayOfWeek: 'Lördag',
     date: '19 DEC',
+    isoDate: '2026-12-19',
     fullDate: '19 december 2026',
     time: 'Heldag',
     venue: 'Färgelanda Sporthall',
@@ -691,6 +702,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Ytterby Cup – Futsal 2027',
     dayOfWeek: 'Söndag',
     date: '3 JAN',
+    isoDate: '2027-01-03',
     fullDate: '2–3 januari 2027 (Senior: 3 jan)',
     time: 'Heldag',
     venue: 'Kastellegårdshallen / Ytterby',
@@ -742,6 +754,7 @@ export const winterSchedule: ScheduleEvent[] = [
     title: 'Tössecupen 2027',
     dayOfWeek: 'Söndag',
     date: '31 JAN',
+    isoDate: '2027-01-31',
     fullDate: '30–31 januari 2027 (Herrseniorer: 31 jan)',
     time: 'Heldag',
     venue: 'Karlbergs idrottshall',
@@ -786,6 +799,48 @@ export const winterSchedule: ScheduleEvent[] = [
     isUpcoming: true,
   },
 ];
+
+/** Returns local calendar date as YYYY-MM-DD */
+export const getLocalIsoDate = (date: Date = new Date()): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+/** Formats today's date concisely in Swedish, e.g. "2 dec" */
+export const formatTodaySwedishShort = (date: Date = new Date()): string => {
+  return new Intl.DateTimeFormat('sv-SE', {
+    day: 'numeric',
+    month: 'short',
+  })
+    .format(date)
+    .replace('.', '');
+};
+
+export interface PartitionedSchedule {
+  todayIso: string;
+  todayLabel: string;
+  upcoming: ScheduleEvent[];
+  past: ScheduleEvent[];
+}
+
+/** Splits schedule events into today-and-forward (ascending) vs past (descending). */
+export const partitionScheduleByDate = (
+  events: ScheduleEvent[],
+  referenceDate: Date = new Date()
+): PartitionedSchedule => {
+  const todayIso = getLocalIsoDate(referenceDate);
+  const todayLabel = formatTodaySwedishShort(referenceDate);
+  const upcoming = events
+    .filter((ev) => ev.isoDate >= todayIso)
+    .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+  const past = events
+    .filter((ev) => ev.isoDate < todayIso)
+    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+
+  return { todayIso, todayLabel, upcoming, past };
+};
 
 export interface UpcomingMatch {
   homeTeam: string;

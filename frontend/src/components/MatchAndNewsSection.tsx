@@ -1,10 +1,123 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, MapPin, Flame, ArrowRight, ShoppingBag } from 'lucide-react';
-import { upcomingMatch, clubNewsList, winterSchedule } from '../content/futsalData';
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  Flame,
+  ArrowRight,
+  ShoppingBag,
+  ChevronDown,
+  ChevronUp,
+  History,
+} from 'lucide-react';
+import {
+  upcomingMatch,
+  clubNewsList,
+  winterSchedule,
+  partitionScheduleByDate,
+  ScheduleEvent,
+} from '../content/futsalData';
 import { siteConfig } from '../content/siteContent';
 
+const INITIAL_UPCOMING_LIMIT = 5;
+
 export const MatchAndNewsSection: React.FC = () => {
+  const [showAllUpcoming, setShowAllUpcoming] = useState(false);
+  const [showPastEvents, setShowPastEvents] = useState(false);
+
+  const { todayIso, todayLabel, upcoming, past } = useMemo(
+    () => partitionScheduleByDate(winterSchedule),
+    []
+  );
+
+  const visibleUpcoming = showAllUpcoming
+    ? upcoming
+    : upcoming.slice(0, INITIAL_UPCOMING_LIMIT);
+  const hasMoreUpcoming = upcoming.length > INITIAL_UPCOMING_LIMIT;
+
+  const renderMiniScheduleCard = (item: ScheduleEvent, isPast: boolean) => {
+    const [dayNum, monthStr] = item.date.split(' ');
+    const isToday = item.isoDate === todayIso;
+
+    return (
+      <Link
+        to={`/schema/${item.slug}`}
+        key={item.id}
+        className="winter-schedule-mini-card"
+        style={{
+          textDecoration: 'none',
+          color: 'inherit',
+          opacity: isPast ? 0.72 : 1,
+          borderColor: isToday ? 'var(--neon-green)' : undefined,
+        }}
+      >
+        <div className="mini-card__date">
+          <span className="mini-card__day">{dayNum}</span>
+          <span className="mini-card__month">{monthStr}</span>
+        </div>
+
+        <div className="mini-card__info">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <span
+              className={`mini-card__badge ${
+                item.type === 'TRÄNING'
+                  ? 'mini-card__badge--traning'
+                  : item.type === 'MATCH'
+                  ? 'mini-card__badge--match'
+                  : 'mini-card__badge--cup'
+              }`}
+            >
+              {item.type === 'TRÄNING' ? 'TRÄNING' : item.type === 'MATCH' ? 'MATCH' : 'CUP • HELDAG'}
+            </span>
+            {isToday && (
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: 800,
+                  padding: '2px 7px',
+                  borderRadius: '4px',
+                  background: 'var(--neon-green)',
+                  color: '#000',
+                  letterSpacing: '0.06em',
+                }}
+              >
+                IDAG
+              </span>
+            )}
+            {isPast && (
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  color: 'var(--silver-dim)',
+                  letterSpacing: '0.05em',
+                }}
+              >
+                GENOMFÖRD
+              </span>
+            )}
+          </div>
+          <h4 className="mini-card__title" title={item.title}>
+            {item.title}
+          </h4>
+          <div className="mini-card__meta">
+            <span className="mini-card__meta-item">
+              <Clock size={12} className="text-neon" />
+              {item.time}
+            </span>
+            <span className="mini-card__meta-item">
+              <MapPin size={12} className="text-neon" />
+              {item.venue}
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  };
   return (
     <section className="section section--darker" id="matcher">
       <div className="container">
@@ -216,20 +329,20 @@ export const MatchAndNewsSection: React.FC = () => {
         </div>
 
         {/* ==================================================================
-            HOMEPAGE WINTER SCHEDULE OVERVIEW (NOV & DEC)
+            HOMEPAGE WINTER SCHEDULE OVERVIEW (FRÅN IDAG & FRAMÅT)
            ================================================================== */}
         <div className="winter-schedule-strip">
           <div className="winter-schedule-strip__header">
             <div>
               <span className="winter-schedule-strip__tag">
                 <Calendar size={14} />
-                VINTERPROGRAM 2026
+                FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT • {upcoming.length} KOMMANDE
               </span>
               <h3 className="winter-schedule-strip__title">
                 SPELPROGRAM <span className="text-neon">2026 / 2027</span>
               </h3>
               <p className="winter-schedule-strip__subtitle">
-                Följ Futsal Boys genom vintern: fyra träningar, fem träningsmatcher och tre cuper (Färgelanda cup, Ytterby cup och Tössecupen).
+                Visar schemat från och med idag ({todayLabel}) och framåt. Gamla datum ligger samlade under tidigare tider nedan.
               </p>
             </div>
 
@@ -239,51 +352,112 @@ export const MatchAndNewsSection: React.FC = () => {
             </Link>
           </div>
 
-          <div className="winter-schedule-strip__grid">
-            {winterSchedule.map((item) => {
-              const [dayNum, monthStr] = item.date.split(' ');
-              return (
-                <Link
-                  to={`/schema/${item.slug}`}
-                  key={item.id}
-                  className="winter-schedule-mini-card"
-                  style={{ textDecoration: 'none', color: 'inherit' }}
-                >
-                  <div className="mini-card__date">
-                    <span className="mini-card__day">{dayNum}</span>
-                    <span className="mini-card__month">{monthStr}</span>
-                  </div>
+          {visibleUpcoming.length > 0 ? (
+            <div className="winter-schedule-strip__grid">
+              {visibleUpcoming.map((item) => renderMiniScheduleCard(item, false))}
+            </div>
+          ) : (
+            <div
+              style={{
+                padding: '24px',
+                textAlign: 'center',
+                borderRadius: '12px',
+                background: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid var(--border-subtle)',
+                color: 'var(--silver-dim)',
+                fontSize: '14px',
+              }}
+            >
+              Inga kommande aktiviteter inlagda från och med idag ({todayLabel}).
+            </div>
+          )}
 
-                  <div className="mini-card__info">
-                    <span
-                      className={`mini-card__badge ${
-                        item.type === 'TRÄNING'
-                          ? 'mini-card__badge--traning'
-                          : item.type === 'MATCH'
-                          ? 'mini-card__badge--match'
-                          : 'mini-card__badge--cup'
-                      }`}
-                    >
-                      {item.type === 'TRÄNING' ? 'TRÄNING' : item.type === 'MATCH' ? 'MATCH' : 'CUP • HELDAG'}
+          {/* Controls: View more upcoming (>5) + Toggle past/old times */}
+          {(hasMoreUpcoming || past.length > 0) && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginTop: '20px',
+                paddingTop: '18px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                {hasMoreUpcoming && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllUpcoming((prev) => !prev)}
+                    className="btn btn--neon btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>
+                      {showAllUpcoming
+                        ? 'VISA FÄRRE'
+                        : `VISA FLER KOMMANDE (+${upcoming.length - INITIAL_UPCOMING_LIMIT})`}
                     </span>
-                    <h4 className="mini-card__title" title={item.title}>
-                      {item.title}
-                    </h4>
-                    <div className="mini-card__meta">
-                      <span className="mini-card__meta-item">
-                        <Clock size={12} className="text-neon" />
-                        {item.time}
-                      </span>
-                      <span className="mini-card__meta-item">
-                        <MapPin size={12} className="text-neon" />
-                        {item.venue}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+                    {showAllUpcoming ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+                )}
+
+                {past.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPastEvents((prev) => !prev)}
+                    className="btn btn--outline btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+                  >
+                    <History size={14} />
+                    <span>
+                      {showPastEvents
+                        ? `DÖLJ TIDIGARE TIDER (${past.length})`
+                        : `VISA TIDIGARE TIDER (${past.length})`}
+                    </span>
+                    {showPastEvents ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
+                )}
+              </div>
+
+              <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
+                Visar {visibleUpcoming.length} av {upcoming.length} kommande
+              </span>
+            </div>
+          )}
+
+          {/* Collapsible Past Events Drawer */}
+          {showPastEvents && past.length > 0 && (
+            <div
+              style={{
+                marginTop: '20px',
+                paddingTop: '20px',
+                borderTop: '1px dashed rgba(255, 255, 255, 0.14)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginBottom: '14px',
+                  color: 'var(--silver-dim)',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <History size={14} />
+                <span>Tidigare tider & genomförda aktiviteter ({past.length})</span>
+              </div>
+
+              <div className="winter-schedule-strip__grid">
+                {past.map((item) => renderMiniScheduleCard(item, true))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
