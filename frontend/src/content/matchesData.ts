@@ -1,4 +1,4 @@
-import { getLocalIsoDate, formatTodaySwedishShort } from './futsalData';
+import { partitionByIsoDate, PartitionedByDate } from './futsalData';
 
 export interface GoalEvent {
   minute: number;
@@ -815,26 +815,10 @@ export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
   );
 };
 
-export interface PartitionedMatches {
-  todayIso: string;
-  todayLabel: string;
-  upcoming: FutsalMatch[];
-  past: FutsalMatch[];
-}
+export type PartitionedMatches = PartitionedByDate<FutsalMatch>;
 
-/** Splits matches into today-and-forward (ascending) vs past/played (descending). */
+/** Splits matches into today-and-forward vs past/played (chronological ascending). */
 export const partitionMatchesByDate = (
   matches: FutsalMatch[],
   referenceDate: Date = new Date()
-): PartitionedMatches => {
-  const todayIso = getLocalIsoDate(referenceDate);
-  const todayLabel = formatTodaySwedishShort(referenceDate);
-  const upcoming = matches
-    .filter((m) => m.isoDate >= todayIso)
-    .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
-  const past = matches
-    .filter((m) => m.isoDate < todayIso)
-    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
-
-  return { todayIso, todayLabel, upcoming, past };
-};
+): PartitionedMatches => partitionByIsoDate(matches, referenceDate);

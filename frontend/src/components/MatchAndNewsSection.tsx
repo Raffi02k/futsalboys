@@ -25,6 +25,7 @@ const INITIAL_UPCOMING_LIMIT = 5;
 export const MatchAndNewsSection: React.FC = () => {
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showPastEvents, setShowPastEvents] = useState(false);
+  const [showAllPastEvents, setShowAllPastEvents] = useState(false);
 
   const { todayIso, todayLabel, upcoming, past } = useMemo(
     () => partitionScheduleByDate(winterSchedule),
@@ -35,6 +36,11 @@ export const MatchAndNewsSection: React.FC = () => {
     ? upcoming
     : upcoming.slice(0, INITIAL_UPCOMING_LIMIT);
   const hasMoreUpcoming = upcoming.length > INITIAL_UPCOMING_LIMIT;
+
+  const visiblePast = showAllPastEvents
+    ? past
+    : past.slice(-INITIAL_UPCOMING_LIMIT);
+  const hasMorePast = past.length > INITIAL_UPCOMING_LIMIT;
 
   const renderMiniScheduleCard = (item: ScheduleEvent, isPast: boolean) => {
     const [dayNum, monthStr] = item.date.split(' ');
@@ -342,7 +348,7 @@ export const MatchAndNewsSection: React.FC = () => {
                 SPELPROGRAM <span className="text-neon">2026 / 2027</span>
               </h3>
               <p className="winter-schedule-strip__subtitle">
-                Visar schemat från och med idag ({todayLabel}) och framåt. Gamla datum ligger samlade under tidigare tider nedan.
+                Visar schemat från och med idag ({todayLabel}) och framåt. Öppna tidigare tider ovanför listan eller visa fler framåt nedanför.
               </p>
             </div>
 
@@ -351,6 +357,91 @@ export const MatchAndNewsSection: React.FC = () => {
               <ArrowRight size={15} />
             </Link>
           </div>
+
+          {/* TOP BAR: Open/Close Past Events ABOVE today-forward schedule */}
+          {past.length > 0 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginBottom: '18px',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowPastEvents((prev) => !prev)}
+                className="btn btn--outline btn--sm"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+              >
+                <History size={14} />
+                <span>
+                  {showPastEvents
+                    ? `DÖLJ TIDIGARE TIDER (${past.length})`
+                    : `VISA TIDIGARE TIDER (${past.length})`}
+                </span>
+                {showPastEvents ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              </button>
+
+              {showPastEvents && (
+                <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
+                  Visar {visiblePast.length} av {past.length} tidigare
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* Collapsible Past Events Drawer ABOVE today */}
+          {showPastEvents && past.length > 0 && (
+            <div
+              style={{
+                marginBottom: '22px',
+                paddingBottom: '20px',
+                borderBottom: '1px dashed rgba(16, 255, 96, 0.35)',
+              }}
+            >
+              {hasMorePast && (
+                <div style={{ marginBottom: '14px' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllPastEvents((prev) => !prev)}
+                    className="btn btn--outline btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>
+                      {showAllPastEvents
+                        ? 'DÖLJ ÄLDRE TIDER'
+                        : `VISA ÄLDRE TIDER (+${past.length - INITIAL_UPCOMING_LIMIT})`}
+                    </span>
+                    {showAllPastEvents ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
+                  </button>
+                </div>
+              )}
+
+              <div className="winter-schedule-strip__grid">
+                {visiblePast.map((item) => renderMiniScheduleCard(item, true))}
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  marginTop: '18px',
+                  color: 'var(--neon-green)',
+                  fontSize: '11.5px',
+                  fontWeight: 800,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <Calendar size={13} />
+                <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT</span>
+              </div>
+            </div>
+          )}
 
           {visibleUpcoming.length > 0 ? (
             <div className="winter-schedule-strip__grid">
@@ -372,8 +463,8 @@ export const MatchAndNewsSection: React.FC = () => {
             </div>
           )}
 
-          {/* Controls: View more upcoming (>5) + Toggle past/old times */}
-          {(hasMoreUpcoming || past.length > 0) && (
+          {/* BOTTOM BAR: View more forward (>5 upcoming) */}
+          {upcoming.length > 0 && (
             <div
               style={{
                 display: 'flex',
@@ -381,12 +472,12 @@ export const MatchAndNewsSection: React.FC = () => {
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: '12px',
-                marginTop: '20px',
-                paddingTop: '18px',
+                marginTop: '18px',
+                paddingTop: '16px',
                 borderTop: '1px solid rgba(255, 255, 255, 0.08)',
               }}
             >
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div>
                 {hasMoreUpcoming && (
                   <button
                     type="button"
@@ -397,26 +488,9 @@ export const MatchAndNewsSection: React.FC = () => {
                     <span>
                       {showAllUpcoming
                         ? 'VISA FÄRRE'
-                        : `VISA FLER KOMMANDE (+${upcoming.length - INITIAL_UPCOMING_LIMIT})`}
+                        : `VISA FLER FRAMÅT (+${upcoming.length - INITIAL_UPCOMING_LIMIT})`}
                     </span>
                     {showAllUpcoming ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                  </button>
-                )}
-
-                {past.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setShowPastEvents((prev) => !prev)}
-                    className="btn btn--outline btn--sm"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
-                  >
-                    <History size={14} />
-                    <span>
-                      {showPastEvents
-                        ? `DÖLJ TIDIGARE TIDER (${past.length})`
-                        : `VISA TIDIGARE TIDER (${past.length})`}
-                    </span>
-                    {showPastEvents ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                 )}
               </div>
@@ -424,38 +498,6 @@ export const MatchAndNewsSection: React.FC = () => {
               <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
                 Visar {visibleUpcoming.length} av {upcoming.length} kommande
               </span>
-            </div>
-          )}
-
-          {/* Collapsible Past Events Drawer */}
-          {showPastEvents && past.length > 0 && (
-            <div
-              style={{
-                marginTop: '20px',
-                paddingTop: '20px',
-                borderTop: '1px dashed rgba(255, 255, 255, 0.14)',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '14px',
-                  color: 'var(--silver-dim)',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                <History size={14} />
-                <span>Tidigare tider & genomförda aktiviteter ({past.length})</span>
-              </div>
-
-              <div className="winter-schedule-strip__grid">
-                {past.map((item) => renderMiniScheduleCard(item, true))}
-              </div>
             </div>
           )}
         </div>

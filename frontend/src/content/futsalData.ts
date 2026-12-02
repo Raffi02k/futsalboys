@@ -818,29 +818,37 @@ export const formatTodaySwedishShort = (date: Date = new Date()): string => {
     .replace('.', '');
 };
 
-export interface PartitionedSchedule {
+export interface PartitionedByDate<T> {
   todayIso: string;
   todayLabel: string;
-  upcoming: ScheduleEvent[];
-  past: ScheduleEvent[];
+  upcoming: T[];
+  past: T[];
 }
 
-/** Splits schedule events into today-and-forward (ascending) vs past (descending). */
-export const partitionScheduleByDate = (
-  events: ScheduleEvent[],
+export type PartitionedSchedule = PartitionedByDate<ScheduleEvent>;
+
+/** Splits dated items into past (chronological ascending above today) vs today-and-forward (ascending). */
+export const partitionByIsoDate = <T extends { isoDate: string }>(
+  items: T[],
   referenceDate: Date = new Date()
-): PartitionedSchedule => {
+): PartitionedByDate<T> => {
   const todayIso = getLocalIsoDate(referenceDate);
   const todayLabel = formatTodaySwedishShort(referenceDate);
-  const upcoming = events
-    .filter((ev) => ev.isoDate >= todayIso)
+  const upcoming = items
+    .filter((item) => item.isoDate >= todayIso)
     .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
-  const past = events
-    .filter((ev) => ev.isoDate < todayIso)
-    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+  const past = items
+    .filter((item) => item.isoDate < todayIso)
+    .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
 
   return { todayIso, todayLabel, upcoming, past };
 };
+
+/** Splits schedule events into today-and-forward vs past (chronological ascending). */
+export const partitionScheduleByDate = (
+  events: ScheduleEvent[],
+  referenceDate: Date = new Date()
+): PartitionedSchedule => partitionByIsoDate(events, referenceDate);
 
 export interface UpcomingMatch {
   homeTeam: string;
