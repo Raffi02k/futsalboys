@@ -299,12 +299,12 @@ export const SponsorsPage: React.FC = () => {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: '10px',
-                        flexWrap: 'wrap',
+                        flexWrap: 'nowrap',
                         paddingTop: '8px',
                         borderTop: '1px solid rgba(255, 255, 255, 0.06)',
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: '150px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
                         <div
                           style={{
                             width: '26px',
@@ -321,7 +321,18 @@ export const SponsorsPage: React.FC = () => {
                         >
                           <Play size={12} fill="#000" style={{ marginLeft: '2px' }} />
                         </div>
-                        <span style={{ color: '#fff', fontSize: '12.5px', fontWeight: 700, lineHeight: 1.25 }}>
+                        <span
+                          style={{
+                            color: '#fff',
+                            fontSize: '12.5px',
+                            fontWeight: 700,
+                            lineHeight: 1.25,
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                          }}
+                          title={video.shortTitle}
+                        >
                           {video.shortTitle}
                         </span>
                       </div>

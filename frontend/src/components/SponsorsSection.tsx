@@ -256,10 +256,10 @@ export const SponsorsSection: React.FC = () => {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: '8px',
-                        flexWrap: 'wrap',
+                        flexWrap: 'nowrap',
                       }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: '140px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: 1, minWidth: 0 }}>
                         <div
                           style={{
                             width: '22px',
@@ -275,7 +275,18 @@ export const SponsorsSection: React.FC = () => {
                         >
                           <Play size={10} fill="#000" style={{ marginLeft: '1px' }} />
                         </div>
-                        <span style={{ color: '#fff', fontSize: '12px', fontWeight: 700, lineHeight: 1.2 }}>
+                        <span
+                          style={{
+                            color: '#fff',
+                            fontSize: '12px',
+                            fontWeight: 700,
+                            lineHeight: 1.2,
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                          }}
+                          title={video.shortTitle}
+                        >
                           {video.shortTitle}
                         </span>
                       </div>

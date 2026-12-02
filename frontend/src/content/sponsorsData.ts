@@ -56,7 +56,7 @@ export const sponsorsList: Sponsor[] = [
       {
         id: 'abnormal-testa',
         title: 'Stort Smaktest med Futsal Boys',
-        shortTitle: 'Smaktest: Smithy, Peach & Cherrange',
+        shortTitle: 'Smaktest: Alla 3 smaker',
         tagline: 'Futsal Boys testar alla smaker av Abnormal Energy!',
         description: 'Hela laget får säga sitt när vi testar smakerna Smithy (grönt äpple), Peach och Cherrange. Vilken smak koras till lagets absoluta favorit?',
         thumbnail: '/images/sponsers/abnormal_testa.JPG',
