@@ -1,5 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { SquadPage } from './pages/SquadPage';
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
         {/* Custom 404 page for any unknown routes */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <Analytics />
     </Layout>
   );
 };
