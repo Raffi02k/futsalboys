@@ -246,18 +246,18 @@ export const MatchAndNewsSection: React.FC = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '10px', width: '100%', maxWidth: '440px', flexWrap: 'wrap', margin: '0 auto' }}>
+              <div style={{ display: 'flex', gap: '10px', width: '100%', flexWrap: 'wrap', justifyContent: 'center', margin: '0 auto' }}>
                 <Link
                   to="/matcher/match-tif-polhem"
                   className="btn btn--neon"
-                  style={{ flex: 1, minWidth: '160px', justifyContent: 'center' }}
+                  style={{ flex: '1 1 auto', justifyContent: 'center', whiteSpace: 'nowrap', padding: '12px 18px', fontSize: '13.5px' }}
                 >
                   MATCHCENTER (TIF)
                 </Link>
                 <Link
                   to="/matcher/match-elleno"
                   className="btn btn--outline"
-                  style={{ flex: 1, minWidth: '160px', justifyContent: 'center' }}
+                  style={{ flex: '1 1 auto', justifyContent: 'center', whiteSpace: 'nowrap', padding: '12px 18px', fontSize: '13.5px' }}
                 >
                   SENASTE RESULTAT (0–1)
                 </Link>
