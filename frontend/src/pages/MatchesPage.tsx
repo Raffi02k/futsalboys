@@ -23,6 +23,11 @@ import {
   partitionScheduleByDate,
   ScheduleEvent,
 } from '../content/futsalData';
+import {
+  futsalMatches,
+  partitionMatchesByDate,
+  FutsalMatch,
+} from '../content/matchesData';
 import { siteConfig } from '../content/siteContent';
 
 const INITIAL_UPCOMING_LIMIT = 5;
@@ -169,6 +174,9 @@ export const MatchesPage: React.FC = () => {
   const [scheduleFilter, setScheduleFilter] = useState<'ALL' | 'TRÄNING' | 'MATCH' | 'CUP'>('ALL');
   const [showAllUpcomingSchedule, setShowAllUpcomingSchedule] = useState(false);
   const [showPastSchedule, setShowPastSchedule] = useState(false);
+  const [showAllUpcomingMatches, setShowAllUpcomingMatches] = useState(false);
+  const [showPastMatches, setShowPastMatches] = useState(false);
+  const [showAllPastMatches, setShowAllPastMatches] = useState(false);
   const [currentCupIndex, setCurrentCupIndex] = useState(0);
 
   const currentCup = featuredCups[currentCupIndex];
@@ -368,85 +376,133 @@ export const MatchesPage: React.FC = () => {
     );
   };
 
-  const pastMatches = [
-    {
-      id: 'ev-match-frandefors',
-      slug: 'match-elleno',
-      opponent: 'Ellenö IK (Ersatte Frändefors)',
-      result: '0 - 1',
-      outcome: 'FÖRLUST',
-      date: '29 NOV 2026',
-      tournament: 'Träningsmatch (Syltehallen)',
-      arena: 'Syltehallen',
-      scorers: 'Mål: Ellenö IK (1)',
-    },
-    {
-      id: 'ev-match-framstad',
-      slug: 'match-framstad',
-      opponent: 'Främestad',
-      result: '4 - 8',
-      outcome: 'FÖRLUST',
-      date: '28 NOV 2026',
-      tournament: 'Träningsmatch (Nevshallen)',
-      arena: 'Nevshallen',
-      scorers: 'Futsal Boys (4) – Främestad (8)',
-    },
-    {
-      id: 'ev-match-fargelanda',
-      slug: 'match-fargelanda',
-      opponent: 'Färgelanda IF (Borta)',
-      result: '11 - 3',
-      outcome: 'FÖRLUST',
-      date: '24 NOV 2026',
-      tournament: 'Träningsmatch (Borta)',
-      arena: 'Färgelanda Sporthall',
-      scorers: 'John (1), Estefan (1), Emin (1)',
-    },
-    {
-      id: 'ev-4',
-      slug: 'match-funk',
-      opponent: 'Funkgrabbarna',
-      result: '0 - 3',
-      outcome: 'FÖRLUST',
-      date: '20 NOV 2026',
-      tournament: 'Träningsmatch (Torsbohallen)',
-      arena: 'Torsbohallen',
-      scorers: 'Mål: Funkgrabbarna (3)',
-    },
-    {
-      id: 'm1',
-      slug: 'fc-vanersborg',
-      opponent: 'FC Vänersborg Futsal',
-      result: '4 - 3',
-      outcome: 'VINST',
-      date: '12 OKT 2026',
-      tournament: 'Höstcupen Kvartsfinal',
-      arena: 'Arena Älvhögsborg',
-      scorers: 'Elvis Mesic (2), Marcelo Villa (1), Raffi Medz (1)',
-    },
-    {
-      id: 'm2',
-      slug: 'uddevalla-city',
-      opponent: 'Uddevalla City',
-      result: '6 - 2',
-      outcome: 'VINST',
-      date: '04 OKT 2026',
-      tournament: 'Höstcupen Gruppspel',
-      arena: 'Arena Älvhögsborg',
-      scorers: 'Marcelo Villa (3), Elvis Mesic (2), Noah Lindqvist (1)',
-    },
-    {
-      id: 'm3',
-      slug: 'goteborg-united',
-      opponent: 'Göteborg United',
-      result: '3 - 3',
-      outcome: 'OAVGJORT',
-      date: '27 SEP 2026',
-      tournament: 'Träningsmatch',
-      arena: 'Lundbystrand',
-      scorers: 'Raffi Medz (2), Elvis Mesic (1)',
-    },
-  ];
+  const { upcoming: upcomingMatchesList, past: pastMatchesList } = useMemo(
+    () => partitionMatchesByDate(futsalMatches),
+    []
+  );
+
+  const visibleUpcomingMatches = showAllUpcomingMatches
+    ? upcomingMatchesList
+    : upcomingMatchesList.slice(0, INITIAL_UPCOMING_LIMIT);
+  const hasMoreUpcomingMatches = upcomingMatchesList.length > INITIAL_UPCOMING_LIMIT;
+
+  const visiblePastMatches = showAllPastMatches
+    ? pastMatchesList
+    : pastMatchesList.slice(0, INITIAL_UPCOMING_LIMIT);
+  const hasMorePastMatches = pastMatchesList.length > INITIAL_UPCOMING_LIMIT;
+
+  const renderMatchCard = (m: FutsalMatch, isPast: boolean) => {
+    const isToday = m.isoDate === todayIso;
+    const isWin = m.outcome === 'VINST';
+    const isLoss = m.outcome === 'FÖRLUST';
+    const isUpcoming = m.outcome === 'KOMMANDE';
+
+    return (
+      <div
+        key={m.id}
+        style={{
+          background: 'var(--bg-card)',
+          border: isToday ? '1px solid var(--neon-green)' : '1px solid var(--border-subtle)',
+          borderRadius: '14px',
+          padding: '20px 24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '16px',
+          opacity: isPast ? 0.85 : 1,
+          transition: 'border-color 0.2s ease',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '28px',
+              color: isWin ? 'var(--neon-green)' : isLoss ? '#ff6b6b' : isUpcoming ? 'var(--neon-green)' : '#fff',
+              background: 'rgba(0,0,0,0.3)',
+              padding: '6px 14px',
+              borderRadius: '8px',
+              border: '1px solid var(--border-subtle)',
+              minWidth: '90px',
+              textAlign: 'center',
+            }}
+          >
+            {m.result}
+          </div>
+
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '11px', color: 'var(--neon-green)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                {m.stage ? `${m.competition} (${m.stage})` : m.competition} • {m.date}
+              </span>
+              {isToday && (
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 800,
+                    padding: '2px 7px',
+                    borderRadius: '4px',
+                    background: 'var(--neon-green)',
+                    color: '#000',
+                    letterSpacing: '0.06em',
+                  }}
+                >
+                  IDAG
+                </span>
+              )}
+            </div>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: '#fff', margin: '2px 0 4px' }}>
+              <Link to={`/matcher/${m.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                {m.homeTeam} vs {m.awayTeam}
+              </Link>
+            </h3>
+            <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
+              {isUpcoming ? `${m.venue} • ${m.scorersSummary}` : `Målskyttar: ${m.scorersSummary}`}
+            </span>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div
+            style={{
+              padding: '4px 12px',
+              borderRadius: '6px',
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              background: isWin
+                ? 'rgba(16,255,96,0.15)'
+                : isLoss
+                ? 'rgba(255,107,107,0.15)'
+                : isUpcoming
+                ? 'rgba(16,255,96,0.12)'
+                : 'rgba(255,255,255,0.08)',
+              color: isWin ? 'var(--neon-green)' : isLoss ? '#ff6b6b' : isUpcoming ? 'var(--neon-green)' : 'var(--silver)',
+              border: isWin
+                ? '1px solid var(--neon-green-glow)'
+                : isLoss
+                ? '1px solid rgba(255,107,107,0.4)'
+                : isUpcoming
+                ? '1px solid var(--neon-green-glow)'
+                : '1px solid var(--border-subtle)',
+            }}
+          >
+            {m.outcome}
+          </div>
+
+          <Link
+            to={`/matcher/${m.slug}`}
+            className="btn btn--neon btn--sm"
+            style={{ padding: '8px 14px', fontSize: '12px' }}
+          >
+            <span>{isUpcoming ? 'MATCHCENTER & INFO' : 'FÖLJ RESULTAT'}</span>
+            <ChevronRight size={14} />
+          </Link>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="matches-page" style={{ paddingTop: 'calc(var(--header-height) + 24px)', paddingBottom: '80px' }}>
@@ -1391,95 +1447,173 @@ export const MatchesPage: React.FC = () => {
         </div>
 
         {/* ==================================================================
-            4. RECENT MATCH RESULTS (KLICKBARA FÖR ATT FÖLJA RESULTAT)
+            4. MATCHER FRÅN IDAG & FRAMÅT + TIDIGARE RESULTAT
            ================================================================== */}
         <div style={{ marginBottom: '64px' }}>
-          <div style={{ marginBottom: '28px' }}>
+          <div style={{ marginBottom: '24px' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                color: 'var(--neon-green)',
+                fontSize: '12px',
+                fontWeight: 800,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                marginBottom: '6px',
+              }}
+            >
+              <Calendar size={15} />
+              <span>FRÅN IDAG ({todayLabel.toUpperCase()}) & FRAMÅT • {upcomingMatchesList.length} KOMMANDE</span>
+            </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: '#fff', margin: 0 }}>
-              SENASTE <span className="text-neon">RESULTAT</span>
+              KOMMANDE <span className="text-neon">MATCHER</span> & RESULTAT
             </h2>
-            <p style={{ color: 'var(--silver-dim)', fontSize: '14px' }}>
-              Klicka på valfri match för att följa resultat, se matchhändelser, statistik, målskyttar och matchens lirare.
+            <p style={{ color: 'var(--silver-dim)', fontSize: '14px', marginTop: '6px' }}>
+              Visar matcher från och med idag ({todayLabel}) och framåt. Öppna tidigare matcher nedan för att se äldre resultat, målskyttar och statistik.
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {pastMatches.map((m) => (
+          {/* Upcoming Matches (today forward, max 5 + View More) */}
+          {visibleUpcomingMatches.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {visibleUpcomingMatches.map((m) => renderMatchCard(m, false))}
+            </div>
+          ) : (
+            <div
+              style={{
+                padding: '28px 24px',
+                textAlign: 'center',
+                borderRadius: '14px',
+                background: 'rgba(255, 255, 255, 0.03)',
+                border: '1px solid var(--border-subtle)',
+                color: 'var(--silver-dim)',
+                fontSize: '14px',
+              }}
+            >
+              Inga kommande matcher planerade från och med idag ({todayLabel}).
+            </div>
+          )}
+
+          {/* Controls: View more upcoming matches + Toggle past results */}
+          {(hasMoreUpcomingMatches || pastMatchesList.length > 0) && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
+                marginTop: '20px',
+                paddingTop: '16px',
+                borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+              }}
+            >
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                {hasMoreUpcomingMatches && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllUpcomingMatches((prev) => !prev)}
+                    className="btn btn--neon btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>
+                      {showAllUpcomingMatches
+                        ? 'VISA FÄRRE'
+                        : `VISA FLER KOMMANDE (+${upcomingMatchesList.length - INITIAL_UPCOMING_LIMIT})`}
+                    </span>
+                    {showAllUpcomingMatches ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+                )}
+
+                {pastMatchesList.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPastMatches((prev) => !prev)}
+                    className="btn btn--outline btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}
+                  >
+                    <History size={15} />
+                    <span>
+                      {showPastMatches
+                        ? `DÖLJ TIDIGARE MATCHER (${pastMatchesList.length})`
+                        : `VISA TIDIGARE MATCHER & RESULTAT (${pastMatchesList.length})`}
+                    </span>
+                    {showPastMatches ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                  </button>
+                )}
+              </div>
+
+              <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
+                Visar {visibleUpcomingMatches.length} av {upcomingMatchesList.length} kommande
+              </span>
+            </div>
+          )}
+
+          {/* Collapsible Past Match Results (5 initially + View More) */}
+          {showPastMatches && pastMatchesList.length > 0 && (
+            <div
+              style={{
+                marginTop: '24px',
+                paddingTop: '22px',
+                borderTop: '1px dashed rgba(255, 255, 255, 0.14)',
+              }}
+            >
               <div
-                key={m.id}
                 style={{
-                  background: 'var(--bg-card)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '14px',
-                  padding: '20px 24px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   flexWrap: 'wrap',
-                  gap: '16px',
-                  transition: 'border-color 0.2s ease',
+                  gap: '10px',
+                  marginBottom: '16px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '28px',
-                      color: m.outcome === 'VINST' ? 'var(--neon-green)' : m.outcome === 'FÖRLUST' ? '#ff6b6b' : '#fff',
-                      background: 'rgba(0,0,0,0.3)',
-                      padding: '6px 14px',
-                      borderRadius: '8px',
-                      border: '1px solid var(--border-subtle)',
-                      minWidth: '90px',
-                      textAlign: 'center',
-                    }}
-                  >
-                    {m.result}
-                  </div>
-
-                  <div>
-                    <span style={{ fontSize: '11px', color: 'var(--neon-green)', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                      {m.tournament} • {m.date}
-                    </span>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: '#fff', margin: '2px 0 4px' }}>
-                      <Link to={`/matcher/${m.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
-                        Futsal Boys vs {m.opponent}
-                      </Link>
-                    </h3>
-                    <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                      Målskyttar: {m.scorers}
-                    </span>
-                  </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    color: 'var(--silver-dim)',
+                    fontSize: '13px',
+                    fontWeight: 800,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  <History size={15} />
+                  <span>Tidigare matcher & resultat ({pastMatchesList.length})</span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                  <div
-                    style={{
-                      padding: '4px 12px',
-                      borderRadius: '6px',
-                      fontSize: '12px',
-                      fontWeight: 800,
-                      letterSpacing: '0.08em',
-                      background: m.outcome === 'VINST' ? 'rgba(16,255,96,0.15)' : m.outcome === 'FÖRLUST' ? 'rgba(255,107,107,0.15)' : 'rgba(255,255,255,0.08)',
-                      color: m.outcome === 'VINST' ? 'var(--neon-green)' : m.outcome === 'FÖRLUST' ? '#ff6b6b' : 'var(--silver)',
-                      border: m.outcome === 'VINST' ? '1px solid var(--neon-green-glow)' : m.outcome === 'FÖRLUST' ? '1px solid rgba(255,107,107,0.4)' : '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    {m.outcome}
-                  </div>
-
-                  <Link
-                    to={`/matcher/${m.slug}`}
-                    className="btn btn--neon btn--sm"
-                    style={{ padding: '8px 14px', fontSize: '12px' }}
-                  >
-                    <span>FÖLJ RESULTAT</span>
-                    <ChevronRight size={14} />
-                  </Link>
-                </div>
+                <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>
+                  Visar {visiblePastMatches.length} av {pastMatchesList.length} spelade
+                </span>
               </div>
-            ))}
-          </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {visiblePastMatches.map((m) => renderMatchCard(m, true))}
+              </div>
+
+              {hasMorePastMatches && (
+                <div style={{ marginTop: '18px', textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllPastMatches((prev) => !prev)}
+                    className="btn btn--outline btn--sm"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  >
+                    <span>
+                      {showAllPastMatches
+                        ? 'VISA FÄRRE RESULTAT'
+                        : `VISA FLER RESULTAT (+${pastMatchesList.length - INITIAL_UPCOMING_LIMIT})`}
+                    </span>
+                    {showAllPastMatches ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* ==================================================================

@@ -1,3 +1,5 @@
+import { getLocalIsoDate, formatTodaySwedishShort } from './futsalData';
+
 export interface GoalEvent {
   minute: number;
   team: string; // 'Futsal Boys' | Opponent name
@@ -48,6 +50,7 @@ export interface FutsalMatch {
   competition: string;
   stage?: string;
   date: string;
+  isoDate: string; // YYYY-MM-DD used for dynamic today-forward filtering
   fullDate: string;
   time: string;
   venue: string;
@@ -98,6 +101,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Höstcupen 2026',
     stage: 'Kvartsfinal',
     date: '12 OKT 2026',
+    isoDate: '2026-10-12',
     fullDate: 'Måndag 12 oktober 2026',
     time: '20:00',
     venue: 'Arena Älvhögsborg',
@@ -191,6 +195,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Höstcupen 2026',
     stage: 'Gruppspel Omgång 3',
     date: '04 OKT 2026',
+    isoDate: '2026-10-04',
     fullDate: 'Söndag 4 oktober 2026',
     time: '18:30',
     venue: 'Arena Älvhögsborg',
@@ -279,6 +284,7 @@ export const futsalMatches: FutsalMatch[] = [
     isHome: false,
     competition: 'Träningsmatch',
     date: '27 SEP 2026',
+    isoDate: '2026-09-27',
     fullDate: 'Söndag 27 september 2026',
     time: '16:00',
     venue: 'Lundbystrand',
@@ -364,6 +370,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Officiell Träningsmatch',
     stage: 'Säsongens Första Träningsmatch',
     date: '20 NOV 2026',
+    isoDate: '2026-11-20',
     fullDate: 'Fredag 20 november 2026',
     time: '20:00–22:00',
     venue: 'Torsbohallen',
@@ -458,6 +465,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Officiell Träningsmatch',
     stage: 'Träningsmatch (Bortamatch)',
     date: '24 NOV 2026',
+    isoDate: '2026-11-24',
     fullDate: 'Tisdag 24 november 2026',
     time: '19:00–21:00',
     venue: 'Färgelanda Sporthall',
@@ -556,6 +564,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Officiell Träningsmatch',
     stage: 'Träningsmatch (Nevshallen)',
     date: '28 NOV 2026',
+    isoDate: '2026-11-28',
     fullDate: 'Lördag 28 november 2026',
     time: '20:00–22:00',
     venue: 'Nevshallen',
@@ -643,6 +652,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Officiell Träningsmatch',
     stage: 'Träningsmatch (Ersättningsmatch)',
     date: '29 NOV 2026',
+    isoDate: '2026-11-29',
     fullDate: 'Söndag 29 november 2026',
     time: '19:00–21:00',
     venue: 'Syltehallen',
@@ -727,6 +737,7 @@ export const futsalMatches: FutsalMatch[] = [
     competition: 'Officiell Träningsmatch',
     stage: 'Genrep inför Färgelanda Futsal Cup',
     date: '06 DEC 2026',
+    isoDate: '2026-12-06',
     fullDate: 'Söndag 6 december 2026',
     time: '21:00–22:30',
     venue: 'Syltehallen',
@@ -802,4 +813,28 @@ export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
       (m.slug === 'match-elleno' && (idOrSlug === 'elleno' || idOrSlug === 'match-frandefors' || idOrSlug === 'frandefors')) ||
       (m.id === 'ev-match-frandefors' && (idOrSlug === 'match-frandefors' || idOrSlug === 'match-elleno' || idOrSlug === 'elleno' || idOrSlug === 'frandefors'))
   );
+};
+
+export interface PartitionedMatches {
+  todayIso: string;
+  todayLabel: string;
+  upcoming: FutsalMatch[];
+  past: FutsalMatch[];
+}
+
+/** Splits matches into today-and-forward (ascending) vs past/played (descending). */
+export const partitionMatchesByDate = (
+  matches: FutsalMatch[],
+  referenceDate: Date = new Date()
+): PartitionedMatches => {
+  const todayIso = getLocalIsoDate(referenceDate);
+  const todayLabel = formatTodaySwedishShort(referenceDate);
+  const upcoming = matches
+    .filter((m) => m.isoDate >= todayIso)
+    .sort((a, b) => a.isoDate.localeCompare(b.isoDate));
+  const past = matches
+    .filter((m) => m.isoDate < todayIso)
+    .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+
+  return { todayIso, todayLabel, upcoming, past };
 };
