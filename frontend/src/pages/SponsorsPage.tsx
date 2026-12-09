@@ -419,7 +419,7 @@ export const SponsorsPage: React.FC = () => {
               left: 0,
               right: 0,
               height: '3px',
-              background: 'linear-gradient(90deg, #00e5ff, var(--neon-green), transparent)',
+              background: 'linear-gradient(90deg, #00e5ff, #ff9900, var(--neon-green), transparent)',
             }}
           />
 
@@ -462,7 +462,7 @@ export const SponsorsPage: React.FC = () => {
                 margin: '0 auto 22px',
               }}
             >
-              Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer producerar vi challenges, produkttester och reels som når rakt in i målgruppen. Spana in våra senaste kampanjer för Abnormal Energy och Adamas Wear nedan:
+              Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer producerar vi challenges, produkttester och reels som når rakt in i målgruppen. Spana in våra senaste kampanjer för Abnormal Energy, Wild Chips och Adamas Wear nedan:
             </p>
 
             {/* Value propositions row */}

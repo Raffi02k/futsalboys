@@ -79,6 +79,18 @@ export const sponsorsList: Sponsor[] = [
     accentColor: '#ff9900',
     glowColor: 'rgba(255, 153, 0, 0.45)',
     instagramHandle: '@wildchips',
+    videoCampaigns: [
+      {
+        id: 'wildchips-matte-challenge',
+        title: 'Matte Challenge: Förloraren äter stark Buldak-sås!',
+        shortTitle: 'Matte Challenge + Buldak',
+        tagline: 'Fuskade Marcelo eller vann rätt man? Förloraren äter Buldak-sås!',
+        description: 'I samarbete med Wild Chips körde Futsal Boys en stenhård Matte Challenge där förloraren fick äta superstark Buldak-sås – betydligt svettigare än Wild Chips proteinrika och goda viltköttssnacks!',
+        thumbnail: '/images/sponsers/wildships.JPG',
+        instagramUrl: 'https://www.instagram.com/p/Dgu2vo1gpmy/',
+        badge: 'CHALLENGE & REEL',
+      },
+    ],
   },
   {
     id: 'adamas',
