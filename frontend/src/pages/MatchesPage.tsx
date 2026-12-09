@@ -1168,12 +1168,8 @@ return (
           {/* Quick Summary Pill Bar */}
           <div className="schedule-summary-bar">
             <div className="schedule-summary-item">
-              <Flame size={17} className="text-neon" />
-              <span><strong>Senaste event:</strong> 6 dec mot TIF (Premiärevent i Syltehallen)</span>
-            </div>
-            <div className="schedule-summary-item">
               <ShieldCheck size={17} className="text-neon" />
-              <span><strong>Nästa stora höjdpunkt:</strong> 19 dec Färgelanda Cup (Heldag)</span>
+              <span><strong>Kommande match:</strong> 13 dec kl 19–20 (Herrestads IF, Lintgatan 5 Uddevalla)</span>
             </div>
             <div className="schedule-summary-item">
               <Trophy size={17} style={{ color: '#ffd700' }} />
@@ -1527,7 +1523,7 @@ return (
                 <MapPin size={20} className="text-neon" />
                 <div>
                   <strong style={{ color: '#fff', display: 'block', fontSize: '15px' }}>{upcomingMatch.venue}</strong>
-                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>12 uttagna krigare redo för Färgelanda Futsal Cup!</span>
+                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>Sista genrepet i Uddevalla inför Färgelanda Cup!</span>
                 </div>
               </div>
 
@@ -1538,10 +1534,10 @@ return (
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>
                 <Link
-                  to="/schema/fargelanda-cup"
+                  to="/matcher/match-herrestad"
                   className="btn btn--neon btn--sm"
                 >
-                  <span>CUPINFO & TRUPPEN</span>
+                  <span>MATCHCENTER & HITTA HIT</span>
                   <ChevronRight size={16} />
                 </Link>
 
@@ -1555,10 +1551,10 @@ return (
                 </Link>
 
                 <Link
-                  to="/blogg/matchrapport-tif-3-7"
+                  to="/schema/match-herrestad"
                   className="btn btn--outline btn--sm"
                 >
-                  <span>LÄS EVENEMANGSRAPPORT</span>
+                  <span>MATCHSCHEMA & TIDER</span>
                   <ChevronRight size={14} />
                 </Link>
               </div>

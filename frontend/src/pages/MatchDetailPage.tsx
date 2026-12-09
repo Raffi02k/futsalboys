@@ -301,11 +301,11 @@ export const MatchDetailPage: React.FC = () => {
                 </span>
               </div>
               <Link
-                to="/matcher/match-elleno"
+                to="/matcher/match-tif-polhem"
                 className="btn btn--outline btn--sm"
                 style={{ padding: '6px 14px', fontSize: '12px', borderColor: 'rgba(255,255,255,0.25)' }}
               >
-                <span>SE SENASTE RESULTAT (0–1 MOT ELLENÖ IK) →</span>
+                <span>SE SENASTE RESULTAT (3–7 MOT TIF) →</span>
               </Link>
             </div>
           )}

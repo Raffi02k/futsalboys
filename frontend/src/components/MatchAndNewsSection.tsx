@@ -248,11 +248,11 @@ export const MatchAndNewsSection: React.FC = () => {
 
               <div style={{ display: 'flex', gap: '10px', width: '100%', flexWrap: 'wrap', justifyContent: 'center', margin: '0 auto' }}>
                 <Link
-                  to="/schema/fargelanda-cup"
+                  to="/matcher/match-herrestad"
                   className="btn btn--neon"
                   style={{ flex: '1 1 auto', justifyContent: 'center', whiteSpace: 'nowrap', padding: '12px 18px', fontSize: '13.5px' }}
                 >
-                  CUPINFO (FÄRGELANDA)
+                  MATCHCENTER (HERRESTAD)
                 </Link>
                 <Link
                   to="/matcher/match-tif-polhem"

@@ -160,7 +160,14 @@ export const ScheduleDetailPage: React.FC = () => {
                   <img
                     src={event.image}
                     alt={event.title}
-                    style={{ width: '100%', height: '100%', maxHeight: '400px', objectFit: 'cover', display: 'block' }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      maxHeight: event.image.endsWith('.png') ? '220px' : '400px',
+                      objectFit: event.image.endsWith('.png') ? 'contain' : 'cover',
+                      padding: event.image.endsWith('.png') ? '20px' : undefined,
+                      display: 'block',
+                    }}
                   />
                 </div>
               )}

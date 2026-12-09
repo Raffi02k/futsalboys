@@ -804,6 +804,82 @@ export const futsalMatches: FutsalMatch[] = [
       },
     ],
   },
+
+  // ==========================================================================
+  // MATCH 8: KOMMANDE BORTAMATCH MOT HERRESTADS IF (UDDEVALLA)
+  // ==========================================================================
+  {
+    id: 'ev-match-herrestad',
+    slug: 'match-herrestad',
+    homeTeam: 'Herrestads IF',
+    awayTeam: 'Futsal Boys',
+    homeLogo: '/images/matchBaner/image.png',
+    isHome: false,
+    competition: 'Officiell Träningsmatch',
+    stage: 'Bortamatch (Uddevalla)',
+    date: '13 DEC 2026',
+    isoDate: '2026-12-13',
+    fullDate: 'Söndag 13 december 2026',
+    time: '19:00–20:00',
+    venue: 'Lintgatan 5',
+    city: 'Uddevalla',
+    address: 'Lintgatan 5, Uddevalla',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lintgatan+5+Uddevalla',
+    status: 'KOMMANDE',
+    outcome: 'KOMMANDE',
+    result: 'VS',
+    halftimeResult: 'Ej startad',
+    scorersSummary: 'Avspark kl 19:00 på Lintgatan 5, Uddevalla – Följ genrepet!',
+    spectators: 'Bortamatch i Uddevalla kl 19:00–20:00',
+    referees: 'Officiell Futsaldomare',
+    summary: [
+      'Söndagen den 13 december reser Futsal Boys till Uddevalla för bortamatch mot Herrestads IF på Lintgatan 5 kl 19:00–20:00.',
+      'Matchen blir lagets sista test innan vinterns stora höjdpunkt Färgelanda Futsal Cup den 19 december!',
+      'Följ uppvärmning, matchinfo och slutresultat direkt här eller via lagets Instagram (@grabbarna.futsal).',
+    ],
+    goals: [],
+    timeline: [
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:00 Samling i Trollhättan för samåkning till Uddevalla' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:25 Ankomst till Lintgatan 5, Uddevalla' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:35 Taktikgenomgång' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:00 Avspark Herrestads IF vs Futsal Boys' },
+      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:00 Matchslut och utvärdering' },
+    ],
+    stats: {
+      shotsOnGoal: [0, 0],
+      totalShots: [0, 0],
+      corners: [0, 0],
+      fouls: [0, 0],
+      possession: [50, 50],
+      saves: [0, 0],
+    },
+    lineup: {
+      startingFive: [
+        { number: 1, name: 'Elvis', position: 'MÅLVAKT', isStarter: true },
+        { number: 3, name: 'Marcelo', position: 'FÖRSVAR', isStarter: true },
+        { number: 7, name: 'Raffi', position: 'MITTFÄLT', isStarter: true, isCaptain: true },
+        { number: 11, name: 'Mehdi', position: 'MITTFÄLT', isStarter: true },
+        { number: 6, name: 'Wael', position: 'FORWARD', isStarter: true },
+      ],
+      bench: [
+        { number: 24, name: 'Wictor', position: 'FÖRSVAR' },
+        { number: 4, name: 'Hugo', position: 'FORWARD' },
+        { number: 9, name: 'Stefan', position: 'FORWARD' },
+        { number: 10, name: 'Kasper', position: 'MITTFÄLT' },
+        { number: 14, name: 'Lucas', position: 'FÖRSVAR' },
+        { number: 18, name: 'Emin', position: 'FORWARD' },
+        { number: 22, name: 'Tro', position: 'FÖRSVAR' },
+      ],
+      coaches: ['Raffi Medz', 'Elvis Mesic', 'Marcelo Villa'],
+    },
+    liveUpdates: [
+      {
+        time: 'INFÖR MATCHEN',
+        title: 'Bortaresa till Uddevalla',
+        text: 'Herrestads IF väntar på Lintgatan 5 i Uddevalla på söndag kl 19:00–20:00. Sista genrepet inför Färgelanda Cup!',
+      },
+    ],
+  },
 ];
 
 export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
@@ -811,6 +887,7 @@ export const getMatchById = (idOrSlug: string): FutsalMatch | undefined => {
     (m) =>
       m.id === idOrSlug ||
       m.slug === idOrSlug ||
+      (m.slug === 'match-herrestad' && (idOrSlug === 'herrestad' || idOrSlug === 'herrestads-if' || idOrSlug === 'match-herrestad-if')) ||
       (m.slug === 'match-tif-polhem' && (idOrSlug === 'match-tif' || idOrSlug === 'tif' || idOrSlug === 'match-tif-sylte' || idOrSlug === 'tif-sylte')) ||
       (m.slug === 'match-funk' && (idOrSlug === 'funk' || idOrSlug === 'funkgrabbarna')) ||
       (m.slug === 'match-fargelanda' && idOrSlug === 'fargelanda') ||
