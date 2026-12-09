@@ -87,6 +87,7 @@ const allIdentifiers = new Set([
   'p4-vast-julinsamling',
   'matchrapport-fargelanda-11-3',
   'matchrapport-elleno-0-1',
+  'matchrapport-tif-3-7',
 ]);
 
 const regex = /(?:id|slug|cupSlug|scheduleSlug):\s*['"]([^'"]+)['"]/g;

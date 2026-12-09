@@ -1162,7 +1162,6 @@ return (
           </div>
 
           <p style={{ color: 'var(--silver-dim)', fontSize: '15px', margin: '0 0 16px', lineHeight: 1.6 }}>
-            Schemat visar tydligt kommande aktiviteter från och med idag ({todayLabel}) och framåt. Klicka på valfri aktivitet för fullständiga detaljer, eller öppna tidigare tider nedan.
             Schemat visar tydligt kommande aktiviteter från och med idag ({todayLabel}) och framåt. Öppna tidigare tider ovanför listan eller visa fler framåt nedanför.
           </p>
 
@@ -1170,11 +1169,11 @@ return (
           <div className="schedule-summary-bar">
             <div className="schedule-summary-item">
               <Flame size={17} className="text-neon" />
-              <span><strong>Kommande träning:</strong> 4 dec (Polhem)</span>
+              <span><strong>Senaste event:</strong> 6 dec mot TIF (Premiärevent i Syltehallen)</span>
             </div>
             <div className="schedule-summary-item">
               <ShieldCheck size={17} className="text-neon" />
-              <span><strong>Kommande match:</strong> 6 dec kl 21:00 (TIF i Syltehallen)</span>
+              <span><strong>Nästa stora höjdpunkt:</strong> 19 dec Färgelanda Cup (Heldag)</span>
             </div>
             <div className="schedule-summary-item">
               <Trophy size={17} style={{ color: '#ffd700' }} />
@@ -1351,10 +1350,10 @@ return (
             }}
           >
             <Clock size={14} />
-            <span>KOMMANDE TRÄNINGSMATCH • {upcomingMatch.competition}</span>
+            <span>{upcomingMatch.status} • {upcomingMatch.competition}</span>
           </div>
 
-          {/* Match Banners Showcase (Wide 16:9 + Portrait Promo Poster) */}
+          {/* Match / Cup Banners Showcase */}
           {(upcomingMatch.bannerImage || upcomingMatch.posterImage) && (
             <div
               style={{
@@ -1367,7 +1366,7 @@ return (
             >
               {upcomingMatch.bannerImage && (
                 <Link
-                  to="/matcher/match-tif-polhem"
+                  to="/schema/fargelanda-cup"
                   style={{
                     display: 'block',
                     borderRadius: '16px',
@@ -1378,7 +1377,7 @@ return (
                 >
                   <img
                     src={upcomingMatch.bannerImage}
-                    alt={`${upcomingMatch.homeTeam} vs ${upcomingMatch.awayTeam} Matchbanner`}
+                    alt={`${upcomingMatch.homeTeam} vs ${upcomingMatch.awayTeam}`}
                     style={{
                       width: '100%',
                       height: '100%',
@@ -1528,38 +1527,38 @@ return (
                 <MapPin size={20} className="text-neon" />
                 <div>
                   <strong style={{ color: '#fff', display: 'block', fontSize: '15px' }}>{upcomingMatch.venue}</strong>
-                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>Viktigt genrep inför Färgelanda Cup!</span>
+                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>12 uttagna krigare redo för Färgelanda Futsal Cup!</span>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--silver-dim)', fontSize: '12.5px', marginTop: '2px' }}>
                 <ShieldCheck size={16} className="text-neon" />
-                <span>Kommande: Träningsmatch mot TIF (Sön 6 dec kl 21:00 i Syltehallen) • Färgelanda Futsal Cup (19 dec)</span>
+                <span>Kommande cuper: Färgelanda (19 dec), Ytterby (3 jan), Tösse (31 jan)</span>
               </div>
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>
                 <Link
-                  to="/matcher/match-tif-polhem"
+                  to="/schema/fargelanda-cup"
                   className="btn btn--neon btn--sm"
                 >
-                  <span>MATCHCENTER & LIVE TRACKER</span>
+                  <span>CUPINFO & TRUPPEN</span>
                   <ChevronRight size={16} />
                 </Link>
 
                 <Link
-                  to="/matcher/match-elleno"
+                  to="/matcher/match-tif-polhem"
                   className="btn btn--outline btn--sm"
                   style={{ borderColor: 'rgba(255,255,255,0.2)' }}
                 >
-                  <span>SENASTE RESULTAT (0–1 MOT ELLENÖ IK)</span>
+                  <span>SENASTE RESULTAT (3–7 MOT TIF)</span>
                   <ChevronRight size={14} />
                 </Link>
 
                 <Link
-                  to="/schema/match-tif-polhem"
+                  to="/blogg/matchrapport-tif-3-7"
                   className="btn btn--outline btn--sm"
                 >
-                  <span>MATCHSCHEMA & TIDER</span>
+                  <span>LÄS EVENEMANGSRAPPORT</span>
                   <ChevronRight size={14} />
                 </Link>
               </div>
