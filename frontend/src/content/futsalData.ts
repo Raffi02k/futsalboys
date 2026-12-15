@@ -968,7 +968,7 @@ export const clubNewsList: ClubNews[] = [
     date: '07 DEC 2026',
     readTime: '3 MIN LÄSNING',
     author: 'Ledarstaben (Raffi, Elvis & Marcelo)',
-    image: '/images/matchBaner/tifmatch.JPG',
+    image: '/images/blogg/tif_futsalboys.JPG',
     scheduleSlug: 'match-tif-polhem',
     instagramUrl: 'https://www.instagram.com/p/DgoBj3DAhE1/',
     paragraphs: [
