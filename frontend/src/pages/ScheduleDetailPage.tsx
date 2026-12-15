@@ -323,27 +323,50 @@ export const ScheduleDetailPage: React.FC = () => {
                   ? cupGroup.matches.filter((m) => m.involvesFutsalBoys)
                   : cupGroup.matches;
 
-              const formatTeamLabel = (teamName: string) =>
+              const formatTeamLabel = (teamName: string, compact = false) =>
                 teamName === cupGroup.registeredTeamName ? (
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                    <strong style={{ color: 'var(--neon-green)' }}>{teamName}</strong>
+                  compact ? (
                     <span
+                      title={teamName}
                       style={{
-                        fontSize: '10px',
-                        fontWeight: 800,
-                        letterSpacing: '0.06em',
-                        padding: '2px 7px',
-                        borderRadius: '4px',
-                        background: 'rgba(16, 255, 96, 0.16)',
-                        color: 'var(--neon-green)',
-                        border: '1px solid rgba(16, 255, 96, 0.45)',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      FUTSAL BOYS
+                      <strong style={{ color: 'var(--neon-green)' }}>Futsal Boys</strong>
+                      <span
+                        style={{
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          color: 'rgba(16, 255, 96, 0.78)',
+                        }}
+                      >
+                        (TFF:6)
+                      </span>
                     </span>
-                  </span>
+                  ) : (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                      <strong style={{ color: 'var(--neon-green)' }}>{teamName}</strong>
+                      <span
+                        style={{
+                          fontSize: '10px',
+                          fontWeight: 800,
+                          letterSpacing: '0.06em',
+                          padding: '2px 7px',
+                          borderRadius: '4px',
+                          background: 'rgba(16, 255, 96, 0.16)',
+                          color: 'var(--neon-green)',
+                          border: '1px solid rgba(16, 255, 96, 0.45)',
+                        }}
+                      >
+                        FUTSAL BOYS
+                      </span>
+                    </span>
+                  )
                 ) : (
-                  <span style={{ color: '#fff' }}>{teamName}</span>
+                  <span style={{ color: '#fff', whiteSpace: compact ? 'nowrap' : undefined }}>{teamName}</span>
                 );
 
               return (
@@ -496,63 +519,61 @@ export const ScheduleDetailPage: React.FC = () => {
                   </div>
 
                   {/* Match List */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {displayedMatches.map((match) => (
                       <div
                         key={match.matchNo}
-                        style={{
-                          padding: '12px 14px',
-                          borderRadius: '10px',
-                          border: match.involvesFutsalBoys
-                            ? '1px solid rgba(16, 255, 96, 0.45)'
-                            : '1px solid var(--border-subtle)',
-                          background: match.involvesFutsalBoys
-                            ? 'rgba(16, 255, 96, 0.08)'
-                            : 'rgba(7, 9, 11, 0.65)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '12px',
-                          flexWrap: 'wrap',
-                        }}
+                        className={`cup-match-row${match.involvesFutsalBoys ? ' cup-match-row--highlight' : ''}`}
                       >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                        <div className="cup-match-row__main">
                           <span
                             style={{
                               fontFamily: 'var(--font-display)',
-                              fontSize: '14px',
+                              fontSize: '13.5px',
                               color: match.involvesFutsalBoys ? 'var(--neon-green)' : 'var(--silver-dim)',
-                              minWidth: '34px',
+                              minWidth: '30px',
+                              flexShrink: 0,
                             }}
                           >
                             #{match.matchNo}
                           </span>
                           <span
                             style={{
-                              fontSize: '13px',
+                              fontSize: '12px',
                               fontWeight: 800,
                               color: '#fff',
                               background: 'rgba(255,255,255,0.07)',
-                              padding: '3px 8px',
+                              padding: '3px 7px',
                               borderRadius: '6px',
                               whiteSpace: 'nowrap',
+                              flexShrink: 0,
                             }}
                           >
                             {match.date} • {match.time}
                           </span>
-                          <div style={{ fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                            {formatTeamLabel(match.homeTeam)}
-                            <span style={{ color: 'var(--silver-dim)' }}>–</span>
-                            {formatTeamLabel(match.awayTeam)}
+                          <div
+                            style={{
+                              fontSize: '13px',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '5px',
+                              minWidth: 0,
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                            }}
+                          >
+                            {formatTeamLabel(match.homeTeam, true)}
+                            <span style={{ color: 'var(--silver-dim)', flexShrink: 0 }}>–</span>
+                            {formatTeamLabel(match.awayTeam, true)}
                           </div>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
-                          <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>{match.pitch}</span>
+                        <div className="cup-match-row__meta">
+                          <span style={{ fontSize: '11.5px', color: 'var(--silver-dim)' }}>{match.pitch}</span>
                           {match.result ? (
-                            <strong style={{ color: 'var(--neon-green)', fontSize: '14px' }}>{match.result}</strong>
+                            <strong style={{ color: 'var(--neon-green)', fontSize: '13.5px' }}>{match.result}</strong>
                           ) : (
-                            <span style={{ fontSize: '11px', color: 'var(--silver-dim)', fontWeight: 700 }}>
+                            <span style={{ fontSize: '10.5px', color: 'var(--silver-dim)', fontWeight: 700 }}>
                               KOMMANDE
                             </span>
                           )}
