@@ -942,6 +942,25 @@ export interface ClubNews {
 
 export const clubNewsList: ClubNews[] = [
   {
+    id: 'fargelanda-cup-halsning-stjarnor',
+    category: 'CUPUPPLADDNING & STÖD',
+    title: 'Hälsning från stjärnorna inför Färgelanda Cupen!',
+    summary: 'När tunga namn från fotbolls- och futsalvärlden skickar sina lyckönskningar till Futsal Boys vet man att det är dags att växla upp inför Färgelanda Cupen den 19 december!',
+    date: '15 DEC 2026',
+    readTime: '2 MIN LÄSNING',
+    author: 'Futsal Boys Trollhättan',
+    image: '/images/blogg/fargelanda_cup_halsning_stjarnor.JPG',
+    cupSlug: 'fargelanda-cup',
+    instagramUrl: 'https://www.instagram.com/p/Dg-e3nJtunZ/',
+    paragraphs: [
+      'HÄLSNING FRÅN STJÄRNORNA INFÖR FÄRGELANDA CUPEN! ⭐️⚽️🔥',
+      'När tunga namn från fotbolls- och futsalvärlden skickar sina lyckönskningar till Futsal Boys vet man att det är dags att växla upp! 🚀🙌',
+      'Ett enormt tack för stödet och energin inför Färgelanda Cupen den 19 december:\n🌟 Leonardo Chahine (@leonardochahine, @ikoddevold)\n🌟 Christer Andersson (@kri11eandersson, @skoftebynfutsal)\n🌟 Albert Hiseni (@ahiseni, @uddevallafutsal)\n🌟 Admir Bajrovic (@aadmirbajrovic, @olympiakosnicosiafc)\n🌟 Alibek Aliev (@fcucluj)\n🌟 Agon Beqiri (@agonbeqiri, @karlstadfutsal)',
+      'Med den här uppbackningen i ryggen kliver vi in i turneringen med 100 % fokus och hjärta! 💚💪 Hur långt tror ni Futsal Boys går i Färgelanda Cupen? Skriv era tips och skicka ett LYCKA TILL i kommentarerna på Instagram (@fargelandaif)! 👇🏆\n\n#FutsalBoys #FärgelandaCupen #HälsningFrånStjärnorna #Trollhättan #FutsalSverige #TrollhättanFutsalBoys #Fotboll #Futsal',
+    ],
+    quote: 'Med den här uppbackningen i ryggen kliver vi in i Färgelanda Cupen den 19 december med 100 % fokus och hjärta!',
+  },
+  {
     id: 'matchrapport-tif-3-7',
     category: 'EVENEMANG & MATCHRAPPORT',
     title: 'Premiärevent & matchrapport mot TIF i Syltehallen (3-7)',

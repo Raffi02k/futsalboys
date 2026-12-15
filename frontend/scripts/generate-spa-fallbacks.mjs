@@ -93,6 +93,7 @@ const allIdentifiers = new Set([
   'matchrapport-fargelanda-11-3',
   'matchrapport-elleno-0-1',
   'matchrapport-tif-3-7',
+  'fargelanda-cup-halsning-stjarnor',
 ]);
 
 const regex = /(?:id|slug|cupSlug|scheduleSlug):\s*['"]([^'"]+)['"]/g;
