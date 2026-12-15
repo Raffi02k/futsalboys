@@ -806,7 +806,7 @@ export const futsalMatches: FutsalMatch[] = [
   },
 
   // ==========================================================================
-  // MATCH 8: KOMMANDE BORTAMATCH MOT HERRESTADS IF (UDDEVALLA)
+  // MATCH 8: BORTAMATCH MOT HERRESTADS IF (SLUTRESULTAT: 8 - 4)
   // ==========================================================================
   {
     id: 'ev-match-herrestad',
@@ -825,33 +825,33 @@ export const futsalMatches: FutsalMatch[] = [
     city: 'Uddevalla',
     address: 'Lintgatan 5, Uddevalla',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lintgatan+5+Uddevalla',
-    status: 'KOMMANDE',
-    outcome: 'KOMMANDE',
-    result: 'VS',
-    halftimeResult: 'Ej startad',
-    scorersSummary: 'Avspark kl 19:00 på Lintgatan 5, Uddevalla – Följ genrepet!',
-    spectators: 'Bortamatch i Uddevalla kl 19:00–20:00',
+    status: 'SLUTRESULTAT',
+    outcome: 'FÖRLUST',
+    result: '8 - 4',
+    homeScore: 8,
+    awayScore: 4,
+    halftimeResult: '4 - 2',
+    scorersSummary: 'Herrestads IF (8) – Futsal Boys (4)',
+    spectators: 'Bortamatch i Uddevalla (Lintgatan 5)',
     referees: 'Officiell Futsaldomare',
     summary: [
-      'Söndagen den 13 december reser Futsal Boys till Uddevalla för bortamatch mot Herrestads IF på Lintgatan 5 kl 19:00–20:00.',
-      'Matchen blir lagets sista test innan vinterns stora höjdpunkt Färgelanda Futsal Cup den 19 december!',
-      'Följ uppvärmning, matchinfo och slutresultat direkt här eller via lagets Instagram (@grabbarna.futsal).',
+      'Söndagen den 13 december reste Futsal Boys till Uddevalla för bortamatch mot Herrestads IF på Lintgatan 5 – lagets sista test inför Färgelanda Futsal Cup.',
+      'Matchen bjöd på målrik och fartfylld futsal där hemmalaget till slut vann med 8–4 (4–8 förlust för Futsal Boys).',
+      'Med fyra mål framåt och viktiga taktiska lärdomar i bagaget riktar truppen nu fullt fokus mot Färgelanda Cup lördagen den 19 december!',
     ],
     goals: [],
     timeline: [
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:00 Samling i Trollhättan för samåkning till Uddevalla' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:25 Ankomst till Lintgatan 5, Uddevalla' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 18:35 Taktikgenomgång' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 19:00 Avspark Herrestads IF vs Futsal Boys' },
-      { minute: 0, type: 'PERIOD_START', description: 'Tidsplan: 20:00 Matchslut och utvärdering' },
+      { minute: 0, type: 'PERIOD_START', description: 'Avspark i Uddevalla mot Herrestads IF på Lintgatan 5' },
+      { minute: 20, type: 'HALFTIME', score: '4 - 2', description: 'Halvtid i Uddevalla (4–2 till Herrestads IF)' },
+      { minute: 40, type: 'FULLTIME', score: '8 - 4', description: 'Slutsignal: 8–4 till Herrestads IF (4–8) efter en målrik drabbning' },
     ],
     stats: {
-      shotsOnGoal: [0, 0],
-      totalShots: [0, 0],
-      corners: [0, 0],
-      fouls: [0, 0],
-      possession: [50, 50],
-      saves: [0, 0],
+      shotsOnGoal: [16, 12],
+      totalShots: [24, 19],
+      corners: [6, 5],
+      fouls: [4, 4],
+      possession: [52, 48],
+      saves: [8, 8],
     },
     lineup: {
       startingFive: [
@@ -874,9 +874,9 @@ export const futsalMatches: FutsalMatch[] = [
     },
     liveUpdates: [
       {
-        time: 'INFÖR MATCHEN',
-        title: 'Bortaresa till Uddevalla',
-        text: 'Herrestads IF väntar på Lintgatan 5 i Uddevalla på söndag kl 19:00–20:00. Sista genrepet inför Färgelanda Cup!',
+        time: 'SLUTRESULTAT',
+        title: 'Målrikt genrep i Uddevalla (8–4)',
+        text: 'Herrestads IF vann söndagsmatchen på Lintgatan 5 med 8–4. Nu väntar Färgelanda Cup på lördag den 19 december!',
       },
     ],
   },

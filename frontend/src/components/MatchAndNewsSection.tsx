@@ -248,18 +248,18 @@ export const MatchAndNewsSection: React.FC = () => {
 
               <div style={{ display: 'flex', gap: '10px', width: '100%', flexWrap: 'wrap', justifyContent: 'center', margin: '0 auto' }}>
                 <Link
-                  to="/matcher/match-herrestad"
+                  to="/schema/fargelanda-cup"
                   className="btn btn--neon"
                   style={{ flex: '1 1 auto', justifyContent: 'center', whiteSpace: 'nowrap', padding: '12px 18px', fontSize: '13.5px' }}
                 >
-                  MATCHCENTER (HERRESTAD)
+                  CUPINFO (FÄRGELANDA)
                 </Link>
                 <Link
-                  to="/matcher/match-tif-polhem"
+                  to="/matcher/match-herrestad"
                   className="btn btn--outline"
                   style={{ flex: '1 1 auto', justifyContent: 'center', whiteSpace: 'nowrap', padding: '12px 18px', fontSize: '13.5px' }}
                 >
-                  SENASTE RESULTAT (3–7)
+                  SENASTE RESULTAT (8–4)
                 </Link>
               </div>
             </div>

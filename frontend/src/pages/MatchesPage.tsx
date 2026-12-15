@@ -1169,11 +1169,11 @@ return (
           <div className="schedule-summary-bar">
             <div className="schedule-summary-item">
               <ShieldCheck size={17} className="text-neon" />
-              <span><strong>Kommande match:</strong> 13 dec kl 19–20 (Herrestads IF, Lintgatan 5 Uddevalla)</span>
+              <span><strong>Senaste match:</strong> 13 dec mot Herrestads IF (8–4)</span>
             </div>
             <div className="schedule-summary-item">
               <Trophy size={17} style={{ color: '#ffd700' }} />
-              <span><strong>3 Cuper:</strong> 19 dec (Färgelanda), 3 jan (Ytterby), 31 jan (Tösse)</span>
+              <span><strong>Kommande cuper:</strong> 19 dec (Färgelanda), 3 jan (Ytterby), 31 jan (Tösse)</span>
             </div>
           </div>
         </div>
@@ -1523,7 +1523,7 @@ return (
                 <MapPin size={20} className="text-neon" />
                 <div>
                   <strong style={{ color: '#fff', display: 'block', fontSize: '15px' }}>{upcomingMatch.venue}</strong>
-                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>Sista genrepet i Uddevalla inför Färgelanda Cup!</span>
+                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>12 uttagna krigare redo för Färgelanda Futsal Cup!</span>
                 </div>
               </div>
 
@@ -1534,27 +1534,27 @@ return (
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>
                 <Link
-                  to="/matcher/match-herrestad"
+                  to="/schema/fargelanda-cup"
                   className="btn btn--neon btn--sm"
                 >
-                  <span>MATCHCENTER & HITTA HIT</span>
+                  <span>CUPINFO & TRUPPEN</span>
                   <ChevronRight size={16} />
                 </Link>
 
                 <Link
-                  to="/matcher/match-tif-polhem"
+                  to="/matcher/match-herrestad"
                   className="btn btn--outline btn--sm"
                   style={{ borderColor: 'rgba(255,255,255,0.2)' }}
                 >
-                  <span>SENASTE RESULTAT (3–7 MOT TIF)</span>
+                  <span>SENASTE RESULTAT (8–4 MOT HERRESTAD)</span>
                   <ChevronRight size={14} />
                 </Link>
 
                 <Link
-                  to="/schema/match-herrestad"
+                  to="/blogg/fargelanda-cup-halsning-stjarnor"
                   className="btn btn--outline btn--sm"
                 >
-                  <span>MATCHSCHEMA & TIDER</span>
+                  <span>STJÄRNHÄLSNINGAR INFÖR CUPEN</span>
                   <ChevronRight size={14} />
                 </Link>
               </div>

@@ -648,7 +648,7 @@ export const winterSchedule: ScheduleEvent[] = [
     id: 'ev-match-herrestad',
     slug: 'match-herrestad',
     type: 'MATCH',
-    title: 'Bortamatch mot Herrestads IF',
+    title: 'Bortamatch mot Herrestads IF (Slut: 8–4)',
     dayOfWeek: 'Söndag',
     date: '13 DEC',
     isoDate: '2026-12-13',
@@ -659,17 +659,17 @@ export const winterSchedule: ScheduleEvent[] = [
     address: 'Lintgatan 5, Uddevalla',
     gatheringTime: '18:00 i Trollhättan (samåkning) / 18:25 på plats i Uddevalla',
     opponent: 'Herrestads IF',
-    description: 'Söndagens bortamatch i Uddevalla (Lintgatan 5) mot Herrestads IF kl 19:00–20:00! Sista genomköraren inför Färgelanda Cup.',
+    description: 'Bortamatch i Uddevalla (Lintgatan 5) mot Herrestads IF. Slutresultat: 8–4 till hemmalaget (4–8 förlust) i sista genrepet inför Färgelanda Cup.',
     longDescription: [
-      'Söndagen den 13 december reser Futsal Boys västerut till Uddevalla för en het bortamatch mot Herrestads IF kl 19:00–20:00 på Lintgatan 5!',
-      'Det blir sista matchen innan Färgelanda Futsal Cup den 19 december – ett perfekt genrep för att finslipa formen, spelet och sammanhållningen.',
-      'Varmt välkomna att stötta grabbarna på plats i Uddevalla eller följ uppdateringarna via vår Instagram!',
+      'Söndagen den 13 december reste Futsal Boys västerut till Uddevalla för genrep borta mot Herrestads IF på Lintgatan 5.',
+      'Matchen bjöd på högt tempo och totalt tolv mål där hemmalaget till slut drog det längsta strået och vann med 8–4.',
+      'Grabbarna tar med sig fyra gjorda mål och viktiga lärdomar inför lördagens stora höjdpunkt Färgelanda Futsal Cup!',
     ],
     focusAreas: [
       'Sista genrepet inför Färgelanda Futsal Cup',
       'Kompakt försvarsspel och vassa omställningar på bortaplan',
       'Kliniska avslut och fasta situationer',
-      'Fullt tempo genom hela matchen',
+      'Matchtempo i benen inför cuphelgen',
     ],
     scheduleTimeline: [
       { time: '18:00', text: 'Samling i Trollhättan för samåkning mot Uddevalla' },
@@ -677,7 +677,7 @@ export const winterSchedule: ScheduleEvent[] = [
       { time: '18:35', text: 'Taktikgenomgång & matchplan' },
       { time: '18:45', text: 'Gemensam uppvärmning' },
       { time: '19:00', text: 'Avspark: Herrestads IF vs Futsal Boys' },
-      { time: '20:00', text: 'Slutsignal och utvärdering' },
+      { time: '20:00', text: 'Slutsignal: 8–4 till Herrestads IF' },
     ],
     equipment: [
       'Officiellt matchställ Futsal Boys',
@@ -686,10 +686,10 @@ export const winterSchedule: ScheduleEvent[] = [
       'Vattenflaska',
     ],
     leaders: ['Raffi Medz', 'Elvis Mesic', 'Marcelo Villa'],
-    spectatorInfo: 'Match spelas på Lintgatan 5 i Uddevalla kl 19:00–20:00.',
+    spectatorInfo: 'Spelades på Lintgatan 5 i Uddevalla kl 19:00–20:00.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lintgatan+5+Uddevalla',
     image: '/images/matchBaner/image.png',
-    isUpcoming: true,
+    isUpcoming: false,
   },
   {
     id: 'ev-6',
@@ -914,14 +914,14 @@ export interface UpcomingMatch {
 }
 
 export const upcomingMatch: UpcomingMatch = {
-  homeTeam: 'HERRESTADS IF',
-  awayTeam: 'FUTSAL BOYS',
-  homeLogo: '/images/matchBaner/image.png',
-  date: 'SÖNDAG, 13 DECEMBER 2026',
-  time: '19:00–20:00',
-  venue: 'LINTGATAN 5, UDDEVALLA',
-  competition: 'BORTAMATCH • GENREP INFÖR FÄRGELANDA',
-  status: 'KOMMANDE MATCH',
+  homeTeam: 'FUTSAL BOYS',
+  awayTeam: 'FÄRGELANDA CUP',
+  bannerImage: '/images/fergelanda_cup.JPG',
+  date: 'LÖRDAG, 19 DECEMBER 2026',
+  time: 'HELDAG (FRÅN 08:00)',
+  venue: 'FÄRGELANDA SPORTHALL',
+  competition: 'NÄSTA STORA CUPÄVENTYR',
+  status: 'KOMMANDE CUP',
 };
 
 export interface ClubNews {
