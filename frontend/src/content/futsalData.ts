@@ -911,7 +911,7 @@ export const winterSchedule: ScheduleEvent[] = [
       'I det officiella ProCup-spelschemat tävlar laget under namnet Trollhättans Fotbollsförening:6 i klassen Herrar 16+ Grupp F. Motståndarna i gruppen är Park City FC, Främmestad IK, norska Skjetten/Oslo Futsal och Torp GOIF.',
       'Laget kliver in med en stark 11-mannatrupp: John, Hugo, Stefan, Wictor, Wael, Raffi, Tro, Mehdi, Armend, Marcelo och Lareb.',
       'Alla gruppmatcher avgörs i Sporthallen under lördagseftermiddagen med avspark 13:00, 14:15, 16:15 och 17:00 för Futsal Boys innan slutspelet tar vid.',
-      'Följ liverapporteringen under hela cupdagen på lagets Instagram (@grabbarna.futsal) och tabellen i realtid på ProCup.',
+      'Följ liverapporteringen under hela cupdagen på lagets Instagram (@futsalboys.se) och tabellen i realtid på ProCup.',
     ],
     focusAreas: [
       '4 tuffa gruppmatcher mot Park City, Främmestad, Skjetten/Oslo och Torp GOIF',
@@ -1234,8 +1234,8 @@ export const clubNewsList: ClubNews[] = [
     paragraphs: [
       'I morse klockan 09:00 gästade Futsal Boys direktsändningen hos Sveriges Radio P4 Väst live tillsammans med @rgyllin! I studion fick vi berätta om det allra viktigaste vi gör just nu vid sidan av planen: Futsal Boys stora julinsamling för unga och människor i nöd i Trollhättan med omnejd.',
       'Julen ska vara en tid för glädje, trygghet och gemenskap, men för alltför många barn och familjer innebär december en tung ekonomisk och psykisk stress. Ingen ska behöva känna sig bortglömd eller lämnad utanför i jul. Som lag och förening vill vi ta ett genuint samhällsansvar och ge tillbaka till människorna i staden som stöttar oss.',
-      '✨ KAN DU HJÄLPA TILL MED PRESENTER OCH GÅVOR?\nVi tar tacksamt emot leksaker, sportprylar, böcker, presentkort och oöppnade julklappar som kan sätta ett leende på ett barns läppar. Vill du eller ditt företag vara med och bidra? Hör av dig till oss via DM på Instagram (@grabbarna.futsal) eller via mail på futsalboys2026@gmail.com så ordnar vi överlämning!',
-      '💌 BEHÖVER DU ELLER DIN FAMILJ HJÄLP INFÖR JULEN?\nAtt be om hjälp kan kännas svårt, men vi finns här för dig helt utan dömande. Skriv privat till oss i DM på Instagram (@grabbarna.futsal). All kontakt hanteras 100% anonymt, diskret och med full respekt och omtanke.',
+      '✨ KAN DU HJÄLPA TILL MED PRESENTER OCH GÅVOR?\nVi tar tacksamt emot leksaker, sportprylar, böcker, presentkort och oöppnade julklappar som kan sätta ett leende på ett barns läppar. Vill du eller ditt företag vara med och bidra? Hör av dig till oss via DM på Instagram (@futsalboys.se) eller via mail på futsalboys2026@gmail.com så ordnar vi överlämning!',
+      '💌 BEHÖVER DU ELLER DIN FAMILJ HJÄLP INFÖR JULEN?\nAtt be om hjälp kan kännas svårt, men vi finns här för dig helt utan dömande. Skriv privat till oss i DM på Instagram (@futsalboys.se). All kontakt hanteras 100% anonymt, diskret och med full respekt och omtanke.',
       'Hela radiointervjun finns tillgänglig i vår Instagram-story och via länk i bion. Tack till P4 Väst för att ni uppmärksammar initiativet! Dela gärna inlägget och sprid ordet, tillsammans gör vi en verklig skillnad! 💚❤️🎁\n\n#FutsalBoys #P4Väst #Julinsamling #Trollhättan #TillsammansÄrViStarka',
     ],
     quote: 'Fotboll och futsal förenar oss på planen, men det största vi kan göra är att finnas där för varandra utanför den när det verkligen behövs. Tillsammans gör vi skillnad i Trollhättan.',
@@ -1255,7 +1255,7 @@ export const clubNewsList: ClubNews[] = [
       'HISTORISK PREMIÄR! ⚽️🔥 Äntligen är det dags för vår allra första träning med Trollhättan Futsal Boys. Första kapitlet i klubbens historia skrivs idag när grabbarna samlas på parketten i Syltehallen för att kicka igång säsongen på allvar. NU KÖR VI! 💚',
       '📍 Plats: Syltehallen, Trollhättan\n🕒 Tid: 15:00–17:00 (Kom i god tid!)\nℹ️ VIKTIGT: Du behöver tagg för att komma in i hallen. Var på plats i god tid så att ingen blir utelåst, vi blåser igång träningen exakt klockan 15:00! ⏳⚠️',
       '🏃‍♂️ DAGENS SCHEMA I SYLTEHALLEN:\n💬 15:00 | Samling & Info: Kort info om dagens träning och annat viktigt.\n⚽️ 15:05 | Uppvärmning: Kvadden (Kvadraten): Fötter och huvuden igång direkt med klassisk kvadrat.\n👟 15:20 | Passningar & Sula (Surling): Fokus på passningsövningar och att sula bollen på futsalgolvet.\n🔄 15:35 | Rörelse & Utsparksvariant: Nöta rörelsemönster och specifik variant vid utsparkar.\n🏆 15:55 | Tre-lags-turnering ”Kvicken”: Sista 60 minuterna kör vi intensiv match med tre lag!\n🧘‍♂️ 16:55 | Avslutning & Stretch: Vi rundar av passet tillsammans med ordentlig stretching för bra återhämtning.',
-      'Första kapitlet skrivs idag. Låt oss hålla 100% fokus, ge allt för varandra och ha riktigt roligt på planen! 🙌 Kommentera ”🔥” om du är taggad och ”🟢” om vi ses där på vår officiella Instagram (@grabbarna.futsal)! 👇\n\n#TrollhättanFutsalBoys #FutsalSverige #Futsal #Trollhättan #Syltehallen',
+      'Första kapitlet skrivs idag. Låt oss hålla 100% fokus, ge allt för varandra och ha riktigt roligt på planen! 🙌 Kommentera ”🔥” om du är taggad och ”🟢” om vi ses där på vår officiella Instagram (@futsalboys.se)! 👇\n\n#TrollhättanFutsalBoys #FutsalSverige #Futsal #Trollhättan #Syltehallen',
     ],
     quote: 'Första kapitlet skrivs idag. Låt oss hålla 100% fokus, ge allt för varandra och ha riktigt roligt på planen! NU TAGGAR VI TILL, FUTSAL BOYS! 💚⚽️',
   },
@@ -1273,7 +1273,7 @@ export const clubNewsList: ClubNews[] = [
       'Vintersäsongens första stora cupäventyr närmar sig med stormsteg! Lördagen den 19 december åker Futsal Boys till Färgelanda Sporthall för att delta i anrika Färgelanda Futsal Cup.',
       'Ledarstaben har nu officiellt fastställt cuptruppen som består av 11 uttagna krigare: John, Hugo (#4), Stefan (#9), Wictor (#24), Wael (#6), Raffi (#7), Tro (#22), Mehdi (#11), Armend, Marcelo (#3) och Lareb.',
       'Turneringen är en officiell ProCup-turnering där Futsal Boys (under namnet Trollhättans Fotbollsförening:6) har lottats in i Herrar 16+ Grupp F tillsammans med Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF. Första avspark går kl 13:00 i Sporthallen följt av slutspel på kvällen.',
-      'Förberedelserna har inletts med träningspass i Sylte, Torsbohallen och Nevshallen samt två träningsmatcher mot Funk (20 nov) och TIF (6 dec). På cupdagen kan supportrar följa varje mål och match live via vår officiella Instagram (@grabbarna.futsal) och spelschemat på ProCup!',
+      'Förberedelserna har inletts med träningspass i Sylte, Torsbohallen och Nevshallen samt två träningsmatcher mot Funk (20 nov) och TIF (6 dec). På cupdagen kan supportrar följa varje mål och match live via vår officiella Instagram (@futsalboys.se) och spelschemat på ProCup!',
     ],
     quote: 'Färgelanda blir första stora testet för vår sammansvetsade trupp. Vi reser dit med en enda målsättning: att ge allt och gå för guldet!',
   },
@@ -1381,7 +1381,7 @@ export interface InstagramProfile {
 }
 
 export const instagramData: InstagramProfile = {
-  handle: 'grabbarna.futsal',
+  handle: 'futsalboys.se',
   displayName: 'FutsalBoys',
   postsCount: 19,
   followersCount: '1.4k',

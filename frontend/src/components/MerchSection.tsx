@@ -73,7 +73,7 @@ export const MerchSection: React.FC = () => {
                 }}
               >
                 <Instagram size={12} color="var(--neon-green)" style={{ flexShrink: 0 }} />
-                <span>DM @grabbarna.futsal</span>
+                <span>DM @futsalboys.se</span>
                 <ArrowRight size={11} style={{ flexShrink: 0 }} />
               </a>
             </div>

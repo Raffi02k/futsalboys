@@ -27,7 +27,7 @@ export const InstagramSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="insta-avatar-wrap"
-                title="Följ @grabbarna.futsal på Instagram"
+                title="Följ @futsalboys.se på Instagram"
               >
                 <img
                   src={instagramData.avatar}

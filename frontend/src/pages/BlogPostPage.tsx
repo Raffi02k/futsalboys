@@ -450,7 +450,7 @@ export const BlogPostPage: React.FC = () => {
               style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 20px', fontSize: '14px' }}
             >
               <Instagram size={17} className="text-neon" />
-              <span>VISA ORIGINALINLÄGGET PÅ INSTAGRAM (@grabbarna.futsal)</span>
+              <span>VISA ORIGINALINLÄGGET PÅ INSTAGRAM (@futsalboys.se)</span>
             </a>
           </div>
         )}

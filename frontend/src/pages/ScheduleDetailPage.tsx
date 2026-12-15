@@ -79,13 +79,12 @@ export const ScheduleDetailPage: React.FC = () => {
         <div className={`schedule-detail-hero schedule-detail-hero--${event.type.toLowerCase()}`}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
             <span
-              className={`schedule-badge ${
-                event.type === 'TRÄNING'
-                  ? 'schedule-badge--traning'
-                  : event.type === 'MATCH'
+              className={`schedule-badge ${event.type === 'TRÄNING'
+                ? 'schedule-badge--traning'
+                : event.type === 'MATCH'
                   ? 'schedule-badge--match'
                   : 'schedule-badge--cup'
-              }`}
+                }`}
             >
               {event.type === 'TRÄNING' && <Flame size={13} />}
               {event.type === 'MATCH' && <ShieldCheck size={13} />}
@@ -935,17 +934,17 @@ export const ScheduleDetailPage: React.FC = () => {
                     </div>
                   )}
                   {event.blogUrl && (
-              <Link
-                to={event.blogUrl}
-                className="btn btn--outline"
-                title="Läs om cupen i klubbens blogg"
-              >
-                <span>LÄS OM CUPEN I BLOGGEN</span>
-                <ExternalLink size={16} />
-              </Link>
-            )}
+                    <Link
+                      to={event.blogUrl}
+                      className="btn btn--outline"
+                      title="Läs om cupen i klubbens blogg"
+                    >
+                      <span>LÄS OM CUPEN I BLOGGEN</span>
+                      <ExternalLink size={16} />
+                    </Link>
+                  )}
 
-            {event.proCupUrl && (
+                  {event.proCupUrl && (
                     <div style={{ marginTop: '8px' }}>
                       <a href={event.proCupUrl} target="_blank" rel="noopener noreferrer" className="btn btn--neon btn--sm">
                         <span>LOTTNING & SPELSCHEMA PÅ PROCUP</span>

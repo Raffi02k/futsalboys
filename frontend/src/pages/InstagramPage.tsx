@@ -9,7 +9,7 @@ export const InstagramPage: React.FC = () => {
     <div className="instagram-page" style={{ paddingTop: 'calc(var(--header-height) + 24px)', paddingBottom: '80px' }}>
       <PageMeta
         title={`Instagram & Sociala Medier | ${siteConfig.projectName} - Trollhättan`}
-        description="Följ Futsal Boys på Instagram (@grabbarna.futsal). Se senaste inläggen, matchklipp, bilder och kontakta oss via DM."
+        description="Följ Futsal Boys på Instagram (@futsalboys.se). Se senaste inläggen, matchklipp, bilder och kontakta oss via DM."
         canonicalPath="/instagram"
       />
 

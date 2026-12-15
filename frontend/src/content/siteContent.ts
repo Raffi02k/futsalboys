@@ -81,8 +81,8 @@ export const siteConfig: SiteConfig = {
   region: "Västra Götaland",
   arena: "Arena Älvhögsborg",
   email: "futsalboys2026@gmail.com",
-  instagramHandle: "@grabbarna.futsal",
-  instagramUrl: "https://www.instagram.com/grabbarna.futsal/",
+  instagramHandle: "@futsalboys.se",
+  instagramUrl: "https://www.instagram.com/futsalboys.se/",
 
   leaders: [
     { name: "Raffi Medz", role: "CEO & Content Manager", number: 7 },
@@ -138,12 +138,12 @@ export const siteConfig: SiteConfig = {
       children: [
         { label: "Galleri & Video", path: "/galleri", description: "Matchbilder & höjdpunkter" },
         { label: "Klubbnyheter", path: "/blogg", description: "Artiklar, matchrapporter & cuper" },
-        { label: "Instagram Feed", path: "/instagram", description: "Följ @grabbarna.futsal live" },
+        { label: "Instagram Feed", path: "/instagram", description: "Följ @futsalboys.se live" },
       ],
     },
   ],
 
   socialLinks: {
-    instagram: "https://www.instagram.com/grabbarna.futsal/",
+    instagram: "https://www.instagram.com/futsalboys.se/",
   },
 };

@@ -53,7 +53,7 @@ export const MerchModal: React.FC<MerchModalProps> = ({ item, onClose }) => {
   const dmText = encodeURIComponent(
     `Tjena! Jag vill beställa: ${quantity}x ${item.title} (${sizeText}) - Totalt: ${totalPrice} kr. Mitt namn: ${name || '[Ange namn]'}`
   );
-  const instagramDmUrl = `https://ig.me/m/grabbarna.futsal?text=${dmText}`;
+  const instagramDmUrl = `https://ig.me/m/futsalboys.se?text=${dmText}`;
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
