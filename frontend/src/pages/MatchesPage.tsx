@@ -48,16 +48,16 @@ export interface CupPlayer {
 }
 
 export const fargelandaCupSquad: CupPlayer[] = [
-  { id: 'c1', initials: 'JM', name: 'John Droits Manzeyi', position: 'SPELARE', status: 'UTTAGEN' },
-  { id: 'c2', number: 4, initials: 'HD', name: 'Hugo Dörrich', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c3', number: 9, initials: 'SB', name: 'Stefan Gabriel Bongrand', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c4', number: 24, initials: 'WD', name: 'Wictor Dörrich', position: 'FÖRSVAR', status: 'UTTAGEN' },
-  { id: 'c5', number: 6, initials: 'WB', name: 'Wael Braham', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c6', number: 7, initials: 'RM', name: 'Raffi Medz', position: 'MITTFÄLT', status: 'UTTAGEN' },
-  { id: 'c8', number: 22, initials: 'TK', name: 'Tro Kara', position: 'FÖRSVAR', status: 'UTTAGEN' },
-  { id: 'c9', number: 11, initials: 'MH', name: 'Mehdi Syed Hussain', position: 'MITTFÄLT', status: 'UTTAGEN' },
+  { id: 'c1', initials: 'J', name: 'John', position: 'SPELARE', status: 'UTTAGEN' },
+  { id: 'c2', number: 4, initials: 'H', name: 'Hugo', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c3', number: 9, initials: 'S', name: 'Stefan', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c4', number: 24, initials: 'W', name: 'Wictor', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c5', number: 6, initials: 'W', name: 'Wael', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c6', number: 7, initials: 'R', name: 'Raffi', position: 'MITTFÄLT', status: 'UTTAGEN' },
+  { id: 'c8', number: 22, initials: 'T', name: 'Tro', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c9', number: 11, initials: 'M', name: 'Mehdi', position: 'MITTFÄLT', status: 'UTTAGEN' },
   { id: 'c10', initials: 'A', name: 'Armend', position: 'SPELARE', status: 'UTTAGEN' },
-  { id: 'c11', number: 3, initials: 'JV', name: 'Juan Marcelo Villa', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c11', number: 3, initials: 'M', name: 'Marcelo', position: 'FÖRSVAR', status: 'UTTAGEN' },
   { id: 'c12', initials: 'L', name: 'Lareb', position: 'SPELARE', status: 'UTTAGEN' },
 ];
 
