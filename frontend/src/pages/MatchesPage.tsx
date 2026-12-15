@@ -22,6 +22,7 @@ import {
   winterSchedule,
   partitionScheduleByDate,
   ScheduleEvent,
+  fargelandaCupGroupF,
 } from '../content/futsalData';
 import {
   futsalMatches,
@@ -120,15 +121,16 @@ export const featuredCups: FeaturedCup[] = [
     blogUrl: '/blogg/fargelanda-cup-2026',
     titlePrimary: 'FÄRGELANDA',
     titleHighlight: 'FUTSAL CUP',
-    targetDate: '2026-12-19T08:00:00',
-    description: 'Futsal Boys kliver in i prestigefyllda Färgelanda Futsal Cup lördagen den 19 december. En intensiv heldag med full fart på parketten, gruppspel, slutspel och jakt på cupguldet!',
-    dateLabel: '19 December 2026 (Heldag)',
+    targetDate: '2026-12-19T13:00:00',
+    description:
+      'Futsal Boys (anmälda som Trollhättans Fotbollsförening:6) spelar i Herrar 16+ Grupp F lördagen den 19 december i Sporthallen. Motståndare i gruppen är Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF.',
+    dateLabel: '19 December 2026 (Grupp F kl 13:00–17:30)',
     venueLabel: 'Färgelanda Sporthall, Färgelanda',
-    organizerLabel: 'Arrangör: Färgelanda IF • Officiell ProCup-turnering',
-    countdownHeader: 'NEDRÄKNING TILL CUPSTART (19 DEC)',
+    organizerLabel: 'Arrangör: Färgelanda IF • Herrar 16+ Grupp F (ProCup)',
+    countdownHeader: 'NEDRÄKNING TILL FÖRSTA AVSPARK (19 DEC KL 13:00)',
     countdownSubtext: 'Följ med och heja fram Futsal Boys på plats i Färgelanda Sporthall den 19 december!',
     detailUrl: '/schema/fargelanda-cup',
-    proCupUrl: 'https://www.procup.se/cup/40774.htm',
+    proCupUrl: fargelandaCupGroupF.proCupGroupUrl,
   },
   {
     id: 'ytterby',
@@ -738,7 +740,126 @@ return (
               CUPTRUPP (FÄRGELANDA) ELLER TURNERINGSINFO (YTTERBY & TÖSSE)
              ================================================================ */}
         {currentCup.slug === 'fargelanda-cup' && (
-          <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
+          <>
+            {/* Grupp F Översikt & Futsal Boys matcher */}
+            <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '16px',
+                  marginBottom: '20px',
+                }}
+              >
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: '#fff', margin: 0 }}>
+                    {fargelandaCupGroupF.division.toUpperCase()} •{' '}
+                    <span className="text-neon">{fargelandaCupGroupF.groupName.toUpperCase()}</span>
+                  </h3>
+                  <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
+                    Futsal Boys tävlar under namnet{' '}
+                    <strong style={{ color: 'var(--neon-green)' }}>
+                      {fargelandaCupGroupF.registeredTeamName}
+                    </strong>{' '}
+                    • Alla matcher spelas i Sporthallen lör 19/12
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                  <Link to="/schema/fargelanda-cup" className="btn btn--neon btn--sm">
+                    <span>HELA GRUPP F-SCHEMAT (10 MATCHER)</span>
+                    <ChevronRight size={14} />
+                  </Link>
+                  <a
+                    href={fargelandaCupGroupF.proCupTeamUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--outline btn--sm"
+                  >
+                    <span>VÅR PROCUP-SIDA</span>
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+
+              {/* Lag i Grupp F */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                  marginBottom: '18px',
+                }}
+              >
+                {fargelandaCupGroupF.teams.map((team) => (
+                  <span
+                    key={team.name}
+                    style={{
+                      fontSize: '12px',
+                      fontWeight: team.isFutsalBoys ? 800 : 600,
+                      padding: '6px 12px',
+                      borderRadius: '8px',
+                      background: team.isFutsalBoys ? 'rgba(16, 255, 96, 0.14)' : 'rgba(18, 22, 28, 0.85)',
+                      color: team.isFutsalBoys ? 'var(--neon-green)' : 'var(--silver)',
+                      border: team.isFutsalBoys
+                        ? '1px solid rgba(16, 255, 96, 0.45)'
+                        : '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    {team.isFutsalBoys ? `${team.name} (Futsal Boys)` : team.name}
+                  </span>
+                ))}
+              </div>
+
+              {/* Futsal Boys 4 gruppspelsmatcher */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gap: '12px',
+                }}
+              >
+                {fargelandaCupGroupF.matches
+                  .filter((m) => m.involvesFutsalBoys)
+                  .map((m) => {
+                    const isHome = m.homeTeam === fargelandaCupGroupF.registeredTeamName;
+                    const opponentName = isHome ? m.awayTeam : m.homeTeam;
+                    return (
+                      <div
+                        key={m.matchNo}
+                        style={{
+                          background: 'rgba(18, 22, 28, 0.88)',
+                          border: '1px solid rgba(16, 255, 96, 0.35)',
+                          borderRadius: '12px',
+                          padding: '14px 16px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '6px',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--neon-green)' }}>
+                            {m.date} • KL {m.time}
+                          </span>
+                          <span style={{ fontSize: '11px', color: 'var(--silver-dim)', fontWeight: 700 }}>
+                            Match #{m.matchNo} • {m.pitch}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: '15px', fontWeight: 700, color: '#fff' }}>
+                          {isHome ? 'Futsal Boys (TFF:6)' : opponentName}{' '}
+                          <span style={{ color: 'var(--silver-dim)' }}>–</span>{' '}
+                          {isHome ? opponentName : 'Futsal Boys (TFF:6)'}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+
+            {/* Uttagen Cuptrupp */}
+            <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
               <div>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: '#fff', margin: 0 }}>
@@ -833,6 +954,7 @@ return (
               ))}
             </div>
           </div>
+          </>
         )}
 
         {currentCup.slug === 'ytterby-cup' && (

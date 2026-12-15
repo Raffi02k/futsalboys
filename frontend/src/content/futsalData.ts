@@ -127,6 +127,42 @@ export const squadData: Player[] = [
   },
 ];
 
+export interface CupGroupTeam {
+  name: string;
+  alias?: string;
+  isFutsalBoys?: boolean;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  diff: number;
+  points: number;
+}
+
+export interface CupGroupMatch {
+  matchNo: number;
+  date: string;
+  time: string;
+  homeTeam: string;
+  awayTeam: string;
+  pitch: string;
+  result?: string;
+  involvesFutsalBoys: boolean;
+}
+
+export interface CupGroupData {
+  cupName: string;
+  division: string;
+  groupName: string;
+  registeredTeamName: string;
+  proCupGroupUrl: string;
+  proCupTeamUrl: string;
+  teams: CupGroupTeam[];
+  matches: CupGroupMatch[];
+}
+
 export interface ScheduleEvent {
   id: string;
   slug: string;
@@ -160,7 +196,170 @@ export interface ScheduleEvent {
   blogUrl?: string;
   importantNotice?: string;
   trainingPhases?: TrainingPhase[];
+  cupGroup?: CupGroupData;
 }
+
+export const fargelandaCupGroupF: CupGroupData = {
+  cupName: 'Färgelanda Futsal Cup 2026',
+  division: 'Herrar 16+',
+  groupName: 'Grupp F',
+  registeredTeamName: 'Trollhättans Fotbollsförening:6',
+  proCupGroupUrl:
+    'https://www.procup.se/cup/cupresclassgroup_skin04.php?ev=40774&lang=SVE&Klass=Herrar%2016%2B',
+  proCupTeamUrl:
+    'https://www.procup.se/cup/cupresgeneric_skin04.php?ev=40774&lang=SVE&LAG=Trollh%C3%A4ttans%20Fotbollsf%C3%B6rening%3A6&class=Herrar%2016%2B',
+  teams: [
+    {
+      name: 'Park City FC',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'Trollhättans Fotbollsförening:6',
+      alias: 'Futsal Boys',
+      isFutsalBoys: true,
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'Torp GOIF',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'Främmestad IK',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'Skjetten/Oslo Futsal',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+  ],
+  matches: [
+    {
+      matchNo: 58,
+      date: 'Lör 19/12',
+      time: '13:00',
+      homeTeam: 'Park City FC',
+      awayTeam: 'Trollhättans Fotbollsförening:6',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 51,
+      date: 'Lör 19/12',
+      time: '13:15',
+      homeTeam: 'Torp GOIF',
+      awayTeam: 'Främmestad IK',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 55,
+      date: 'Lör 19/12',
+      time: '14:00',
+      homeTeam: 'Skjetten/Oslo Futsal',
+      awayTeam: 'Park City FC',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 54,
+      date: 'Lör 19/12',
+      time: '14:15',
+      homeTeam: 'Främmestad IK',
+      awayTeam: 'Trollhättans Fotbollsförening:6',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 60,
+      date: 'Lör 19/12',
+      time: '15:00',
+      homeTeam: 'Främmestad IK',
+      awayTeam: 'Park City FC',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 59,
+      date: 'Lör 19/12',
+      time: '15:15',
+      homeTeam: 'Torp GOIF',
+      awayTeam: 'Skjetten/Oslo Futsal',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 53,
+      date: 'Lör 19/12',
+      time: '16:00',
+      homeTeam: 'Park City FC',
+      awayTeam: 'Torp GOIF',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 52,
+      date: 'Lör 19/12',
+      time: '16:15',
+      homeTeam: 'Trollhättans Fotbollsförening:6',
+      awayTeam: 'Skjetten/Oslo Futsal',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 56,
+      date: 'Lör 19/12',
+      time: '17:00',
+      homeTeam: 'Trollhättans Fotbollsförening:6',
+      awayTeam: 'Torp GOIF',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 57,
+      date: 'Lör 19/12',
+      time: '17:15',
+      homeTeam: 'Skjetten/Oslo Futsal',
+      awayTeam: 'Främmestad IK',
+      pitch: 'Sporthallen',
+      involvesFutsalBoys: false,
+    },
+  ],
+};
 
 export interface TrainingPhase {
   step: number;
@@ -700,33 +899,34 @@ export const winterSchedule: ScheduleEvent[] = [
     date: '19 DEC',
     isoDate: '2026-12-19',
     fullDate: '19 december 2026',
-    time: 'Heldag',
+    time: '13:00–17:30 (Gruppspel) + Slutspel',
     venue: 'Färgelanda Sporthall',
     city: 'Färgelanda',
     address: 'Allévägen / Håvesten, 458 30 Färgelanda',
-    gatheringTime: '07:45 i Trollhättan (gemensam samåkning) eller 08:30 på plats',
-    opponent: 'Flera cupmotståndare',
-    description: 'Vinterns stora cupäventyr! Heldag med gruppspel, slutspel och jakt på cupguldet.',
+    gatheringTime: '11:45 i Trollhättan (gemensam samåkning) eller 12:15 på plats i Sporthallen',
+    opponent: 'Grupp F: Park City FC, Främmestad IK, Skjetten/Oslo Futsal & Torp GOIF',
+    description: 'Vinterns stora cupäventyr! Futsal Boys (anmälda som Trollhättans Fotbollsförening:6) kliver in i Herrar 16+ Grupp F med första match kl 13:00 i Sporthallen.',
     longDescription: [
-      'Vintersäsongens absoluta höjdpunkt! Futsal Boys åker till Färgelanda för att delta i prestigefyllda Färgelanda Futsal Cup.',
+      'Vintersäsongens absoluta höjdpunkt! Lördagen den 19 december åker Futsal Boys till Färgelanda för att spela anrika Färgelanda Futsal Cup 2026.',
+      'I det officiella ProCup-spelschemat tävlar laget under namnet Trollhättans Fotbollsförening:6 i klassen Herrar 16+ Grupp F. Motståndarna i gruppen är Park City FC, Främmestad IK, norska Skjetten/Oslo Futsal och Torp GOIF.',
       'Laget kliver in med en stark 12-mannatrupp: Elvis, Raffi, Marcelo, Mehdi, Wael, Wictor, Hugo, Stefan, Kasper, Lucas, Emin och Tro.',
-      'Dagen bjuder på flera intensiva gruppspelsmatcher och förhoppningsvis en lång resa genom slutspelet mot cupguldet!',
-      'Följ liverapporteringen under hela cupdagen på lagets Instagram (@grabbarna.futsal) och spelschemat på ProCup.',
+      'Alla gruppmatcher avgörs i Sporthallen under lördagseftermiddagen med avspark 13:00, 14:15, 16:15 och 17:00 för Futsal Boys innan slutspelet tar vid.',
+      'Följ liverapporteringen under hela cupdagen på lagets Instagram (@grabbarna.futsal) och tabellen i realtid på ProCup.',
     ],
     focusAreas: [
-      'Gruppspelsmatcher med maximal energi från minut ett',
+      '4 tuffa gruppmatcher mot Park City, Främmestad, Skjetten/Oslo och Torp GOIF',
+      'Maximal skärpa från första avspark kl 13:00',
       'Kompakt försvarsspel och snabba kontringar',
-      'Lagets gemenskap och vinnaranda',
-      'Cupguld!',
+      'Lagets gemenskap & vidare avancemang till slutspel!',
     ],
     scheduleTimeline: [
-      { time: '07:45', text: 'Samling i Trollhättan för gemensam samåkning' },
-      { time: '08:30', text: 'Ankomst till Färgelanda Sporthall & registrering' },
-      { time: '09:15', text: 'Gruppspelsmatch 1' },
-      { time: '11:30', text: 'Gruppspelsmatch 2 & lunchpaus' },
-      { time: '13:45', text: 'Gruppspelsmatch 3' },
-      { time: '15:30', text: 'Slutspel: Kvartsfinaler & Semifinaler' },
-      { time: '18:00', text: 'Finalspel & prisutdelning' },
+      { time: '11:45', text: 'Samling i Trollhättan för gemensam samåkning' },
+      { time: '12:15', text: 'Ankomst till Färgelanda Sporthall & ombyte' },
+      { time: '13:00', text: 'Match #58 (Grupp F): Park City FC – Trollhättans FF:6 (Futsal Boys)' },
+      { time: '14:15', text: 'Match #54 (Grupp F): Främmestad IK – Trollhättans FF:6 (Futsal Boys)' },
+      { time: '16:15', text: 'Match #52 (Grupp F): Trollhättans FF:6 (Futsal Boys) – Skjetten/Oslo Futsal' },
+      { time: '17:00', text: 'Match #56 (Grupp F): Trollhättans FF:6 (Futsal Boys) – Torp GOIF' },
+      { time: 'Kväll', text: 'Slutspelsfas & finalspel i Sporthallen' },
     ],
     equipment: [
       'Futsal Boys matchtröjor (hemma & borta)',
@@ -735,13 +935,14 @@ export const winterSchedule: ScheduleEvent[] = [
       'Mellanmål, energi & vattenflaska',
     ],
     leaders: ['Raffi Medz', 'Elvis Mesic', 'Marcelo Villa'],
-    spectatorInfo: 'Heldagsturnering med fantastisk futsalstämning, café, kiosk och slutspelsdramatik!',
+    spectatorInfo: 'Gruppspelet avgörs i Sporthallen lördag 19 dec kl 13:00–17:30 följt av slutspel! Kiosk och café finns på plats.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Färgelanda+Sporthall',
-    proCupUrl: 'https://www.procup.se/cup/40774.htm',
+    proCupUrl: 'https://www.procup.se/cup/cupresclassgroup_skin04.php?ev=40774&lang=SVE&Klass=Herrar%2016%2B',
     organizer: 'Färgelanda IF',
-    classes: 'Herrsenior / Futsal (Heldag lördag 19 dec)',
+    classes: 'Herrar 16+ • Grupp F (Trollhättans Fotbollsförening:6)',
     image: '/images/fergelanda_cup.JPG',
     blogUrl: '/blogg/fargelanda-cup-2026',
+    cupGroup: fargelandaCupGroupF,
     isUpcoming: true,
   },
   {
@@ -918,7 +1119,7 @@ export const upcomingMatch: UpcomingMatch = {
   awayTeam: 'FÄRGELANDA CUP',
   bannerImage: '/images/fergelanda_cup.JPG',
   date: 'LÖRDAG, 19 DECEMBER 2026',
-  time: 'HELDAG (FRÅN 08:00)',
+  time: 'GRUPP F • START 13:00',
   venue: 'FÄRGELANDA SPORTHALL',
   competition: 'NÄSTA STORA CUPÄVENTYR',
   status: 'KOMMANDE CUP',
@@ -1071,7 +1272,7 @@ export const clubNewsList: ClubNews[] = [
     paragraphs: [
       'Vintersäsongens första stora cupäventyr närmar sig med stormsteg! Lördagen den 19 december åker Futsal Boys till Färgelanda Sporthall för att delta i anrika Färgelanda Futsal Cup.',
       'Ledarstaben har nu officiellt fastställt cuptruppen som består av 12 uttagna krigare: Elvis (#1, målvakt), Marcelo (#3, försvar), Raffi (#7, mittfält), Mehdi (#11, mittfält), Wael (#6, forward), Wictor (#24, försvar), Hugo (#4, forward), Stefan (#9, forward), Kasper (#10, mittfält), Lucas (#14, försvar), Emin (#18, forward) och Tro (#22, försvar).',
-      'Turneringen är en officiell ProCup-turnering och spelas som en intensiv heldag med gruppspelsmatcher på förmiddagen följt av nervkittlande slutspel under eftermiddagen och kvällen.',
+      'Turneringen är en officiell ProCup-turnering där Futsal Boys (under namnet Trollhättans Fotbollsförening:6) har lottats in i Herrar 16+ Grupp F tillsammans med Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF. Första avspark går kl 13:00 i Sporthallen följt av slutspel på kvällen.',
       'Förberedelserna har inletts med träningspass i Sylte, Torsbohallen och Nevshallen samt två träningsmatcher mot Funk (20 nov) och TIF (6 dec). På cupdagen kan supportrar följa varje mål och match live via vår officiella Instagram (@grabbarna.futsal) och spelschemat på ProCup!',
     ],
     quote: 'Färgelanda blir första stora testet för vår sammansvetsade trupp. Vi reser dit med en enda målsättning: att ge allt och gå för guldet!',

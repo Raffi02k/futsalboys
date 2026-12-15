@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   Calendar,
@@ -25,6 +25,7 @@ import { siteConfig } from '../content/siteContent';
 export const ScheduleDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [matchFilter, setMatchFilter] = useState<'all' | 'futsalboys'>('all');
 
   // Find event by slug or id
   const currentIndex = winterSchedule.findIndex(
@@ -313,6 +314,267 @@ export const ScheduleDetailPage: React.FC = () => {
                 ))}
               </div>
             </div>
+
+            {/* Cup Group Standings & Full Match Schedule */}
+            {event.cupGroup && (() => {
+              const { cupGroup } = event;
+              const displayedMatches =
+                matchFilter === 'futsalboys'
+                  ? cupGroup.matches.filter((m) => m.involvesFutsalBoys)
+                  : cupGroup.matches;
+
+              const formatTeamLabel = (teamName: string) =>
+                teamName === cupGroup.registeredTeamName ? (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                    <strong style={{ color: 'var(--neon-green)' }}>{teamName}</strong>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        letterSpacing: '0.06em',
+                        padding: '2px 7px',
+                        borderRadius: '4px',
+                        background: 'rgba(16, 255, 96, 0.16)',
+                        color: 'var(--neon-green)',
+                        border: '1px solid rgba(16, 255, 96, 0.45)',
+                      }}
+                    >
+                      FUTSAL BOYS
+                    </span>
+                  </span>
+                ) : (
+                  <span style={{ color: '#fff' }}>{teamName}</span>
+                );
+
+              return (
+                <div className="schedule-info-box">
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '12px',
+                      marginBottom: '18px',
+                    }}
+                  >
+                    <div>
+                      <h2 className="schedule-info-box__title" style={{ margin: 0 }}>
+                        {cupGroup.division.toUpperCase()} •{' '}
+                        <span className="text-neon">{cupGroup.groupName.toUpperCase()}</span>
+                      </h2>
+                      <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
+                        Tabell och spelschema från ProCup • Futsal Boys spelar som{' '}
+                        <strong style={{ color: '#fff' }}>{cupGroup.registeredTeamName}</strong>
+                      </span>
+                    </div>
+
+                    <a
+                      href={cupGroup.proCupGroupUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--neon btn--sm"
+                    >
+                      <span>LIVE PÅ PROCUP</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+
+                  {/* Standings Table */}
+                  <div
+                    style={{
+                      overflowX: 'auto',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border-subtle)',
+                      background: 'rgba(7, 9, 11, 0.72)',
+                      marginBottom: '26px',
+                    }}
+                  >
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', minWidth: '460px' }}>
+                      <thead>
+                        <tr
+                          style={{
+                            borderBottom: '1px solid var(--border-subtle)',
+                            color: 'var(--silver-dim)',
+                            fontSize: '11px',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.08em',
+                            textAlign: 'left',
+                          }}
+                        >
+                          <th style={{ padding: '12px 14px' }}>Lag</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>S</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>V</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>O</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>F</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>Mål</th>
+                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>+/-</th>
+                          <th style={{ padding: '12px 14px', textAlign: 'center' }}>P</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cupGroup.teams.map((team, idx) => (
+                          <tr
+                            key={team.name}
+                            style={{
+                              borderBottom:
+                                idx === cupGroup.teams.length - 1 ? 'none' : '1px solid rgba(255,255,255,0.06)',
+                              background: team.isFutsalBoys ? 'rgba(16, 255, 96, 0.08)' : 'transparent',
+                            }}
+                          >
+                            <td style={{ padding: '12px 14px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                <span style={{ color: 'var(--silver-dim)', fontSize: '12px', minWidth: '14px' }}>
+                                  {idx + 1}.
+                                </span>
+                                {formatTeamLabel(team.name)}
+                              </div>
+                            </td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.played}</td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.won}</td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.drawn}</td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.lost}</td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)', whiteSpace: 'nowrap' }}>
+                              {team.goalsFor} - {team.goalsAgainst}
+                            </td>
+                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.diff}</td>
+                            <td
+                              style={{
+                                padding: '12px 14px',
+                                textAlign: 'center',
+                                fontWeight: 800,
+                                color: team.isFutsalBoys ? 'var(--neon-green)' : '#fff',
+                              }}
+                            >
+                              {team.points}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Matches Header + Filter */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '12px',
+                      marginBottom: '14px',
+                    }}
+                  >
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '20px',
+                        color: '#fff',
+                        margin: 0,
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      SPELSCHEMA <span className="text-neon">{cupGroup.groupName.toUpperCase()}</span>
+                    </h3>
+
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        onClick={() => setMatchFilter('all')}
+                        className={matchFilter === 'all' ? 'btn btn--neon btn--sm' : 'btn btn--outline btn--sm'}
+                      >
+                        Alla matcher ({cupGroup.matches.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMatchFilter('futsalboys')}
+                        className={matchFilter === 'futsalboys' ? 'btn btn--neon btn--sm' : 'btn btn--outline btn--sm'}
+                      >
+                        Endast Futsal Boys ({cupGroup.matches.filter((m) => m.involvesFutsalBoys).length})
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Match List */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {displayedMatches.map((match) => (
+                      <div
+                        key={match.matchNo}
+                        style={{
+                          padding: '12px 14px',
+                          borderRadius: '10px',
+                          border: match.involvesFutsalBoys
+                            ? '1px solid rgba(16, 255, 96, 0.45)'
+                            : '1px solid var(--border-subtle)',
+                          background: match.involvesFutsalBoys
+                            ? 'rgba(16, 255, 96, 0.08)'
+                            : 'rgba(7, 9, 11, 0.65)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '12px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                          <span
+                            style={{
+                              fontFamily: 'var(--font-display)',
+                              fontSize: '14px',
+                              color: match.involvesFutsalBoys ? 'var(--neon-green)' : 'var(--silver-dim)',
+                              minWidth: '34px',
+                            }}
+                          >
+                            #{match.matchNo}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '13px',
+                              fontWeight: 800,
+                              color: '#fff',
+                              background: 'rgba(255,255,255,0.07)',
+                              padding: '3px 8px',
+                              borderRadius: '6px',
+                              whiteSpace: 'nowrap',
+                            }}
+                          >
+                            {match.date} • {match.time}
+                          </span>
+                          <div style={{ fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                            {formatTeamLabel(match.homeTeam)}
+                            <span style={{ color: 'var(--silver-dim)' }}>–</span>
+                            {formatTeamLabel(match.awayTeam)}
+                          </div>
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: 'auto' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--silver-dim)' }}>{match.pitch}</span>
+                          {match.result ? (
+                            <strong style={{ color: 'var(--neon-green)', fontSize: '14px' }}>{match.result}</strong>
+                          ) : (
+                            <span style={{ fontSize: '11px', color: 'var(--silver-dim)', fontWeight: 700 }}>
+                              KOMMANDE
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <a
+                      href={cupGroup.proCupTeamUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--outline btn--sm"
+                    >
+                      <span>TROLLHÄTTANS FF:6 PÅ PROCUP</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Standard Träningsupplägg (6 moment) */}
             {event.type === 'TRÄNING' && (
