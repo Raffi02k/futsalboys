@@ -36,30 +36,30 @@ const INITIAL_MATCHES_WINDOW = 2;
 
 // ============================================================================
 // CUPTRUPPEN TILL FÄRGELANDA FUTSAL CUP 2026:
-// 12 spelare uttagna (Kasper ersätter Mentor, Hugo ersätter John, Stefan ersätter Hüsnücan, Tro ersätter Ashraf, Marcelo ersätter Kemal)
-// Endast förnamn visas enligt önskemål.
+// 12 uttagna spelare enligt officiell cuptrupp
 // ============================================================================
 export interface CupPlayer {
   id: string;
-  number: number;
+  number?: number;
+  initials?: string;
   name: string;
   position: 'MÅLVAKT' | 'FÖRSVAR' | 'MITTFÄLT' | 'FORWARD' | 'SPELARE';
   status: 'UTTAGEN' | 'RESERV';
 }
 
 export const fargelandaCupSquad: CupPlayer[] = [
-  { id: 'c1', number: 1, name: 'Elvis', position: 'MÅLVAKT', status: 'UTTAGEN' },
-  { id: 'c2', number: 3, name: 'Marcelo', position: 'FÖRSVAR', status: 'UTTAGEN' },
-  { id: 'c3', number: 7, name: 'Raffi', position: 'MITTFÄLT', status: 'UTTAGEN' },
-  { id: 'c4', number: 11, name: 'Mehdi', position: 'MITTFÄLT', status: 'UTTAGEN' },
-  { id: 'c5', number: 6, name: 'Wael', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c6', number: 24, name: 'Wictor', position: 'FÖRSVAR', status: 'UTTAGEN' },
-  { id: 'c7', number: 4, name: 'Hugo', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c8', number: 9, name: 'Stefan', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c9', number: 10, name: 'Kasper', position: 'MITTFÄLT', status: 'UTTAGEN' },
-  { id: 'c10', number: 14, name: 'Lucas', position: 'FÖRSVAR', status: 'UTTAGEN' },
-  { id: 'c11', number: 18, name: 'Emin', position: 'FORWARD', status: 'UTTAGEN' },
-  { id: 'c12', number: 22, name: 'Tro', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c1', initials: 'JM', name: 'John Droits Manzeyi', position: 'SPELARE', status: 'UTTAGEN' },
+  { id: 'c2', number: 4, initials: 'HD', name: 'Hugo Dörrich', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c3', number: 9, initials: 'SB', name: 'Stefan Gabriel Bongrand', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c4', number: 24, initials: 'WD', name: 'Wictor Dörrich', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c5', number: 6, initials: 'WB', name: 'Wael Braham', position: 'FORWARD', status: 'UTTAGEN' },
+  { id: 'c6', number: 7, initials: 'RM', name: 'Raffi Medz', position: 'MITTFÄLT', status: 'UTTAGEN' },
+  { id: 'c7', initials: 'N', name: 'Niklas', position: 'SPELARE', status: 'UTTAGEN' },
+  { id: 'c8', number: 22, initials: 'TK', name: 'Tro Kara', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c9', number: 11, initials: 'MH', name: 'Mehdi Syed Hussain', position: 'MITTFÄLT', status: 'UTTAGEN' },
+  { id: 'c10', initials: 'A', name: 'Armend', position: 'SPELARE', status: 'UTTAGEN' },
+  { id: 'c11', number: 3, initials: 'JV', name: 'Juan Marcelo Villa', position: 'FÖRSVAR', status: 'UTTAGEN' },
+  { id: 'c12', initials: 'L', name: 'Lareb', position: 'SPELARE', status: 'UTTAGEN' },
 ];
 
 // ============================================================================
@@ -927,7 +927,7 @@ return (
                         lineHeight: 1,
                       }}
                     >
-                      #{player.number}
+                      {player.number ? `#${player.number}` : player.initials || '⚽️'}
                     </div>
 
                     <div>

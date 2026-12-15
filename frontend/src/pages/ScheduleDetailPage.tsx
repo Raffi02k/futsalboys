@@ -777,7 +777,7 @@ export const ScheduleDetailPage: React.FC = () => {
                             lineHeight: 1,
                           }}
                         >
-                          #{player.number}
+                          {player.number ? `#${player.number}` : player.initials || '⚽️'}
                         </div>
                         <strong style={{ color: '#fff', fontSize: '15px' }}>
                           {player.name}
