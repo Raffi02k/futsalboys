@@ -757,7 +757,7 @@ export const ScheduleDetailPage: React.FC = () => {
                       border: '1px solid var(--neon-green-glow)',
                     }}
                   >
-                    ● 12 UTTAGNA
+                    ● {fargelandaCupSquad.length} UTTAGNA
                   </span>
                 </div>
 

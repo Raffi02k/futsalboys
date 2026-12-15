@@ -36,7 +36,7 @@ const INITIAL_MATCHES_WINDOW = 2;
 
 // ============================================================================
 // CUPTRUPPEN TILL FÄRGELANDA FUTSAL CUP 2026:
-// 12 uttagna spelare enligt officiell cuptrupp
+// 11 uttagna spelare enligt officiell cuptrupp
 // ============================================================================
 export interface CupPlayer {
   id: string;
@@ -54,7 +54,6 @@ export const fargelandaCupSquad: CupPlayer[] = [
   { id: 'c4', number: 24, initials: 'WD', name: 'Wictor Dörrich', position: 'FÖRSVAR', status: 'UTTAGEN' },
   { id: 'c5', number: 6, initials: 'WB', name: 'Wael Braham', position: 'FORWARD', status: 'UTTAGEN' },
   { id: 'c6', number: 7, initials: 'RM', name: 'Raffi Medz', position: 'MITTFÄLT', status: 'UTTAGEN' },
-  { id: 'c7', initials: 'N', name: 'Niklas', position: 'SPELARE', status: 'UTTAGEN' },
   { id: 'c8', number: 22, initials: 'TK', name: 'Tro Kara', position: 'FÖRSVAR', status: 'UTTAGEN' },
   { id: 'c9', number: 11, initials: 'MH', name: 'Mehdi Syed Hussain', position: 'MITTFÄLT', status: 'UTTAGEN' },
   { id: 'c10', initials: 'A', name: 'Armend', position: 'SPELARE', status: 'UTTAGEN' },
@@ -1645,7 +1644,7 @@ return (
                 <MapPin size={20} className="text-neon" />
                 <div>
                   <strong style={{ color: '#fff', display: 'block', fontSize: '15px' }}>{upcomingMatch.venue}</strong>
-                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>12 uttagna krigare redo för Färgelanda Futsal Cup!</span>
+                  <span style={{ color: 'var(--silver-dim)', fontSize: '13px' }}>{fargelandaCupSquad.length} uttagna krigare redo för Färgelanda Futsal Cup!</span>
                 </div>
               </div>
 

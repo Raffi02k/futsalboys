@@ -909,7 +909,7 @@ export const winterSchedule: ScheduleEvent[] = [
     longDescription: [
       'Vintersäsongens absoluta höjdpunkt! Lördagen den 19 december åker Futsal Boys till Färgelanda för att spela anrika Färgelanda Futsal Cup 2026.',
       'I det officiella ProCup-spelschemat tävlar laget under namnet Trollhättans Fotbollsförening:6 i klassen Herrar 16+ Grupp F. Motståndarna i gruppen är Park City FC, Främmestad IK, norska Skjetten/Oslo Futsal och Torp GOIF.',
-      'Laget kliver in med en stark 12-mannatrupp: John Droits Manzeyi, Hugo Dörrich, Stefan Gabriel Bongrand, Wictor Dörrich, Wael Braham, Raffi Medz, Niklas, Tro Kara, Mehdi Syed Hussain, Armend, Juan Marcelo Villa och Lareb.',
+      'Laget kliver in med en stark 11-mannatrupp: John Droits Manzeyi, Hugo Dörrich, Stefan Gabriel Bongrand, Wictor Dörrich, Wael Braham, Raffi Medz, Tro Kara, Mehdi Syed Hussain, Armend, Juan Marcelo Villa och Lareb.',
       'Alla gruppmatcher avgörs i Sporthallen under lördagseftermiddagen med avspark 13:00, 14:15, 16:15 och 17:00 för Futsal Boys innan slutspelet tar vid.',
       'Följ liverapporteringen under hela cupdagen på lagets Instagram (@grabbarna.futsal) och tabellen i realtid på ProCup.',
     ],
@@ -1263,7 +1263,7 @@ export const clubNewsList: ClubNews[] = [
     id: 'fargelanda-cup-2026',
     category: 'CUPNYHET',
     title: 'Färgelanda Futsal Cup: Truppen, spelschemat och cupäventyret!',
-    summary: 'Lördagen den 19 december kliver Futsal Boys in i prestigefyllda Färgelanda Futsal Cup med 12 uttagna spelare redo att slåss om cupguldet!',
+    summary: 'Lördagen den 19 december kliver Futsal Boys in i prestigefyllda Färgelanda Futsal Cup med 11 uttagna spelare redo att slåss om cupguldet!',
     date: '31 OKT 2026',
     readTime: '3 MIN LÄSNING',
     author: 'Ledarstaben (Raffi, Elvis & Marcelo)',
@@ -1271,7 +1271,7 @@ export const clubNewsList: ClubNews[] = [
     cupSlug: 'fargelanda-cup',
     paragraphs: [
       'Vintersäsongens första stora cupäventyr närmar sig med stormsteg! Lördagen den 19 december åker Futsal Boys till Färgelanda Sporthall för att delta i anrika Färgelanda Futsal Cup.',
-      'Ledarstaben har nu officiellt fastställt cuptruppen som består av 12 uttagna krigare: John Droits Manzeyi, Hugo Dörrich (#4), Stefan Gabriel Bongrand (#9), Wictor Dörrich (#24), Wael Braham (#6), Raffi Medz (#7), Niklas, Tro Kara (#22), Mehdi Syed Hussain (#11), Armend, Juan Marcelo Villa (#3) och Lareb.',
+      'Ledarstaben har nu officiellt fastställt cuptruppen som består av 11 uttagna krigare: John Droits Manzeyi, Hugo Dörrich (#4), Stefan Gabriel Bongrand (#9), Wictor Dörrich (#24), Wael Braham (#6), Raffi Medz (#7), Tro Kara (#22), Mehdi Syed Hussain (#11), Armend, Juan Marcelo Villa (#3) och Lareb.',
       'Turneringen är en officiell ProCup-turnering där Futsal Boys (under namnet Trollhättans Fotbollsförening:6) har lottats in i Herrar 16+ Grupp F tillsammans med Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF. Första avspark går kl 13:00 i Sporthallen följt av slutspel på kvällen.',
       'Förberedelserna har inletts med träningspass i Sylte, Torsbohallen och Nevshallen samt två träningsmatcher mot Funk (20 nov) och TIF (6 dec). På cupdagen kan supportrar följa varje mål och match live via vår officiella Instagram (@grabbarna.futsal) och spelschemat på ProCup!',
     ],
