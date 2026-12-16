@@ -335,15 +335,17 @@ export const ScheduleDetailPage: React.FC = () => {
                       }}
                     >
                       <strong style={{ color: 'var(--neon-green)' }}>Futsal Boys</strong>
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 700,
-                          color: 'rgba(16, 255, 96, 0.78)',
-                        }}
-                      >
-                        (TFF:6)
-                      </span>
+                      {cupGroup.shortAlias && (
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            color: 'rgba(16, 255, 96, 0.78)',
+                          }}
+                        >
+                          ({cupGroup.shortAlias})
+                        </span>
+                      )}
                     </span>
                   ) : (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -581,17 +583,19 @@ export const ScheduleDetailPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-                    <a
-                      href={cupGroup.proCupTeamUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn--outline btn--sm"
-                    >
-                      <span>TROLLHÄTTANS FF:6 PÅ PROCUP</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  </div>
+                  {cupGroup.proCupTeamUrl && (
+                    <div style={{ marginTop: '16px', display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                      <a
+                        href={cupGroup.proCupTeamUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--outline btn--sm"
+                      >
+                        <span>{cupGroup.registeredTeamName.toUpperCase()} PÅ PROCUP</span>
+                        <ExternalLink size={14} />
+                      </a>
+                    </div>
+                  )}
                 </div>
               );
             })()}

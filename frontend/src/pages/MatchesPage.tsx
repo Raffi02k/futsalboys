@@ -23,6 +23,8 @@ import {
   partitionScheduleByDate,
   ScheduleEvent,
   fargelandaCupGroupF,
+  mellandagsCupGroup4,
+  CupGroupData,
 } from '../content/futsalData';
 import {
   futsalMatches,
@@ -109,6 +111,7 @@ export interface FeaturedCup {
   proCupUrl?: string;
   externalUrl?: string;
   externalBtnLabel?: string;
+  cupGroup?: CupGroupData;
 }
 
 export const featuredCups: FeaturedCup[] = [
@@ -130,6 +133,26 @@ export const featuredCups: FeaturedCup[] = [
     countdownSubtext: 'Följ med och heja fram Futsal Boys på plats i Färgelanda Sporthall den 19 december!',
     detailUrl: '/schema/fargelanda-cup',
     proCupUrl: fargelandaCupGroupF.proCupGroupUrl,
+    cupGroup: fargelandaCupGroupF,
+  },
+  {
+    id: 'mellandagscupen',
+    slug: 'mellandagscupen',
+    shortName: 'MellandagsCupen',
+    image: '/images/players/Lagfoto.JPG',
+    titlePrimary: 'MELLANDAGS',
+    titleHighlight: 'CUPEN 2026',
+    targetDate: '2026-12-28T19:40:00',
+    description:
+      'Hemmacup på Arena Älvhögsborg! Futsal Boys (anmälda som trollhättans FF) spelar i Herr Grupp 4 måndagen den 28 december mot lokala konkurrenterna IFK Trollhättan, FC Trollhättan och Trollhättans IF.',
+    dateLabel: '28 December 2026 (Grupp 4 kl 19:40–22:20)',
+    venueLabel: 'Arena Älvhögsborg (A hall), Trollhättan',
+    organizerLabel: 'Arrangör: Trollhättans BoIS • Herr Grupp 4 (ProCup)',
+    countdownHeader: 'NEDRÄKNING TILL MELLANDAGSCUPEN (28 DEC KL 19:40)',
+    countdownSubtext: 'Stötta grabbarna på hemmaplan i Arena Älvhögsborg A hall den 28 december!',
+    detailUrl: '/schema/mellandagscupen',
+    proCupUrl: mellandagsCupGroup4.proCupGroupUrl,
+    cupGroup: mellandagsCupGroup4,
   },
   {
     id: 'ytterby',
@@ -738,9 +761,10 @@ export const MatchesPage: React.FC = () => {
           {/* ================================================================
               CUPTRUPP (FÄRGELANDA) ELLER TURNERINGSINFO (YTTERBY & TÖSSE)
              ================================================================ */}
-          {currentCup.slug === 'fargelanda-cup' && (
-            <>
-              {/* Grupp F Översikt & Futsal Boys matcher */}
+          {currentCup.cupGroup && (() => {
+            const group = currentCup.cupGroup;
+            const teamAlias = group.shortAlias ? ` (${group.shortAlias})` : '';
+            return (
               <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
                 <div
                   style={{
@@ -754,36 +778,36 @@ export const MatchesPage: React.FC = () => {
                 >
                   <div>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: '#fff', margin: 0 }}>
-                      {fargelandaCupGroupF.division.toUpperCase()} •{' '}
-                      <span className="text-neon">{fargelandaCupGroupF.groupName.toUpperCase()}</span>
+                      {group.division.toUpperCase()} •{' '}
+                      <span className="text-neon">{group.groupName.toUpperCase()}</span>
                     </h3>
                     <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
                       Futsal Boys tävlar under namnet{' '}
                       <strong style={{ color: 'var(--neon-green)' }}>
-                        {fargelandaCupGroupF.registeredTeamName}
+                        {group.registeredTeamName}
                       </strong>{' '}
-                      • Alla matcher spelas i Sporthallen lör 19/12
+                      • {group.matches[0]?.date} i {group.matches[0]?.pitch}
                     </span>
                   </div>
 
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    <Link to="/schema/fargelanda-cup" className="btn btn--neon btn--sm">
-                      <span>HELA GRUPP F-SCHEMAT (10 MATCHER)</span>
+                    <Link to={currentCup.detailUrl} className="btn btn--neon btn--sm">
+                      <span>HELA {group.groupName.toUpperCase()}-SCHEMAT ({group.matches.length} MATCHER)</span>
                       <ChevronRight size={14} />
                     </Link>
                     <a
-                      href={fargelandaCupGroupF.proCupTeamUrl}
+                      href={group.proCupTeamUrl || group.proCupGroupUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn--outline btn--sm"
                     >
-                      <span>VÅR PROCUP-SIDA</span>
+                      <span>{group.proCupTeamUrl ? 'VÅR PROCUP-SIDA' : 'PROCUP TABELL'}</span>
                       <ExternalLink size={14} />
                     </a>
                   </div>
                 </div>
 
-                {/* Lag i Grupp F */}
+                {/* Lag i gruppen */}
                 <div
                   style={{
                     display: 'flex',
@@ -792,7 +816,7 @@ export const MatchesPage: React.FC = () => {
                     marginBottom: '18px',
                   }}
                 >
-                  {fargelandaCupGroupF.teams.map((team) => (
+                  {group.teams.map((team) => (
                     <span
                       key={team.name}
                       style={{
@@ -812,7 +836,7 @@ export const MatchesPage: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Futsal Boys 4 gruppspelsmatcher */}
+                {/* Futsal Boys gruppspelsmatcher */}
                 <div
                   style={{
                     display: 'grid',
@@ -820,10 +844,10 @@ export const MatchesPage: React.FC = () => {
                     gap: '12px',
                   }}
                 >
-                  {fargelandaCupGroupF.matches
+                  {group.matches
                     .filter((m) => m.involvesFutsalBoys)
                     .map((m) => {
-                      const isHome = m.homeTeam === fargelandaCupGroupF.registeredTeamName;
+                      const isHome = m.homeTeam === group.registeredTeamName;
                       const opponentName = isHome ? m.awayTeam : m.homeTeam;
                       return (
                         <div
@@ -847,17 +871,19 @@ export const MatchesPage: React.FC = () => {
                             </span>
                           </div>
                           <div style={{ fontSize: '15px', fontWeight: 700, color: '#fff' }}>
-                            {isHome ? 'Futsal Boys (TFF:6)' : opponentName}{' '}
+                            {isHome ? `Futsal Boys${teamAlias}` : opponentName}{' '}
                             <span style={{ color: 'var(--silver-dim)' }}>–</span>{' '}
-                            {isHome ? opponentName : 'Futsal Boys (TFF:6)'}
+                            {isHome ? opponentName : `Futsal Boys${teamAlias}`}
                           </div>
                         </div>
                       );
                     })}
                 </div>
               </div>
+            );
+          })()}
 
-              {/* Uttagen Cuptrupp */}
+          {currentCup.slug === 'fargelanda-cup' && (
               <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
                   <div>
@@ -953,7 +979,6 @@ export const MatchesPage: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </>
           )}
 
           {currentCup.slug === 'ytterby-cup' && (
@@ -1294,7 +1319,7 @@ export const MatchesPage: React.FC = () => {
               </div>
               <div className="schedule-summary-item">
                 <Trophy size={17} style={{ color: '#ffd700' }} />
-                <span><strong>Kommande cuper:</strong> 19 dec (Färgelanda), 3 jan (Ytterby), 31 jan (Tösse)</span>
+                <span><strong>Kommande cuper:</strong> 19 dec (Färgelanda), 28 dec (MellandagsCupen), 3 jan (Ytterby), 31 jan (Tösse)</span>
               </div>
             </div>
           </div>
@@ -1650,7 +1675,7 @@ export const MatchesPage: React.FC = () => {
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--silver-dim)', fontSize: '12.5px', marginTop: '2px' }}>
                 <ShieldCheck size={16} className="text-neon" />
-                <span>Kommande cuper: Färgelanda (19 dec), Ytterby (3 jan), Tösse (31 jan)</span>
+                <span>Kommande cuper: Färgelanda (19 dec), MellandagsCupen (28 dec), Ytterby (3 jan), Tösse (31 jan)</span>
               </div>
 
               <div className="match-action-btns" style={{ marginTop: '6px' }}>

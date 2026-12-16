@@ -157,8 +157,9 @@ export interface CupGroupData {
   division: string;
   groupName: string;
   registeredTeamName: string;
+  shortAlias?: string;
   proCupGroupUrl: string;
-  proCupTeamUrl: string;
+  proCupTeamUrl?: string;
   teams: CupGroupTeam[];
   matches: CupGroupMatch[];
 }
@@ -204,6 +205,7 @@ export const fargelandaCupGroupF: CupGroupData = {
   division: 'Herrar 16+',
   groupName: 'Grupp F',
   registeredTeamName: 'Trollhättans Fotbollsförening:6',
+  shortAlias: 'TFF:6',
   proCupGroupUrl:
     'https://www.procup.se/cup/cupresclassgroup_skin04.php?ev=40774&lang=SVE&Klass=Herrar%2016%2B',
   proCupTeamUrl:
@@ -357,6 +359,120 @@ export const fargelandaCupGroupF: CupGroupData = {
       awayTeam: 'Främmestad IK',
       pitch: 'Sporthallen',
       involvesFutsalBoys: false,
+    },
+  ],
+};
+
+export const mellandagsCupGroup4: CupGroupData = {
+  cupName: 'MellandagsCupen 2026',
+  division: 'Herr',
+  groupName: 'Grupp 4',
+  registeredTeamName: 'trollhättans FF',
+  shortAlias: 'TFF',
+  proCupGroupUrl:
+    'https://www.procup.se/cup/cupresclass_skin03.php?ev=40664&lang=SVE&Grp=4&Klass=Herr',
+  teams: [
+    {
+      name: 'IFK Trollhättan',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'trollhättans FF',
+      alias: 'Futsal Boys',
+      isFutsalBoys: true,
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'Trollhättans IF',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+    {
+      name: 'FC Trollhättan',
+      played: 0,
+      won: 0,
+      drawn: 0,
+      lost: 0,
+      goalsFor: 0,
+      goalsAgainst: 0,
+      diff: 0,
+      points: 0,
+    },
+  ],
+  matches: [
+    {
+      matchNo: 54,
+      date: 'Mån 28/12',
+      time: '19:40',
+      homeTeam: 'IFK Trollhättan',
+      awayTeam: 'trollhättans FF',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 55,
+      date: 'Mån 28/12',
+      time: '20:00',
+      homeTeam: 'Trollhättans IF',
+      awayTeam: 'FC Trollhättan',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 19,
+      date: 'Mån 28/12',
+      time: '20:45',
+      homeTeam: 'IFK Trollhättan',
+      awayTeam: 'Trollhättans IF',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 20,
+      date: 'Mån 28/12',
+      time: '21:00',
+      homeTeam: 'trollhättans FF',
+      awayTeam: 'FC Trollhättan',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: true,
+    },
+    {
+      matchNo: 23,
+      date: 'Mån 28/12',
+      time: '21:45',
+      homeTeam: 'IFK Trollhättan',
+      awayTeam: 'FC Trollhättan',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: false,
+    },
+    {
+      matchNo: 24,
+      date: 'Mån 28/12',
+      time: '22:00',
+      homeTeam: 'trollhättans FF',
+      awayTeam: 'Trollhättans IF',
+      pitch: 'Arena Älvhögsborg A hall',
+      involvesFutsalBoys: true,
     },
   ],
 };
@@ -1041,6 +1157,55 @@ export const winterSchedule: ScheduleEvent[] = [
     spectatorInfo: 'Plats: Torsbohallen, Idrottshallen. Öppen träning, välkomna att titta.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Torsbohallen+Trollhättan',
     trainingPhases: standardTrainingStructure,
+    isUpcoming: true,
+  },
+  {
+    id: 'ev-mellandagscupen',
+    slug: 'mellandagscupen',
+    type: 'CUP',
+    title: 'MellandagsCupen 2026',
+    dayOfWeek: 'Måndag',
+    date: '28 DEC',
+    isoDate: '2026-12-28',
+    fullDate: '28 december 2026',
+    time: '19:40–22:20 (Gruppspel)',
+    venue: 'Arena Älvhögsborg (A hall)',
+    city: 'Trollhättan',
+    address: 'Storgatan 1, 461 30 Trollhättan',
+    gatheringTime: '18:55 i Arena Älvhögsborg',
+    opponent: 'Grupp 4: IFK Trollhättan, FC Trollhättan & Trollhättans IF',
+    description: 'Hemmacup på Arena Älvhögsborg! Futsal Boys (anmälda som trollhättans FF) spelar i Herr Grupp 4 mot IFK Trollhättan, FC Trollhättan och Trollhättans IF.',
+    longDescription: [
+      'Måndagen den 28 december kliver Futsal Boys in i hemmaturneringen MellandagsCupen 2026 på Arena Älvhögsborg (A hall), arrangerad av Trollhättans BoIS.',
+      'I ProCup-spelschemat tävlar vi under namnet trollhättans FF i Herr Grupp 4 – ett rent Trollhättan-derbygruppspel mot IFK Trollhättan, FC Trollhättan och Trollhättans IF!',
+      'Alla sex matcher i Grupp 4 spelas under måndagskvällen mellan 19:40 och 22:20 i Arena Älvhögsborg A hall.',
+      'Följ tabell och resultat direkt via ProCup och stötta laget på hemmaplan i Trollhättan!',
+    ],
+    focusAreas: [
+      'Tre heta Trollhättan-derbyn i Arena Älvhögsborg A hall',
+      'Avspark kl 19:40 mot IFK Trollhättan, 21:00 mot FC Trollhättan & 22:00 mot TIF',
+      'Kompakt försvarsspel, tempo och skärpa i avsluten',
+      'Jakten på slutspelsplats i MellandagsCupen!',
+    ],
+    scheduleTimeline: [
+      { time: '18:55', text: 'Samling i Arena Älvhögsborg (A hall) & ombyte' },
+      { time: '19:40', text: 'Match #54 (Grupp 4): IFK Trollhättan – trollhättans FF (Futsal Boys)' },
+      { time: '21:00', text: 'Match #20 (Grupp 4): trollhättans FF (Futsal Boys) – FC Trollhättan' },
+      { time: '22:00', text: 'Match #24 (Grupp 4): trollhättans FF (Futsal Boys) – Trollhättans IF' },
+    ],
+    equipment: [
+      'Futsal Boys matchtröjor (hemma & borta)',
+      'Benskydd & futsalskor',
+      'Överdragskläder & vattenflaska',
+    ],
+    leaders: ['Raffi Medz', 'Elvis Mesic', 'Marcelo Villa'],
+    spectatorInfo: 'Spelas på hemmaplan i Arena Älvhögsborg A hall, Trollhättan! Kom och heja fram grabbarna.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arena+Älvhögsborg+Trollhättan',
+    proCupUrl: 'https://www.procup.se/cup/cupresclass_skin03.php?ev=40664&lang=SVE&Grp=4&Klass=Herr',
+    organizer: 'Trollhättans BoIS',
+    classes: 'Herr • Grupp 4 (trollhättans FF)',
+    image: '/images/players/Lagfoto.JPG',
+    cupGroup: mellandagsCupGroup4,
     isUpcoming: true,
   },
   {
