@@ -125,7 +125,7 @@ export const featuredCups: FeaturedCup[] = [
     titleHighlight: 'FUTSAL CUP',
     targetDate: '2026-12-19T13:00:00',
     description:
-      'Futsal Boys (anmälda som Trollhättans Fotbollsförening:6) spelar i Herrar 16+ Grupp F lördagen den 19 december i Sporthallen. Motståndare i gruppen är Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF.',
+      'Futsal Boys spelar i Herrar 16+ Grupp F lördagen den 19 december i Sporthallen. Motståndare i gruppen är Park City FC, Främmestad IK, Skjetten/Oslo Futsal och Torp GOIF.',
     dateLabel: '19 December 2026 (Grupp F kl 13:00–17:30)',
     venueLabel: 'Färgelanda Sporthall, Färgelanda',
     organizerLabel: 'Arrangör: Färgelanda IF • Herrar 16+ Grupp F (ProCup)',
@@ -144,7 +144,7 @@ export const featuredCups: FeaturedCup[] = [
     titleHighlight: 'CUPEN 2026',
     targetDate: '2026-12-28T19:40:00',
     description:
-      'Hemmacup på Arena Älvhögsborg! Futsal Boys (anmälda som trollhättans FF) spelar i Herr Grupp 4 måndagen den 28 december mot lokala konkurrenterna IFK Trollhättan, FC Trollhättan och Trollhättans IF.',
+      'Hemmacup på Arena Älvhögsborg! Futsal Boys spelar i Herr Grupp 4 måndagen den 28 december mot lokala konkurrenterna IFK Trollhättan, FC Trollhättan och Trollhättans IF.',
     dateLabel: '28 December 2026 (Grupp 4 kl 19:40–22:20)',
     venueLabel: 'Arena Älvhögsborg (A hall), Trollhättan',
     organizerLabel: 'Arrangör: Trollhättans BoIS • Herr Grupp 4 (ProCup)',
@@ -763,7 +763,6 @@ export const MatchesPage: React.FC = () => {
              ================================================================ */}
           {currentCup.cupGroup && (() => {
             const group = currentCup.cupGroup;
-            const teamAlias = group.shortAlias ? ` (${group.shortAlias})` : '';
             return (
               <div style={{ marginTop: '36px', borderTop: '1px solid var(--border-subtle)', paddingTop: '28px' }}>
                 <div
@@ -782,11 +781,7 @@ export const MatchesPage: React.FC = () => {
                       <span className="text-neon">{group.groupName.toUpperCase()}</span>
                     </h3>
                     <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                      Futsal Boys tävlar under namnet{' '}
-                      <strong style={{ color: 'var(--neon-green)' }}>
-                        {group.registeredTeamName}
-                      </strong>{' '}
-                      • {group.matches[0]?.date} i {group.matches[0]?.pitch}
+                      Officiellt spelschema & grupp • {group.matches[0]?.date} i {group.matches[0]?.pitch}
                     </span>
                   </div>
 
@@ -831,7 +826,7 @@ export const MatchesPage: React.FC = () => {
                           : '1px solid var(--border-subtle)',
                       }}
                     >
-                      {team.isFutsalBoys ? `${team.name} (Futsal Boys)` : team.name}
+                      {team.isFutsalBoys ? 'Futsal Boys' : team.name}
                     </span>
                   ))}
                 </div>
@@ -871,9 +866,9 @@ export const MatchesPage: React.FC = () => {
                             </span>
                           </div>
                           <div style={{ fontSize: '15px', fontWeight: 700, color: '#fff' }}>
-                            {isHome ? `Futsal Boys${teamAlias}` : opponentName}{' '}
+                            {isHome ? 'Futsal Boys' : opponentName}{' '}
                             <span style={{ color: 'var(--silver-dim)' }}>–</span>{' '}
-                            {isHome ? opponentName : `Futsal Boys${teamAlias}`}
+                            {isHome ? opponentName : 'Futsal Boys'}
                           </div>
                         </div>
                       );

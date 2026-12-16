@@ -323,49 +323,14 @@ export const ScheduleDetailPage: React.FC = () => {
                   : cupGroup.matches;
 
               const formatTeamLabel = (teamName: string, compact = false) =>
-                teamName === cupGroup.registeredTeamName ? (
-                  compact ? (
-                    <span
-                      title={teamName}
-                      className="cup-team-nowrap"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                      }}
-                    >
-                      <strong style={{ color: 'var(--neon-green)' }}>Futsal Boys</strong>
-                      {cupGroup.shortAlias && (
-                        <span
-                          style={{
-                            fontSize: '10px',
-                            fontWeight: 700,
-                            color: 'rgba(16, 255, 96, 0.78)',
-                          }}
-                        >
-                          ({cupGroup.shortAlias})
-                        </span>
-                      )}
-                    </span>
-                  ) : (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                      <strong style={{ color: 'var(--neon-green)' }}>{teamName}</strong>
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 800,
-                          letterSpacing: '0.06em',
-                          padding: '2px 7px',
-                          borderRadius: '4px',
-                          background: 'rgba(16, 255, 96, 0.16)',
-                          color: 'var(--neon-green)',
-                          border: '1px solid rgba(16, 255, 96, 0.45)',
-                        }}
-                      >
-                        FUTSAL BOYS
-                      </span>
-                    </span>
-                  )
+                teamName === cupGroup.registeredTeamName || teamName === 'Futsal Boys' ? (
+                  <strong
+                    title={teamName}
+                    className={compact ? 'cup-team-nowrap' : undefined}
+                    style={{ color: 'var(--neon-green)', whiteSpace: compact ? undefined : 'nowrap' }}
+                  >
+                    Futsal Boys
+                  </strong>
                 ) : (
                   <span className={compact ? 'cup-team-nowrap' : undefined} style={{ color: '#fff' }}>
                     {teamName}
@@ -390,8 +355,7 @@ export const ScheduleDetailPage: React.FC = () => {
                         <span className="text-neon">{cupGroup.groupName.toUpperCase()}</span>
                       </h2>
                       <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                        Tabell och spelschema från ProCup • Futsal Boys spelar som{' '}
-                        <strong style={{ color: '#fff' }}>{cupGroup.registeredTeamName}</strong>
+                        Tabell och spelschema från ProCup
                       </span>
                     </div>
 
@@ -441,7 +405,7 @@ export const ScheduleDetailPage: React.FC = () => {
                             }}
                           >
                             <td>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'nowrap' }}>
                                 <span style={{ color: 'var(--silver-dim)', fontSize: '12px', minWidth: '14px' }}>
                                   {idx + 1}.
                                 </span>
@@ -574,7 +538,7 @@ export const ScheduleDetailPage: React.FC = () => {
                         rel="noopener noreferrer"
                         className="btn btn--outline btn--sm"
                       >
-                        <span>{cupGroup.registeredTeamName.toUpperCase()} PÅ PROCUP</span>
+                        <span>FUTSAL BOYS PÅ PROCUP</span>
                         <ExternalLink size={14} />
                       </a>
                     </div>
