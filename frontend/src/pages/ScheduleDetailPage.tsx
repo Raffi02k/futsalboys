@@ -327,11 +327,11 @@ export const ScheduleDetailPage: React.FC = () => {
                   compact ? (
                     <span
                       title={teamName}
+                      className="cup-team-nowrap"
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        whiteSpace: 'nowrap',
                       }}
                     >
                       <strong style={{ color: 'var(--neon-green)' }}>Futsal Boys</strong>
@@ -367,7 +367,9 @@ export const ScheduleDetailPage: React.FC = () => {
                     </span>
                   )
                 ) : (
-                  <span style={{ color: '#fff', whiteSpace: compact ? 'nowrap' : undefined }}>{teamName}</span>
+                  <span className={compact ? 'cup-team-nowrap' : undefined} style={{ color: '#fff' }}>
+                    {teamName}
+                  </span>
                 );
 
               return (
@@ -405,16 +407,8 @@ export const ScheduleDetailPage: React.FC = () => {
                   </div>
 
                   {/* Standings Table */}
-                  <div
-                    style={{
-                      overflowX: 'auto',
-                      borderRadius: '12px',
-                      border: '1px solid var(--border-subtle)',
-                      background: 'rgba(7, 9, 11, 0.72)',
-                      marginBottom: '26px',
-                    }}
-                  >
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', minWidth: '460px' }}>
+                  <div className="cup-standings-wrap">
+                    <table className="cup-standings-table">
                       <thead>
                         <tr
                           style={{
@@ -426,14 +420,14 @@ export const ScheduleDetailPage: React.FC = () => {
                             textAlign: 'left',
                           }}
                         >
-                          <th style={{ padding: '12px 14px' }}>Lag</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>S</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>V</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>O</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>F</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>Mål</th>
-                          <th style={{ padding: '12px 8px', textAlign: 'center' }}>+/-</th>
-                          <th style={{ padding: '12px 14px', textAlign: 'center' }}>P</th>
+                          <th>Lag</th>
+                          <th style={{ textAlign: 'center' }}>S</th>
+                          <th style={{ textAlign: 'center' }}>V</th>
+                          <th style={{ textAlign: 'center' }}>O</th>
+                          <th style={{ textAlign: 'center' }}>F</th>
+                          <th style={{ textAlign: 'center' }}>Mål</th>
+                          <th style={{ textAlign: 'center' }}>+/-</th>
+                          <th style={{ textAlign: 'center' }}>P</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -446,7 +440,7 @@ export const ScheduleDetailPage: React.FC = () => {
                               background: team.isFutsalBoys ? 'rgba(16, 255, 96, 0.08)' : 'transparent',
                             }}
                           >
-                            <td style={{ padding: '12px 14px' }}>
+                            <td>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                 <span style={{ color: 'var(--silver-dim)', fontSize: '12px', minWidth: '14px' }}>
                                   {idx + 1}.
@@ -454,17 +448,16 @@ export const ScheduleDetailPage: React.FC = () => {
                                 {formatTeamLabel(team.name)}
                               </div>
                             </td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.played}</td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.won}</td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.drawn}</td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.lost}</td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)', whiteSpace: 'nowrap' }}>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.played}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.won}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.drawn}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.lost}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)', whiteSpace: 'nowrap' }}>
                               {team.goalsFor} - {team.goalsAgainst}
                             </td>
-                            <td style={{ padding: '12px 8px', textAlign: 'center', color: 'var(--silver)' }}>{team.diff}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.diff}</td>
                             <td
                               style={{
-                                padding: '12px 14px',
                                 textAlign: 'center',
                                 fontWeight: 800,
                                 color: team.isFutsalBoys ? 'var(--neon-green)' : '#fff',
@@ -552,17 +545,7 @@ export const ScheduleDetailPage: React.FC = () => {
                           >
                             {match.date} • {match.time}
                           </span>
-                          <div
-                            style={{
-                              fontSize: '13px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '5px',
-                              minWidth: 0,
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis',
-                            }}
-                          >
+                          <div className="cup-match-row__teams">
                             {formatTeamLabel(match.homeTeam, true)}
                             <span style={{ color: 'var(--silver-dim)', flexShrink: 0 }}>–</span>
                             {formatTeamLabel(match.awayTeam, true)}
