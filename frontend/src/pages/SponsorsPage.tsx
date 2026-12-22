@@ -537,14 +537,12 @@ export const SponsorsPage: React.FC = () => {
             {allSponsorVideos.map(({ sponsor, video }) => (
               <div
                 key={video.id}
+                className="sponsor-video-card"
                 style={{
-                  background: 'rgba(6, 10, 15, 0.85)',
-                  border: `1px solid ${sponsor.accentColor}44`,
-                  borderRadius: '20px',
-                  padding: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  boxShadow: `0 12px 32px rgba(0, 0, 0, 0.5)`,
+                  ['--sponsor-accent' as any]: sponsor.accentColor,
+                  ['--sponsor-glow' as any]: sponsor.glowColor,
+                  ['--sponsor-border' as any]: `${sponsor.accentColor}44`,
+                  ['--sponsor-thumb-border' as any]: `${sponsor.accentColor}88`,
                 }}
               >
                 {/* 9:16 Video Preview Card */}
@@ -552,30 +550,13 @@ export const SponsorsPage: React.FC = () => {
                   href={video.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    aspectRatio: '9 / 13',
-                    borderRadius: '16px',
-                    overflow: 'hidden',
-                    border: `2px solid ${sponsor.accentColor}88`,
-                    boxShadow: `0 10px 28px rgba(0, 0, 0, 0.7), 0 0 18px ${sponsor.glowColor}`,
-                    display: 'block',
-                    textDecoration: 'none',
-                    marginBottom: '18px',
-                  }}
+                  className="sponsor-video-thumb"
                   title={`Klicka för att se videon på Instagram: ${video.title}`}
                 >
                   <img
                     src={video.thumbnail}
                     alt={video.title}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center top',
-                      display: 'block',
-                    }}
+                    className="sponsor-video-thumb-img"
                     loading="lazy"
                   />
 
@@ -635,6 +616,7 @@ export const SponsorsPage: React.FC = () => {
 
                   {/* Center Glowing Play Button */}
                   <div
+                    className="sponsor-video-play"
                     style={{
                       position: 'absolute',
                       top: '50%',
@@ -716,6 +698,7 @@ export const SponsorsPage: React.FC = () => {
                     href={video.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="sponsor-video-ig-btn"
                     style={{
                       flex: 1,
                       minWidth: '150px',
@@ -741,7 +724,7 @@ export const SponsorsPage: React.FC = () => {
                     href={sponsor.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--outline"
+                    className="btn btn--outline sponsor-video-site-btn"
                     style={{
                       padding: '10px 14px',
                       fontSize: '12px',

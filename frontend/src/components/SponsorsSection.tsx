@@ -295,7 +295,9 @@ export const SponsorsSection: React.FC = () => {
                         href={video.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="sponsor-video-ig-btn"
                         style={{
+                          ['--sponsor-glow' as any]: sponsor.glowColor,
                           background: sponsor.accentColor,
                           color: '#000000',
                           borderRadius: '7px',
