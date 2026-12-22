@@ -1171,11 +1171,17 @@ button {
   font-family: monospace;
 }
 
-/* Featured Sponsors Grid */
+/* Featured Sponsors Grid (balanced 2x2 on tablet/desktop, 1-col on mobile) */
 .sponsors-featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .sponsors-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sponsor-feature-card {

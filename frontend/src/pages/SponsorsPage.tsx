@@ -194,7 +194,7 @@ export const SponsorsPage: React.FC = () => {
                     <h2
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: sponsor.name.length > 16 ? '22px' : '30px',
+                        fontSize: 'clamp(22px, 2.4vw, 30px)',
                         color: '#ffffff',
                         margin: 0,
                         lineHeight: 1.05,
@@ -858,11 +858,11 @@ export const SponsorsPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', color: '#ffd700' }}>
                 <Sparkles size={22} />
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', margin: 0, color: '#fff' }}>
-                  STILLON × GULDTANDS × GORESTYLES
+                  STILLON WATCHES & PARTNERS
                 </h3>
               </div>
               <p style={{ color: 'var(--silver-dim)', fontSize: '13.5px', lineHeight: 1.6, margin: 0 }}>
-                Skapade Julmustjakten i Trollhättan med 5 gömda julmustburkar, en Stillon Black Ops Watch (4 995 kr) och en exklusiv träningsdag med Futsal Boys.
+                Svenska designklockor! Tillsammans med Guldtands Podcast och Gorestyles skapades Julmustjakten med en Stillon Black Ops Watch (4 995 kr) och träningsdag i potten.
               </p>
             </div>
           </div>

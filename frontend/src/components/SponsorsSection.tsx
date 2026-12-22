@@ -171,7 +171,7 @@ export const SponsorsSection: React.FC = () => {
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: sponsor.name.length > 16 ? '20px' : '28px',
+                        fontSize: 'clamp(22px, 2.2vw, 28px)',
                         color: '#ffffff',
                         margin: 0,
                         lineHeight: 1.05,
