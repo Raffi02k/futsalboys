@@ -138,7 +138,7 @@ export const sponsorsList: Sponsor[] = [
       'Svenska designklockor! Tillsammans med @stillonwatches, @guldtandspodcast och @gorestyles arrangerade Futsal Boys Julmustjakten med en Stillon Black Ops Watch (4 995 kr) och träningsdag med laget i potten.',
     accentColor: '#ffd700',
     glowColor: 'rgba(255, 215, 0, 0.42)',
-    instagramHandle: '@stillonwatches • @guldtandspodcast • @gorestyles',
+    instagramHandle: '@stillonwatches',
     videoCampaigns: [
       {
         id: 'julmustjakten-trollhattan',

@@ -672,6 +672,9 @@ export const SponsorsPage: React.FC = () => {
                         letterSpacing: '0.1em',
                         display: 'block',
                         marginBottom: '3px',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
                       {sponsor.name} • {sponsor.instagramHandle}
