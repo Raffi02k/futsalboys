@@ -90,7 +90,7 @@ export const audienceAgeBars: StatBarItem[] = [
 export const audienceGeoLanguageBars: StatBarItem[] = [
   { label: 'Plats: Sverige', valueText: '98,7 %', percent: 98.7, accent: '#10ff60' },
   { label: 'Språk: Svenska', valueText: '93,1 %', percent: 93.1, accent: '#00e5ff' },
-  { label: 'Kön: Män / Kvinnor (aktivt breddad)', valueText: '83,6 % / 16,4 %', percent: 83.6, accent: '#ffd700' },
+  { label: 'Kön: Män / Kvinnor', valueText: '83,6 % / 16,4 %', percent: 83.6, accent: '#ffd700' },
 ];
 
 export const workPillars = [
@@ -104,7 +104,7 @@ export const workPillars = [
     id: 'multi-channel',
     title: 'Flerkanalig spridning',
     description:
-      'Materialet klipps och anpassas för att leva på både Instagram (@futsalboys.se) och TikTok parallellt – vilket maximerar den organiska räckvidden.',
+      'Materialet klipps och anpassas för att leva på både Instagram (@futsalboys.se) och TikTok parallellt för maximal organisk räckvidd.',
   },
   {
     id: 'live-power',
@@ -114,9 +114,9 @@ export const workPillars = [
   },
   {
     id: 'proactive-followup',
-    title: 'Proaktiv uppföljning efter 3–3,5 veckor',
+    title: 'Proaktiv uppföljning',
     description:
-      'Efter cirka 3–3,5 veckor i ett samarbete sammanställer vi tydlig statistik över räckvidd och engagemang samt föreslår nästa steg utifrån utfallet.',
+      'Efter cirka 3 till 3,5 veckor i ett samarbete sammanställer vi tydlig statistik över räckvidd och engagemang samt föreslår nästa steg.',
   },
 ];
 
@@ -125,19 +125,19 @@ export const partnerValueItems = [
     category: 'FÖRETAG & VARUMÄRKEN',
     title: 'Vad som passar bäst',
     description:
-      'Sport- och energiprodukter (med tydlig 18+-hantering där relevant), kosttillskott & pulverpåsar, dryck, träningsutrustning, merch och spårbara kampanjkoder direkt till publiken.',
+      'Sport- och energiprodukter (med tydlig 18-årsgräns där relevant), kosttillskott & pulverpåsar, dryck, träningsutrustning, merch och spårbara kampanjkoder till publiken.',
   },
   {
     category: 'FÖRENINGAR & ARRANGÖRER',
-    title: 'Match-, cup- & eventpartnerskap',
+    title: 'Match- & cuppartnerskap',
     description:
       'Match- och cuppartnerskap, mediabevakning från hallen, intervjuer med spelare & domare, gemensamma giveaways, biljettsläpp och sponsrade segment.',
   },
   {
     category: 'LUCKA I VÄSTRA GÖTALAND',
-    title: 'Lokal trovärdighet med räckvidd',
+    title: 'Lokal kraft & räckvidd',
     description:
-      'Många lokala aktörer inom sport och hälsa har stark närvaro i verkligheten men saknar modernt genomslag socialt. Vi fyller det glappet med snabb produktion folk stannar upp för.',
+      'Många lokala aktörer inom sport och hälsa har stark närvaro i verkligheten men saknar modernt genomslag socialt. Vi fyller det glappet med snabb produktion.',
   },
 ];
 
@@ -181,7 +181,7 @@ export const mediaKitPackages: MediaKitPackage[] = [
     priceLabel: 'Produktbyte eller riktat arvode',
     summary:
       'Perfekt som första test för mindre lokala aktörer eller för att prova ett nytt varumärke inför en större kampanj.',
-    defaultBudgetOption: 'Test / Aktivering (Produktbyte eller riktat arvode)',
+    defaultBudgetOption: 'Produktbyte / Riktat arvode (Event)',
     deliverables: [
       '1 skräddarsydd challenge, blindtest eller eventklipp',
       'Publicering på Instagram (@futsalboys.se) + Story-serie',
@@ -195,16 +195,16 @@ export const mediaKitPackages: MediaKitPackage[] = [
     name: 'MÅNADSPAKET',
     badge: 'REKOMMENDERAD START',
     recommended: true,
-    period: '1–3 månader löpande',
+    period: '1–3 månader',
     priceLabel: 'Från 2 500 kr/mån + produkter',
     summary:
-      'Vår rekommenderade startnivå: konsekvent närvaro, tydliga leverabler och avdragsgill faktura (+ moms) utan lång bindning.',
-    defaultBudgetOption: 'Startpaket – Från 2 500 kr/mån + produkter (+ moms)',
+      'Vår rekommenderade startnivå med konsekvent närvaro, tydliga leverabler och avdragsgill faktura (+ moms).',
+    defaultBudgetOption: 'Start: 2 500 kr/mån + produkter',
     deliverables: [
       'Löpande Reels, Stories/Händelser & gemensamma giveaways',
       'Flerkanalig spridning på både Instagram & TikTok',
-      'Uppföljning efter 3–3,5 veckor med statistik & nästa steg',
-      'Möjlighet att skala till 5 000–10 000 kr/mån för fler klipp & aktivering',
+      'Uppföljning efter 3 till 3,5 veckor med statistik & nästa steg',
+      'Möjlighet att skala till 5 000–10 000 kr/mån för fler klipp',
     ],
     accentColor: '#10ff60',
     glowColor: 'rgba(16, 255, 96, 0.42)',
@@ -216,8 +216,8 @@ export const mediaKitPackages: MediaKitPackage[] = [
     period: '6–12 månader',
     priceLabel: 'Skräddarsytt (5 000–10 000+ kr/mån)',
     summary:
-      'Fullt ambassadörskap med cupaktiveringar, kampanjkoder, hemsidesplats och ev. annons-/whitelistingrättigheter.',
-    defaultBudgetOption: 'Helhetskoncept – 5 000–10 000+ kr/mån + produkter (+ moms)',
+      'Fullt ambassadörskap med cupaktiveringar, kampanjkoder, hemsidesplats och eventuella annonsrättigheter.',
+    defaultBudgetOption: 'Helhet: 5 000–10 000+ kr/mån (+ moms)',
     deliverables: [
       'Långsiktigt ambassadörskap, logga på hemsida & cupnärvaro',
       'Stora cup- och eventaktiveringar (t.ex. Mellandagscupen)',
@@ -230,8 +230,8 @@ export const mediaKitPackages: MediaKitPackage[] = [
 ];
 
 export const budgetTierOptions = [
-  'Test / Aktivering (Produktbyte eller riktat arvode)',
-  'Startpaket – Från 2 500 kr/mån + produkter (+ moms)',
-  'Mellannivå – 5 000–10 000 kr/mån + produkter (+ moms)',
-  'Helhetskoncept – 10 000+ kr/mån (Exklusivitet & annonsrättigheter)',
+  'Produktbyte / Riktat arvode (Event)',
+  'Start: 2 500 kr/mån + produkter',
+  'Mellan: 5 000–10 000 kr/mån (+ moms)',
+  'Helhet: 10 000+ kr/mån (Exklusivitet)',
 ];

@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import {
   BarChart3,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Clock,
   FileText,
@@ -236,16 +237,16 @@ export const MediaKitPage: React.FC = () => {
 
               <div className="mediakit-meta-chips">
                 <span>
-                  <Users size={14} className="text-neon" />
-                  Grundare: {mediaKitHeroMeta.founders}
+                  <Users size={13} className="text-neon" />
+                  Marcelo &amp; Raffi
                 </span>
                 <span>
-                  <Globe size={14} className="text-neon" />
+                  <Globe size={13} className="text-neon" />
                   {mediaKitHeroMeta.region}
                 </span>
                 <span>
-                  <Instagram size={14} className="text-neon" />
-                  {mediaKitHeroMeta.channels}
+                  <Instagram size={13} className="text-neon" />
+                  @futsalboys.se &amp; TikTok
                 </span>
               </div>
 
@@ -337,9 +338,9 @@ export const MediaKitPage: React.FC = () => {
           {/* Visual Breakdown Panels */}
           <div className="mediakit-charts-grid" style={{ marginBottom: '36px' }}>
             <div className="schedule-info-box">
-              <h3 className="schedule-info-box__title" style={{ fontSize: '21px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Video size={18} className="text-neon" />
-                <span>FORMATFÖRDELNING (30 DAGAR)</span>
+              <h3 className="schedule-info-box__title mediakit-card-title">
+                <Video size={17} className="text-neon" />
+                <span>FORMAT (30 DAGAR)</span>
               </h3>
               {renderStatBars(formatBreakdownBars)}
               <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: 'var(--silver-dim)', lineHeight: 1.5 }}>
@@ -348,20 +349,20 @@ export const MediaKitPage: React.FC = () => {
             </div>
 
             <div className="schedule-info-box">
-              <h3 className="schedule-info-box__title" style={{ fontSize: '21px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Users size={18} className="text-neon" />
+              <h3 className="schedule-info-box__title mediakit-card-title">
+                <Users size={17} className="text-neon" />
                 <span>ÅLDER &amp; MÅLGRUPP</span>
               </h3>
               {renderStatBars(audienceAgeBars)}
               <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: 'var(--silver-dim)', lineHeight: 1.5 }}>
-                Cirka 83 % i åldern 18–44 år – en aktiv och köpstark målgrupp inom sport, dryck, kosttillskott och event.
+                Cirka 83 % i åldern 18–44 år, en aktiv och köpstark målgrupp inom sport, dryck, kosttillskott och event.
               </p>
             </div>
 
             <div className="schedule-info-box">
-              <h3 className="schedule-info-box__title" style={{ fontSize: '21px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Clock size={18} className="text-neon" />
-                <span>PLATS, SPRÅK &amp; TOPPTIDER</span>
+              <h3 className="schedule-info-box__title mediakit-card-title">
+                <Clock size={17} className="text-neon" />
+                <span>PLATS, SPRÅK &amp; TID</span>
               </h3>
               {renderStatBars(audienceGeoLanguageBars)}
               <div
@@ -377,7 +378,7 @@ export const MediaKitPage: React.FC = () => {
                 }}
               >
                 <strong style={{ color: 'var(--neon-green)' }}>Mest aktiva tider:</strong> kl. 12:00–21:00 med tydlig topp runt{' '}
-                <strong>kl. 18:00</strong> – optimal tid för kampanjsläpp.
+                <strong>kl. 18:00</strong> för bästa kampanjeffekt.
               </div>
             </div>
           </div>
@@ -433,7 +434,7 @@ export const MediaKitPage: React.FC = () => {
               HUR VI JOBBAR &amp; <span className="text-neon">BIDRAR TILL ER</span>
             </h2>
             <p style={{ color: 'var(--silver-dim)', fontSize: '15px', lineHeight: 1.6, margin: 0 }}>
-              Vi levererar underhållning med lokal trovärdighet i Västra Götaland – inte traditionell reklam folk scrollar förbi.
+              Vi levererar underhållning med lokal trovärdighet i Västra Götaland istället för traditionell reklam folk scrollar förbi.
             </p>
           </div>
 
@@ -576,9 +577,9 @@ export const MediaKitPage: React.FC = () => {
                     type="button"
                     onClick={() => handleSelectPackage(pkg)}
                     className={isSelected ? 'btn btn--neon' : 'btn btn--outline'}
-                    style={{ width: '100%', justifyContent: 'center' }}
+                    style={{ width: '100%', justifyContent: 'center', whiteSpace: 'nowrap' }}
                   >
-                    <span>{isSelected ? `VALT: ${pkg.name} – BOKA NEDAN` : `VÄLJ ${pkg.name}`}</span>
+                    <span>{isSelected ? 'VALT: BOKA NEDAN' : 'VÄLJ DETTA KIT'}</span>
                     <ChevronRight size={16} />
                   </button>
                 </div>
@@ -616,7 +617,8 @@ export const MediaKitPage: React.FC = () => {
 
               <p style={{ color: 'var(--silver)', fontSize: '14.5px', lineHeight: 1.65, margin: '0 0 20px' }}>
                 När ni fyller i och skickar detta formulär går er förfrågan direkt till{' '}
-                <strong style={{ color: '#fff' }}>{siteConfig.email}</strong> som en komplett samarbetssammanställning – på samma smidiga sätt som vår webbshop.
+                <strong style={{ color: '#fff' }}>{siteConfig.email}</strong> som en komplett samarbetssammanställning,
+                på samma smidiga sätt som vår webbshop.
               </p>
 
               {/* Selected Package Summary Card */}
@@ -712,38 +714,44 @@ export const MediaKitPage: React.FC = () => {
                   <div className="mediakit-form-row">
                     <div className="mediakit-field">
                       <label htmlFor="mk-package">Valt Media Kit</label>
-                      <select
-                        id="mk-package"
-                        value={selectedPackage.id}
-                        onChange={(e) => {
-                          const found = mediaKitPackages.find((p) => p.id === e.target.value);
-                          if (found) {
-                            setSelectedPackage(found);
-                            setBudgetTier(found.defaultBudgetOption);
-                          }
-                        }}
-                      >
-                        {mediaKitPackages.map((pkg) => (
-                          <option key={pkg.id} value={pkg.id}>
-                            {pkg.name} ({pkg.period})
-                          </option>
-                        ))}
-                      </select>
+                      <div className="mediakit-select-wrap">
+                        <select
+                          id="mk-package"
+                          value={selectedPackage.id}
+                          onChange={(e) => {
+                            const found = mediaKitPackages.find((p) => p.id === e.target.value);
+                            if (found) {
+                              setSelectedPackage(found);
+                              setBudgetTier(found.defaultBudgetOption);
+                            }
+                          }}
+                        >
+                          {mediaKitPackages.map((pkg) => (
+                            <option key={pkg.id} value={pkg.id}>
+                              {pkg.name} ({pkg.period})
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown size={16} className="mediakit-select-chevron" />
+                      </div>
                     </div>
 
                     <div className="mediakit-field">
                       <label htmlFor="mk-budget">Pris- &amp; Ersättningsnivå (exkl. moms)</label>
-                      <select
-                        id="mk-budget"
-                        value={budgetTier}
-                        onChange={(e) => setBudgetTier(e.target.value)}
-                      >
-                        {budgetTierOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                      <div className="mediakit-select-wrap">
+                        <select
+                          id="mk-budget"
+                          value={budgetTier}
+                          onChange={(e) => setBudgetTier(e.target.value)}
+                        >
+                          {budgetTierOptions.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown size={16} className="mediakit-select-chevron" />
+                      </div>
                     </div>
                   </div>
 
@@ -841,10 +849,10 @@ export const MediaKitPage: React.FC = () => {
                       type="submit"
                       className="btn btn--neon"
                       disabled={submitting}
-                      style={{ flex: '1 1 240px', justifyContent: 'center' }}
+                      style={{ flex: '1 1 240px', justifyContent: 'center', whiteSpace: 'nowrap' }}
                     >
                       <Send size={16} />
-                      <span>{submitting ? 'SKICKAR TILL FUTSAL BOYS...' : 'SKICKA SAMARBETSFÖRFRÅGAN (FAKTURA + MOMS)'}</span>
+                      <span>{submitting ? 'SKICKAR TILL FUTSAL BOYS...' : 'SKICKA SAMARBETSFÖRFRÅGAN'}</span>
                     </button>
                     <a
                       href={`mailto:${siteConfig.email}?subject=Media%20Kit%20Samarbete`}
