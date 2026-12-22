@@ -163,18 +163,18 @@ export const SponsorsSection: React.FC = () => {
                   href={sponsor.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: 'inherit' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: 'inherit', minWidth: 0, flex: 1 }}
                   title={`Besök ${sponsor.displayUrl}`}
                 >
                   {renderSponsorLogo(sponsor)}
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <h3
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '28px',
+                        fontSize: sponsor.name.length > 16 ? '20px' : '28px',
                         color: '#ffffff',
                         margin: 0,
-                        lineHeight: 1,
+                        lineHeight: 1.05,
                         letterSpacing: '0.04em',
                       }}
                     >

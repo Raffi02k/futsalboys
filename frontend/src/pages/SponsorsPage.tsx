@@ -59,7 +59,7 @@ export const SponsorsPage: React.FC = () => {
     >
       <PageMeta
         title={`Våra Sponsorer & Samarbetspartners | ${siteConfig.projectName} - Trollhättan`}
-        description="Möt de officiella sponsorerna och partnerna som stöttar Futsal Boys: Abnormal, Wild Chips och Adamas. Läs om våra samarbeten och besök deras hemsidor."
+        description="Möt de officiella sponsorerna och partnerna som stöttar Futsal Boys: Abnormal, Wild Chips, Adamas, Stillon Watches, Guldtands Podcast och Gorestyles."
         canonicalPath="/sponsorer"
       />
 
@@ -186,18 +186,18 @@ export const SponsorsPage: React.FC = () => {
                   href={sponsor.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: 'inherit' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none', color: 'inherit', minWidth: 0, flex: 1 }}
                   title={`Gå till ${sponsor.displayUrl}`}
                 >
                   {renderSponsorLogo(sponsor)}
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <h2
                       style={{
                         fontFamily: 'var(--font-display)',
-                        fontSize: '30px',
+                        fontSize: sponsor.name.length > 16 ? '22px' : '30px',
                         color: '#ffffff',
                         margin: 0,
-                        lineHeight: 1,
+                        lineHeight: 1.05,
                         letterSpacing: '0.04em',
                       }}
                     >
@@ -462,7 +462,7 @@ export const SponsorsPage: React.FC = () => {
                 margin: '0 auto 22px',
               }}
             >
-              Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer producerar vi challenges, produkttester och reels som når rakt in i målgruppen. Spana in våra senaste kampanjer för Abnormal Energy, Wild Chips och Adamas Wear nedan:
+              Vi erbjuder inte bara en logotyp på tröjan, vi skapar engagerande, unikt och viralt videoinnehåll! Tillsammans med våra sponsorer och samarbetspartners producerar vi challenges, produkttester, giveaways och reels som når rakt in i målgruppen. Spana in våra senaste kampanjer för Abnormal Energy, Wild Chips, Adamas Wear samt Stillon Watches, Guldtands Podcast och Gorestyles nedan:
             </p>
 
             {/* Value propositions row */}
@@ -529,7 +529,7 @@ export const SponsorsPage: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(265px, 100%), 1fr))',
               gap: '24px',
               alignItems: 'stretch',
             }}
@@ -778,7 +778,7 @@ export const SponsorsPage: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(265px, 100%), 1fr))',
               gap: '24px',
             }}
           >
@@ -842,6 +842,27 @@ export const SponsorsPage: React.FC = () => {
               </div>
               <p style={{ color: 'var(--silver-dim)', fontSize: '13.5px', lineHeight: 1.6, margin: 0 }}>
                 Ultralätta svenska benskydd på endast 25g. Stötdämpande hex-skydd och perfekt passform utan tejp ger spelarna maximal fart och rörelsefrihet.
+              </p>
+            </div>
+
+            {/* Stillon / Guldtands / Gorestyles Spotlight */}
+            <div
+              style={{
+                background: 'rgba(14, 20, 28, 0.85)',
+                border: '1px solid rgba(255, 215, 0, 0.35)',
+                borderRadius: '18px',
+                padding: '24px',
+                boxShadow: '0 12px 30px rgba(0, 0, 0, 0.5)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', color: '#ffd700' }}>
+                <Sparkles size={22} />
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', margin: 0, color: '#fff' }}>
+                  STILLON × GULDTANDS × GORESTYLES
+                </h3>
+              </div>
+              <p style={{ color: 'var(--silver-dim)', fontSize: '13.5px', lineHeight: 1.6, margin: 0 }}>
+                Skapade Julmustjakten i Trollhättan med 5 gömda julmustburkar, en Stillon Black Ops Watch (4 995 kr) och en exklusiv träningsdag med Futsal Boys.
               </p>
             </div>
           </div>
