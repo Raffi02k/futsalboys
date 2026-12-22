@@ -129,6 +129,7 @@ export const siteConfig: SiteConfig = {
       children: [
         { label: "Spelartruppen", path: "/truppen", description: "Spelarna och profilerna" },
         { label: "Våra Sponsorer", path: "/sponsorer", description: "Abnormal, Wild Chips, Adamas & Stillon" },
+        { label: "Media Kit & Samarbete", path: "/mediakit", description: "Siffror, paket & samarbetsbokning" },
       ],
     },
     { label: "MATCHER", path: "/matcher" },

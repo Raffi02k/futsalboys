@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink, Sparkles, Mail, Instagram, ShieldCheck, Flame, Zap, Play, Video } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { sponsorsList, Sponsor } from '../content/sponsorsData';
@@ -916,9 +917,25 @@ export const SponsorsPage: React.FC = () => {
               flexWrap: 'wrap',
             }}
           >
+            <Link
+              to="/mediakit"
+              className="btn btn--neon"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '14px 24px',
+                fontSize: '14px',
+                fontWeight: 800,
+              }}
+            >
+              <Sparkles size={16} />
+              <span>SE MEDIA KIT &amp; VÄLJ PAKET</span>
+            </Link>
+
             <a
               href={`mailto:${siteConfig.email}?subject=Sponsorskap%20och%20samarbete%20med%20Futsal%20Boys`}
-              className="btn btn--neon"
+              className="btn btn--outline"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

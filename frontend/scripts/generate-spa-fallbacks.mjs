@@ -23,6 +23,7 @@ const coreRoutes = [
   'blogg',
   'instagram',
   'sponsorer',
+  'mediakit',
   'merch',
   'integritet',
   '404',

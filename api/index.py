@@ -15,10 +15,12 @@ try:
     from health import handler as HealthHandler
     from contact import handler as ContactHandler
     from order import handle_order_post
+    from mediakit import handle_mediakit_post
 except ImportError:
     from .health import handler as HealthHandler
     from .contact import handler as ContactHandler
     from .order import handle_order_post
+    from .mediakit import handle_mediakit_post
 
 
 class handler(BaseHTTPRequestHandler):
@@ -54,6 +56,8 @@ class handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         if "/order" in self.path:
             handle_order_post(self)
+        elif "/mediakit" in self.path:
+            handle_mediakit_post(self)
         else:
             ContactHandler.do_POST(self)
 
