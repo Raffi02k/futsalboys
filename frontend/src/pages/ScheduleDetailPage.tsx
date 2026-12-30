@@ -417,9 +417,11 @@ export const ScheduleDetailPage: React.FC = () => {
                             <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.drawn}</td>
                             <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.lost}</td>
                             <td style={{ textAlign: 'center', color: 'var(--silver)', whiteSpace: 'nowrap' }}>
-                              {team.goalsFor} - {team.goalsAgainst}
+                              {team.goalsDisplay ?? `${team.goalsFor} - ${team.goalsAgainst}`}
                             </td>
-                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>{team.diff}</td>
+                            <td style={{ textAlign: 'center', color: 'var(--silver)' }}>
+                              {team.diff > 0 ? `+${team.diff}` : team.diff}
+                            </td>
                             <td
                               style={{
                                 textAlign: 'center',

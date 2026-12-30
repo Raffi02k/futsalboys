@@ -139,17 +139,18 @@ export const featuredCups: FeaturedCup[] = [
     id: 'mellandagscupen',
     slug: 'mellandagscupen',
     shortName: 'MellandagsCupen',
-    image: '/images/players/Lagfoto.JPG',
+    image: '/images/blogg/mellandagscupenbild.JPEG',
+    blogUrl: '/blogg/mellandagscupen-2026-highlights',
     titlePrimary: 'MELLANDAGS',
     titleHighlight: 'CUPEN 2026',
     targetDate: '2026-12-28T19:40:00',
     description:
-      'Hemmacup på Arena Älvhögsborg! Futsal Boys spelar i Herr Grupp 4 måndagen den 28 december mot lokala konkurrenterna IFK Trollhättan, FC Trollhättan och Trollhättans IF.',
-    dateLabel: '28 December 2026 (Grupp 4 kl 19:40–22:20)',
+      'Hemmacup på Arena Älvhögsborg! På bara 2 månader tog Futsal Boys 4 poäng i tuffa Grupp 4: 0–0 mot cupvinnarna IFK Trollhättan, 0–1 mot Div 1-laget FCT och 2–1 mot TIF (3:e plats på samma poäng som FCT).',
+    dateLabel: '28 December 2026 (4 poäng • 3:a i Grupp 4)',
     venueLabel: 'Arena Älvhögsborg (A hall), Trollhättan',
     organizerLabel: 'Arrangör: Trollhättans BoIS • Herr Grupp 4 (ProCup)',
-    countdownHeader: 'NEDRÄKNING TILL MELLANDAGSCUPEN (28 DEC KL 19:40)',
-    countdownSubtext: 'Stötta grabbarna på hemmaplan i Arena Älvhögsborg A hall den 28 december!',
+    countdownHeader: 'MELLANDAGSCUPEN 2026 (SPELAD 28 DEC)',
+    countdownSubtext: 'Futsal Boys slutade trea i Grupp 4 på imponerande 4 poäng och 0–0 mot cupmästarna IFK Trollhättan!',
     detailUrl: '/schema/mellandagscupen',
     proCupUrl: mellandagsCupGroup4.proCupGroupUrl,
     cupGroup: mellandagsCupGroup4,
@@ -865,10 +866,17 @@ export const MatchesPage: React.FC = () => {
                               Match #{m.matchNo} • {m.pitch}
                             </span>
                           </div>
-                          <div style={{ fontSize: '15px', fontWeight: 700, color: '#fff' }}>
-                            {isHome ? 'Futsal Boys' : opponentName}{' '}
-                            <span style={{ color: 'var(--silver-dim)' }}>–</span>{' '}
-                            {isHome ? opponentName : 'Futsal Boys'}
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                            <div style={{ fontSize: '15px', fontWeight: 700, color: '#fff' }}>
+                              {isHome ? 'Futsal Boys' : opponentName}{' '}
+                              <span style={{ color: 'var(--silver-dim)' }}>–</span>{' '}
+                              {isHome ? opponentName : 'Futsal Boys'}
+                            </div>
+                            {m.result && (
+                              <strong style={{ color: 'var(--neon-green)', fontSize: '15px', whiteSpace: 'nowrap' }}>
+                                {m.result}
+                              </strong>
+                            )}
                           </div>
                         </div>
                       );
