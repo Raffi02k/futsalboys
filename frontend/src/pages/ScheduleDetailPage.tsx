@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { winterSchedule, ScheduleEvent, standardTrainingStructure } from '../content/futsalData';
-import { fargelandaCupSquad, ytterbyCupRegistered, YtterbyLineupBlock } from './MatchesPage';
+import { fargelandaCupSquad, ytterbyCupRegistered } from './MatchesPage';
 import { siteConfig } from '../content/siteContent';
 
 export const ScheduleDetailPage: React.FC = () => {
@@ -774,16 +774,16 @@ export const ScheduleDetailPage: React.FC = () => {
               </div>
             )}
 
-            {/* For Ytterby Cup: Display Uttagen Trupp & Kedjeuppställning */}
+            {/* For Ytterby Cup: Display Uttagen Cuptrupp */}
             {event.slug === 'ytterby-cup' && (
               <div className="schedule-info-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
                   <div>
                     <h2 className="schedule-info-box__title" style={{ margin: 0 }}>
-                      UTTAGEN <span className="text-neon">CUPTRUPP &amp; UPPSTÄLLNING</span> ({ytterbyCupRegistered.length} SPELARE)
+                      UTTAGEN <span className="text-neon">CUPTRUPP</span> ({ytterbyCupRegistered.length} SPELARE)
                     </h2>
                     <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                      Spikade kedjor och uttagna spelare till Ytterby Cup Futsal 2027.
+                      Uttagna spelare som representerar Futsal Boys i Ytterby Cup Futsal 2027.
                     </span>
                   </div>
 
@@ -802,8 +802,6 @@ export const ScheduleDetailPage: React.FC = () => {
                   </span>
                 </div>
 
-                <YtterbyLineupBlock />
-
                 <div
                   style={{
                     display: 'grid',
@@ -811,7 +809,7 @@ export const ScheduleDetailPage: React.FC = () => {
                     gap: '12px',
                   }}
                 >
-                  {ytterbyCupRegistered.map((player) => (
+                  {ytterbyCupRegistered.map((player, idx) => (
                     <div
                       key={player.id}
                       style={{
@@ -841,16 +839,11 @@ export const ScheduleDetailPage: React.FC = () => {
                             lineHeight: 1,
                           }}
                         >
-                          {player.number ? `#${player.number}` : '⚽️'}
+                          {idx + 1}
                         </div>
-                        <div>
-                          <strong style={{ color: '#fff', fontSize: '15px', display: 'block', lineHeight: 1.2 }}>
-                            {player.name}
-                          </strong>
-                          <span style={{ fontSize: '11.5px', color: 'var(--silver-dim)' }}>
-                            {player.fullName}
-                          </span>
-                        </div>
+                        <strong style={{ color: '#fff', fontSize: '15px' }}>
+                          {player.name}
+                        </strong>
                       </div>
 
                       <span

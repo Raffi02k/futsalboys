@@ -1236,7 +1236,7 @@ export const winterSchedule: ScheduleEvent[] = [
     longDescription: [
       'Futsal Boys inleder det nya året 2027 med att delta i Ytterby Cup som arrangeras av Ytterby IS.',
       'Turneringen spelas i Ytterby (Kastellegårdshallen) den 2 till 3 januari 2027, där seniorklassen avgörs under söndagen den 3 januari.',
-      'Truppen är spikad med 11 uttagna spelare: Betele i mål, Första kedjan (Tro, Raffi, Lareb och Villa som libero), Andra kedjan (Mehdi, Ashraf, Mentor och Musami som libero) samt KC och Estefan som avbytare.',
+      'Truppen är spikad med 11 uttagna spelare: Betele, Tro, Raffi, Lareb, Villa, Mehdi, Ashraf, Mentor, Musami, KC och Estefan.',
       'Fullständigt spelschema och lottning finns via ProCup inför cupstarten.',
     ],
     focusAreas: [

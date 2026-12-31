@@ -64,103 +64,28 @@ export const fargelandaCupSquad: CupPlayer[] = [
 ];
 
 // ============================================================================
-// CUPTRUPP & KEDJEUPPSTÄLLNING TILL YTTERBY CUP 2027 (SÖN 3 JAN):
-// 11 uttagna spelare uppdelade i Första kedjan, Andra kedjan, Målvakt & Avbytare
+// CUPTRUPP TILL YTTERBY CUP 2027 (SÖN 3 JAN):
+// 11 uttagna spelare
 // ============================================================================
 export interface RegisteredCupPlayer {
   id: string;
-  number?: number;
   name: string;
-  fullName: string;
   status: 'UTTAGEN';
 }
 
 export const ytterbyCupRegistered: RegisteredCupPlayer[] = [
-  { id: 'y1', name: 'Betele', fullName: 'Målvakt', status: 'UTTAGEN' },
-  { id: 'y2', number: 22, name: 'Tro', fullName: 'Första kedjan', status: 'UTTAGEN' },
-  { id: 'y3', number: 7, name: 'Raffi', fullName: 'Första kedjan', status: 'UTTAGEN' },
-  { id: 'y4', name: 'Lareb', fullName: 'Första kedjan', status: 'UTTAGEN' },
-  { id: 'y5', number: 3, name: 'Villa', fullName: 'Första kedjan • Libero', status: 'UTTAGEN' },
-  { id: 'y6', number: 11, name: 'Mehdi', fullName: 'Andra kedjan', status: 'UTTAGEN' },
-  { id: 'y7', name: 'Ashraf', fullName: 'Andra kedjan', status: 'UTTAGEN' },
-  { id: 'y8', name: 'Mentor', fullName: 'Andra kedjan', status: 'UTTAGEN' },
-  { id: 'y9', name: 'Musami', fullName: 'Andra kedjan • Libero', status: 'UTTAGEN' },
-  { id: 'y10', name: 'KC', fullName: 'Avbytare', status: 'UTTAGEN' },
-  { id: 'y11', name: 'Estefan', fullName: 'Avbytare', status: 'UTTAGEN' },
+  { id: 'y1', name: 'Betele', status: 'UTTAGEN' },
+  { id: 'y2', name: 'Tro', status: 'UTTAGEN' },
+  { id: 'y3', name: 'Raffi', status: 'UTTAGEN' },
+  { id: 'y4', name: 'Lareb', status: 'UTTAGEN' },
+  { id: 'y5', name: 'Villa', status: 'UTTAGEN' },
+  { id: 'y6', name: 'Mehdi', status: 'UTTAGEN' },
+  { id: 'y7', name: 'Ashraf', status: 'UTTAGEN' },
+  { id: 'y8', name: 'Mentor', status: 'UTTAGEN' },
+  { id: 'y9', name: 'Musami', status: 'UTTAGEN' },
+  { id: 'y10', name: 'KC', status: 'UTTAGEN' },
+  { id: 'y11', name: 'Estefan', status: 'UTTAGEN' },
 ];
-
-export const YtterbyLineupBlock: React.FC = () => {
-  const units = [
-    {
-      title: 'FÖRSTA KEDJAN',
-      accent: 'var(--neon-green)',
-      players: ['Tro (Topp)', 'Raffi', 'Lareb', 'Villa (Libero)', 'Betele (Mål)'],
-    },
-    {
-      title: 'ANDRA KEDJAN',
-      accent: '#00e5ff',
-      players: ['Mehdi (Topp)', 'Ashraf', 'Mentor', 'Musami (Libero)', 'Betele (Mål)'],
-    },
-    {
-      title: 'AVBYTARE',
-      accent: '#ffd700',
-      players: ['KC', 'Estefan'],
-    },
-  ];
-
-  return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
-        gap: '12px',
-        marginBottom: '22px',
-      }}
-    >
-      {units.map((unit) => (
-        <div
-          key={unit.title}
-          style={{
-            background: 'rgba(10, 14, 20, 0.85)',
-            border: `1px solid ${unit.accent === 'var(--neon-green)' ? 'rgba(16, 255, 96, 0.35)' : `${unit.accent}55`}`,
-            borderRadius: '12px',
-            padding: '14px 16px',
-          }}
-        >
-          <div
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '15px',
-              letterSpacing: '0.08em',
-              color: unit.accent,
-              marginBottom: '10px',
-            }}
-          >
-            {unit.title}
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            {unit.players.map((p) => (
-              <span
-                key={`${unit.title}-${p}`}
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: p.includes('(Mål)') ? '#07090b' : '#ffffff',
-                  background: p.includes('(Mål)') ? 'var(--neon-green)' : 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.14)',
-                  borderRadius: '999px',
-                  padding: '4px 10px',
-                }}
-              >
-                {p}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
 
 // ============================================================================
 // FEATURED CUPS FOR TOP CAROUSEL & DYNAMIC COUNTDOWN
@@ -1062,10 +987,10 @@ export const MatchesPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
                 <div>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: '#fff', margin: 0 }}>
-                    UTTAGEN <span className="text-neon">CUPTRUPP &amp; UPPSTÄLLNING</span> ({ytterbyCupRegistered.length} SPELARE)
+                    UTTAGEN <span className="text-neon">CUPTRUPP</span> ({ytterbyCupRegistered.length} SPELARE)
                   </h3>
                   <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                    Spikade kedjor och uttagna spelare till Ytterby Cup Futsal 2027 (söndag 3 januari).
+                    Uttagna spelare som representerar Futsal Boys i Ytterby Cup Futsal 2027.
                   </span>
                 </div>
 
@@ -1086,8 +1011,6 @@ export const MatchesPage: React.FC = () => {
                 </div>
               </div>
 
-              <YtterbyLineupBlock />
-
               {/* Grid of Cup Players */}
               <div
                 style={{
@@ -1097,7 +1020,7 @@ export const MatchesPage: React.FC = () => {
                   marginBottom: '28px',
                 }}
               >
-                {ytterbyCupRegistered.map((player) => (
+                {ytterbyCupRegistered.map((player, idx) => (
                   <div
                     key={player.id}
                     style={{
@@ -1129,16 +1052,13 @@ export const MatchesPage: React.FC = () => {
                           lineHeight: 1,
                         }}
                       >
-                        {player.number ? `#${player.number}` : '⚽️'}
+                        {idx + 1}
                       </div>
 
                       <div>
                         <strong style={{ color: '#fff', fontSize: '16px', display: 'block', lineHeight: 1.2 }}>
                           {player.name}
                         </strong>
-                        <span style={{ fontSize: '11.5px', color: 'var(--silver-dim)' }}>
-                          {player.fullName}
-                        </span>
                       </div>
                     </div>
 
@@ -1208,7 +1128,7 @@ export const MatchesPage: React.FC = () => {
                     <h4 style={{ color: '#fff', margin: 0, fontSize: '16px', fontWeight: 800 }}>Truppstatus</h4>
                   </div>
                   <p style={{ color: 'var(--silver)', fontSize: '13.5px', lineHeight: 1.5, margin: 0 }}>
-                    Truppen och kedjeuppställningen med {ytterbyCupRegistered.length} spelare är spikad inför söndagen den 3 januari i Kastellegårdshallen!
+                    Truppen med {ytterbyCupRegistered.length} uttagna spelare är spikad inför söndagen den 3 januari i Kastellegårdshallen!
                   </p>
                 </div>
               </div>
