@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { winterSchedule, ScheduleEvent, standardTrainingStructure } from '../content/futsalData';
-import { fargelandaCupSquad, ytterbyCupRegistered } from './MatchesPage';
+import { fargelandaCupSquad, ytterbyCupRegistered, YtterbyLineupBlock } from './MatchesPage';
 import { siteConfig } from '../content/siteContent';
 
 export const ScheduleDetailPage: React.FC = () => {
@@ -774,16 +774,16 @@ export const ScheduleDetailPage: React.FC = () => {
               </div>
             )}
 
-            {/* For Ytterby Cup: Display Anmälda Spelare */}
+            {/* For Ytterby Cup: Display Uttagen Trupp & Kedjeuppställning */}
             {event.slug === 'ytterby-cup' && (
               <div className="schedule-info-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
                   <div>
                     <h2 className="schedule-info-box__title" style={{ margin: 0 }}>
-                      ANMÄLDA SPELARE HITTILLS ({ytterbyCupRegistered.length} SPELARE)
+                      UTTAGEN <span className="text-neon">CUPTRUPP &amp; UPPSTÄLLNING</span> ({ytterbyCupRegistered.length} SPELARE)
                     </h2>
                     <span style={{ fontSize: '13px', color: 'var(--silver-dim)' }}>
-                      Spelare som hittills anmält sig (”Jag kan”) till Ytterby Cup Futsal 2027.
+                      Spikade kedjor och uttagna spelare till Ytterby Cup Futsal 2027.
                     </span>
                   </div>
 
@@ -798,9 +798,11 @@ export const ScheduleDetailPage: React.FC = () => {
                       border: '1px solid var(--neon-green-glow)',
                     }}
                   >
-                    ● {ytterbyCupRegistered.length} ANMÄLDA
+                    ● {ytterbyCupRegistered.length} UTTAGNA
                   </span>
                 </div>
+
+                <YtterbyLineupBlock />
 
                 <div
                   style={{
@@ -861,7 +863,7 @@ export const ScheduleDetailPage: React.FC = () => {
                           color: 'var(--neon-green)',
                         }}
                       >
-                        ANMÄLD
+                        UTTAGEN
                       </span>
                     </div>
                   ))}

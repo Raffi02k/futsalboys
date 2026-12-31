@@ -1234,10 +1234,10 @@ export const winterSchedule: ScheduleEvent[] = [
     opponent: 'Seniorlag & futsallag via ProCup',
     description: 'Ytterby IS arrangerar populära Ytterby Cup Futsal 2027. Seniorklassen avgörs söndagen den 3 januari!',
     longDescription: [
-      'Futsal Boys inleder det nya året 2027 med att delta i Ytterby Cup – Futsal som arrangeras av Ytterby IS.',
-      'Turneringen spelas i Ytterby (Kastellegårdshallen / Ytterbyhallen) den 2–3 januari 2027, där seniorklassen avgörs under söndagen den 3 januari.',
-      'Efter jul- och nyårsledigheten blir detta en perfekt utmaning mot starka lag från Göteborgs- och Bohuslänsområdet.',
-      'Fullständigt spelschema och lottning publiceras via ProCup inför cupstarten.',
+      'Futsal Boys inleder det nya året 2027 med att delta i Ytterby Cup som arrangeras av Ytterby IS.',
+      'Turneringen spelas i Ytterby (Kastellegårdshallen) den 2 till 3 januari 2027, där seniorklassen avgörs under söndagen den 3 januari.',
+      'Truppen är spikad med 11 uttagna spelare: Betele i mål, Första kedjan (Tro, Raffi, Lareb och Villa som libero), Andra kedjan (Mehdi, Ashraf, Mentor och Musami som libero) samt KC och Estefan som avbytare.',
+      'Fullständigt spelschema och lottning finns via ProCup inför cupstarten.',
     ],
     focusAreas: [
       'Årets första futsalturnering 2027',
