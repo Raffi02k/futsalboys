@@ -39,58 +39,59 @@ export const mediaKitHeroMeta = {
   founders: 'Marcelo & Raffi',
   region: 'Trollhättan / Västra Götaland',
   channels: 'Instagram (@futsalboys.se) • TikTok',
-  infographicImage: '/statistik/stats.webp',
+  infographicImage: '/statistik/mediastats.JPEG',
 };
 
 export const mediaKitKpis: MediaKitMetric[] = [
   {
-    id: 'views-2m',
-    value: '205 587',
-    label: 'VISNINGAR (SENASTE PERIODEN)',
-    sublabel: '+102,5 % tillväxt på bara två månader',
-    highlight: '190 295 visningar (+100,6 %) på 30 dagar',
+    id: 'views-30d',
+    value: '355 306',
+    label: 'VISNINGAR (30 DAGAR)',
+    sublabel: '+175,3 % tillväxt jämfört med föregående period',
+    highlight: '9 800+ profilbesök senaste 30 dagarna',
   },
   {
     id: 'unique-viewers',
-    value: '27 431',
+    value: '59 962',
     label: 'UNIKA TITTARE (30 DAGAR)',
-    sublabel: '+87,0 % nya ögon i Västra Götaland & Sverige',
-    highlight: '329 följare (+113 nettoföljare)',
+    sublabel: '+218,3 % fler nådda tittare i Sverige',
+    highlight: '478 följare (+224 nettoföljare, +110,6 %)',
   },
   {
     id: 'sweden-share',
     value: '98,7 %',
     label: 'PUBLIK I SVERIGE',
-    sublabel: '93,1 % svensktalande publik utan bottar',
-    highlight: 'Stark lokal förankring i Trollhättan',
+    sublabel: '51,9 % i Trollhättan • 94,2 % svensktalande publik',
+    highlight: '8,0 % Göteborg • 4,4 % Uddevalla • 4,2 % Vänersborg',
   },
   {
     id: 'core-age',
-    value: '~83 %',
+    value: '80,2 %',
     label: 'ÅLDER 18–44 ÅR',
-    sublabel: 'Köpstark kärnpublik som stannar upp för formaten',
-    highlight: 'Mest aktiv kl. 12:00–21:00 (topp kl. 18)',
+    sublabel: 'Köpstark kärnpublik (19,2 % kvinnor / 80,8 % män)',
+    highlight: '25–34 år största gruppen (34,0 %)',
   },
 ];
 
 export const formatBreakdownBars: StatBarItem[] = [
-  { label: 'Reels (Kortvideo)', valueText: '100 000 visningar (toppklipp 11 000+)', percent: 92, accent: '#10ff60' },
-  { label: 'Händelser (Stories)', valueText: '66 000 visningar', percent: 66, accent: '#00e5ff' },
-  { label: 'Inlägg (Karuseller & Foto)', valueText: '43 000 visningar', percent: 43, accent: '#ffd700' },
+  { label: 'Reels (Kortvideo)', valueText: '219 000 visningar', percent: 94, accent: '#10ff60' },
+  { label: 'Händelser (Stories)', valueText: '89 000 visningar', percent: 42, accent: '#00e5ff' },
+  { label: 'Inlägg (Karuseller & Foto)', valueText: '42 000 visningar', percent: 22, accent: '#ffd700' },
 ];
 
 export const audienceAgeBars: StatBarItem[] = [
-  { label: '25–34 år', valueText: '34,8 %', percent: 34.8, accent: '#10ff60' },
-  { label: '35–44 år', valueText: '26,0 %', percent: 26.0, accent: '#10ff60' },
-  { label: '18–24 år', valueText: '22,4 %', percent: 22.4, accent: '#10ff60' },
-  { label: '45–54 år', valueText: '7,6 %', percent: 7.6, accent: '#00e5ff' },
-  { label: '55+ / 13–17 år', valueText: '9,2 %', percent: 9.2, accent: '#94a3b8' },
+  { label: '25–34 år', valueText: '34,0 %', percent: 34.0, accent: '#10ff60' },
+  { label: '35–44 år', valueText: '25,3 %', percent: 25.3, accent: '#10ff60' },
+  { label: '18–24 år', valueText: '20,9 %', percent: 20.9, accent: '#10ff60' },
+  { label: '45–54 år', valueText: '9,6 %', percent: 9.6, accent: '#00e5ff' },
+  { label: '55+ / 13–17 år', valueText: '10,2 %', percent: 10.2, accent: '#94a3b8' },
 ];
 
 export const audienceGeoLanguageBars: StatBarItem[] = [
   { label: 'Plats: Sverige', valueText: '98,7 %', percent: 98.7, accent: '#10ff60' },
-  { label: 'Språk: Svenska', valueText: '93,1 %', percent: 93.1, accent: '#00e5ff' },
-  { label: 'Kön: Män / Kvinnor', valueText: '83,6 % / 16,4 %', percent: 83.6, accent: '#ffd700' },
+  { label: 'Språk: Svenska', valueText: '94,2 %', percent: 94.2, accent: '#00e5ff' },
+  { label: 'Trollhättans kommun', valueText: '51,9 %', percent: 51.9, accent: '#ffd700' },
+  { label: 'Kön: Män / Kvinnor', valueText: '80,8 % / 19,2 %', percent: 80.8, accent: '#10ff60' },
 ];
 
 export const workPillars = [
@@ -144,31 +145,45 @@ export const partnerValueItems = [
 export const proofScreenshots: ProofScreenshot[] = [
   {
     id: 'proof-views',
-    title: '205 587 Visningar & Tillväxt',
-    subtitle: 'Instagram Insights • +102,5 % på 30 dagar & +113 nettoföljare',
-    image: '/statistik/visningar.PNG',
+    title: '355 306 Visningar (+175,3 %)',
+    subtitle: '1 dec till 30 dec • 478 följare (+224 nettoföljare, +110,6 %)',
+    image: '/statistik/visningpermanad.PNG',
     tag: 'VERIFIERADE SIFFROR',
   },
   {
-    id: 'proof-age-geo',
-    title: 'Ålder (83 % 18–44) & Sverige (98,7 %)',
-    subtitle: 'Instagram Målgrupp • Nästan 100 % svensk publik i köpstark ålder',
-    image: '/statistik/konochland.PNG',
-    tag: 'DEMOGRAFI & PLATS',
+    id: 'proof-formats',
+    title: '59 962 Tittare (+218,3 %) & Format',
+    subtitle: 'Reels (219 tn), Händelser (89 tn) och Inlägg (42 tn) senaste 30 dagarna',
+    image: '/statistik/reelsinlaggstory.PNG',
+    tag: 'REELS & STORIES',
   },
   {
-    id: 'proof-lang-time',
-    title: 'Språk (93,1 % Svenska) & Aktivitetstider',
-    subtitle: 'Högst aktivitet kl. 12:00–21:00 med tydlig topp runt kl. 18:00',
-    image: '/statistik/spraktid.PNG',
-    tag: 'SVENSK MÅLGRUPP',
+    id: 'proof-cities-lang',
+    title: 'Lokala Orter & Språk (94,2 %)',
+    subtitle: 'Trollhättan 51,9 %, Göteborg 8,0 %, Uddevalla 4,4 %, Vänersborg 4,2 %',
+    image: '/statistik/stadochsprak.PNG',
+    tag: 'VÄSTRA GÖTALAND',
   },
   {
-    id: 'proof-clips',
-    title: 'Toppklipp & Bevisad Engagemangskraft',
-    subtitle: 'Reels & intervjuer från hallen och stan med tusentals visningar per klipp',
-    image: '/statistik/proof.png',
-    tag: 'INNEHÅLLSSPRIDNING',
+    id: 'proof-age-land',
+    title: 'Ålder (80,2 % 18–44) & Sverige (98,7 %)',
+    subtitle: 'Stark svensk målgrupp med störst topp i 25–34 och 35–44 år',
+    image: '/statistik/alderochland.PNG',
+    tag: 'ÅLDER & LAND',
+  },
+  {
+    id: 'proof-gender-growth',
+    title: 'Följartillväxt & Könsfördelning',
+    subtitle: '478 följare (+110,6 %) • 19,2 % kvinnor och 80,8 % män',
+    image: '/statistik/konochalder.PNG',
+    tag: 'TILLVÄXT & KÖN',
+  },
+  {
+    id: 'proof-profile',
+    title: '@futsalboys.se Officiell Profil',
+    subtitle: '78 inlägg, 477 följare och 355,3 tn visningar senaste 30 dagarna',
+    image: '/statistik/profil.PNG',
+    tag: 'INSTAGRAM-PROFIL',
   },
 ];
 

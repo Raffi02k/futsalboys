@@ -199,7 +199,7 @@ export const MediaKitPage: React.FC = () => {
     >
       <PageMeta
         title={`Media Kit & Samarbetsupplägg | ${siteConfig.projectName} - Trollhättan`}
-        description="Futsal Boys Media Kit: över 205 000 visningar, 98,7 % svensk publik i Västra Götaland. Se verifierade siffror, hur vi jobbar och välj samarbetspaket med faktura & moms."
+        description="Futsal Boys Media Kit: 355 306 visningar (+175,3 %), 59 962 tittare och 51,9 % lokal publik i Trollhättan. Se verifierade siffror och boka samarbete med faktura & moms."
         canonicalPath="/mediakit"
       />
 
@@ -276,8 +276,8 @@ export const MediaKitPage: React.FC = () => {
               onClick={() =>
                 setActiveScreenshot({
                   id: 'hero-infographic',
-                  title: 'Futsal Boys – Media Kit Översikt',
-                  subtitle: '205 587 visningar (+102,5 %), 27,4k unika tittare, 98,7 % i Sverige',
+                  title: 'Futsal Boys: Media Kit Översikt',
+                  subtitle: '355 306 visningar (+175,3 %), 59 962 tittare (+218,3 %), 9,8 tn profilbesök',
                   image: mediaKitHeroMeta.infographicImage,
                   tag: 'MEDIA KIT SAMMANFATTNING',
                 })
@@ -288,8 +288,8 @@ export const MediaKitPage: React.FC = () => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   setActiveScreenshot({
                     id: 'hero-infographic',
-                    title: 'Futsal Boys – Media Kit Översikt',
-                    subtitle: '205 587 visningar (+102,5 %), 27,4k unika tittare, 98,7 % i Sverige',
+                    title: 'Futsal Boys: Media Kit Översikt',
+                    subtitle: '355 306 visningar (+175,3 %), 59 962 tittare (+218,3 %), 9,8 tn profilbesök',
                     image: mediaKitHeroMeta.infographicImage,
                     tag: 'MEDIA KIT SAMMANFATTNING',
                   });
@@ -319,7 +319,7 @@ export const MediaKitPage: React.FC = () => {
               SIFFRORNA SOM TALAR <span className="text-neon">FÖR SIG SJÄLVA</span>
             </h2>
             <p style={{ color: 'var(--silver-dim)', fontSize: '15px', lineHeight: 1.6, margin: 0 }}>
-              Över 200 000 visningar uppnådda på två månader med stark, äkta publik i Trollhättan, Västra Götaland och övriga Sverige.
+              355 306 visningar och 59 962 unika tittare senaste 30 dagarna med stark lokal kärna i Trollhättan (51,9 %) och Västra Götaland.
             </p>
           </div>
 
@@ -344,7 +344,7 @@ export const MediaKitPage: React.FC = () => {
               </h3>
               {renderStatBars(formatBreakdownBars)}
               <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: 'var(--silver-dim)', lineHeight: 1.5 }}>
-                Reels driver störst räckvidd (toppklipp upp till 11 000+ visningar) medan Stories skapar daglig dialog och direktlänkar.
+                Reels driver störst räckvidd (219 000 visningar) medan Händelser (89 000) och Inlägg (42 000) skapar daglig interaktion.
               </p>
             </div>
 
@@ -355,14 +355,14 @@ export const MediaKitPage: React.FC = () => {
               </h3>
               {renderStatBars(audienceAgeBars)}
               <p style={{ margin: '16px 0 0', fontSize: '12.5px', color: 'var(--silver-dim)', lineHeight: 1.5 }}>
-                Cirka 83 % i åldern 18–44 år, en aktiv och köpstark målgrupp inom sport, dryck, kosttillskott och event.
+                80,2 % av publiken är 18–44 år, en aktiv och köpstark målgrupp inom sport, dryck, kosttillskott och event.
               </p>
             </div>
 
             <div className="schedule-info-box">
               <h3 className="schedule-info-box__title mediakit-card-title">
                 <Clock size={17} className="text-neon" />
-                <span>PLATS, SPRÅK &amp; TID</span>
+                <span>PLATS, SPRÅK &amp; ORTER</span>
               </h3>
               {renderStatBars(audienceGeoLanguageBars)}
               <div
@@ -377,8 +377,7 @@ export const MediaKitPage: React.FC = () => {
                   lineHeight: 1.45,
                 }}
               >
-                <strong style={{ color: 'var(--neon-green)' }}>Mest aktiva tider:</strong> kl. 12:00–21:00 med tydlig topp runt{' '}
-                <strong>kl. 18:00</strong> för bästa kampanjeffekt.
+                <strong style={{ color: 'var(--neon-green)' }}>Topporter i Väst:</strong> Trollhättan (51,9 %), Göteborg (8,0 %), Uddevalla (4,4 %), Vänersborg (4,2 %) &amp; Färgelanda (3,8 %).
               </div>
             </div>
           </div>
