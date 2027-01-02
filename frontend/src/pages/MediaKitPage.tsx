@@ -1,8 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   BarChart3,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Clock,
   FileText,
@@ -50,7 +51,61 @@ export const MediaKitPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [activeScreenshot, setActiveScreenshot] = useState<ProofScreenshot | null>(null);
+  const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
+
+  const lightboxImages = useMemo<ProofScreenshot[]>(
+    () => [
+      {
+        id: 'hero-infographic',
+        title: 'Futsal Boys: Media Kit Översikt',
+        subtitle: '355 306 visningar (+175,3 %), 59 962 tittare (+218,3 %), 9,8 tn profilbesök',
+        image: mediaKitHeroMeta.infographicImage,
+        tag: 'MEDIA KIT SAMMANFATTNING',
+      },
+      ...proofScreenshots,
+    ],
+    []
+  );
+
+  const activeScreenshot =
+    activeLightboxIndex !== null && activeLightboxIndex >= 0 && activeLightboxIndex < lightboxImages.length
+      ? lightboxImages[activeLightboxIndex]
+      : null;
+
+  useEffect(() => {
+    if (activeLightboxIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveLightboxIndex(null);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + lightboxImages.length) % lightboxImages.length
+        );
+      } else if (e.key === 'ArrowRight') {
+        setActiveLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxImages.length));
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activeLightboxIndex, lightboxImages.length]);
+
+  const handlePrevLightbox = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setActiveLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + lightboxImages.length) % lightboxImages.length
+    );
+  };
+
+  const handleNextLightbox = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setActiveLightboxIndex((prev) => (prev === null ? null : (prev + 1) % lightboxImages.length));
+  };
 
   const formRef = useRef<HTMLDivElement | null>(null);
   const packagesRef = useRef<HTMLElement | null>(null);
@@ -273,26 +328,13 @@ export const MediaKitPage: React.FC = () => {
             {/* Hero Infographic Visual */}
             <div
               className="mediakit-hero-visual"
-              onClick={() =>
-                setActiveScreenshot({
-                  id: 'hero-infographic',
-                  title: 'Futsal Boys: Media Kit Översikt',
-                  subtitle: '355 306 visningar (+175,3 %), 59 962 tittare (+218,3 %), 9,8 tn profilbesök',
-                  image: mediaKitHeroMeta.infographicImage,
-                  tag: 'MEDIA KIT SAMMANFATTNING',
-                })
-              }
+              onClick={() => setActiveLightboxIndex(0)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
-                  setActiveScreenshot({
-                    id: 'hero-infographic',
-                    title: 'Futsal Boys: Media Kit Översikt',
-                    subtitle: '355 306 visningar (+175,3 %), 59 962 tittare (+218,3 %), 9,8 tn profilbesök',
-                    image: mediaKitHeroMeta.infographicImage,
-                    tag: 'MEDIA KIT SAMMANFATTNING',
-                  });
+                  e.preventDefault();
+                  setActiveLightboxIndex(0);
                 }
               }}
               title="Klicka för att förstora översiktsbilden"
@@ -393,12 +435,12 @@ export const MediaKitPage: React.FC = () => {
           </div>
 
           <div className="mediakit-proof-grid">
-            {proofScreenshots.map((shot) => (
+            {proofScreenshots.map((shot, idx) => (
               <button
                 key={shot.id}
                 type="button"
                 className="mediakit-proof-card"
-                onClick={() => setActiveScreenshot(shot)}
+                onClick={() => setActiveLightboxIndex(idx + 1)}
               >
                 <div className="mediakit-proof-img-wrap">
                   <img src={shot.image} alt={shot.title} loading="lazy" />
@@ -870,24 +912,52 @@ export const MediaKitPage: React.FC = () => {
       </div>
 
       {/* Lightbox Modal for Stat Screenshots */}
-      {activeScreenshot && (
+      {activeScreenshot && activeLightboxIndex !== null && (
         <div
           className="mediakit-lightbox"
-          onClick={() => setActiveScreenshot(null)}
+          onClick={() => setActiveLightboxIndex(null)}
           role="dialog"
           aria-modal="true"
           aria-label={activeScreenshot.title}
         >
           <div className="mediakit-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <div className="mediakit-lightbox-counter">
+              <span className="text-neon">{activeLightboxIndex + 1}</span> / {lightboxImages.length}
+            </div>
+
             <button
               type="button"
               className="mediakit-lightbox-close"
-              onClick={() => setActiveScreenshot(null)}
+              onClick={() => setActiveLightboxIndex(null)}
               aria-label="Stäng förhandsvisning"
             >
               <X size={20} />
             </button>
-            <img src={activeScreenshot.image} alt={activeScreenshot.title} />
+
+            <div className="mediakit-lightbox-media">
+              <button
+                type="button"
+                className="mediakit-lightbox-nav mediakit-lightbox-nav--prev"
+                onClick={handlePrevLightbox}
+                aria-label="Föregående bild"
+                title="Föregående bild"
+              >
+                <ChevronLeft size={26} />
+              </button>
+
+              <img src={activeScreenshot.image} alt={activeScreenshot.title} />
+
+              <button
+                type="button"
+                className="mediakit-lightbox-nav mediakit-lightbox-nav--next"
+                onClick={handleNextLightbox}
+                aria-label="Nästa bild"
+                title="Nästa bild"
+              >
+                <ChevronRight size={26} />
+              </button>
+            </div>
+
             <div style={{ padding: '14px 18px', background: '#0c1016', borderTop: '1px solid var(--border-subtle)' }}>
               <strong style={{ display: 'block', color: '#fff', fontSize: '16px', marginBottom: '2px' }}>
                 {activeScreenshot.title}
