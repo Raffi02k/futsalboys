@@ -48,28 +48,28 @@ export const mediaKitKpis: MediaKitMetric[] = [
     value: '355 306',
     label: 'VISNINGAR (30 DAGAR)',
     sublabel: '+175,3 % tillväxt jämfört med föregående period',
-    highlight: '9 800+ profilbesök senaste 30 dagarna',
+    highlight: '9 800+ profilbesök (30 dagar)',
   },
   {
     id: 'unique-viewers',
     value: '59 962',
     label: 'UNIKA TITTARE (30 DAGAR)',
     sublabel: '+218,3 % fler nådda tittare i Sverige',
-    highlight: '478 följare (+224 nettoföljare, +110,6 %)',
+    highlight: '478 följare (+110,6 % / +224)',
   },
   {
     id: 'sweden-share',
     value: '98,7 %',
     label: 'PUBLIK I SVERIGE',
     sublabel: '51,9 % i Trollhättan • 94,2 % svensktalande publik',
-    highlight: '8,0 % Göteborg • 4,4 % Uddevalla • 4,2 % Vänersborg',
+    highlight: 'Gbg 8,0 % • Uddevalla 4,4 %',
   },
   {
     id: 'core-age',
     value: '80,2 %',
     label: 'ÅLDER 18–44 ÅR',
     sublabel: 'Köpstark kärnpublik (19,2 % kvinnor / 80,8 % män)',
-    highlight: '25–34 år största gruppen (34,0 %)',
+    highlight: '25–34 år störst (34,0 %)',
   },
 ];
 
